@@ -485,7 +485,7 @@ html[data-theme="contrast"] :focus-visible { outline: 3px solid #111; outline-of
 .about { max-width: 680px; }
 .about p { margin: 0 0 14px; line-height: 1.75; color: var(--soft, var(--fg)); }
 .about__manifest { border-left: 2px solid var(--accent); padding-left: 18px; margin-bottom: 32px; font-size: 1.05rem; }
-.about__part { margin-bottom: 28px; }
+.about__part { margin-bottom: 28px; scroll-margin-top: 90px; }
 .about__label { font: 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 .about__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .about__links a { color: var(--muted); }

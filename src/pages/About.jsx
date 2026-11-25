@@ -1,17 +1,23 @@
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 const GITHUB_PROFILE = 'https://github.com/Peconjii'
 const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/petar-vlku-a6445b294/'
 const INSTAGRAM = 'https://www.instagram.com/mapofpsy/'
 
-// Why the map exists and the story behind it
+// Why the map exists, the story behind it and where the data comes from (footer "how ↗" opens #sources)
 function About() {
     usePageMeta({
         title: 'About',
         description: 'Why Map of Psy exists: one place for the whole psytrance culture, its history, its sound and its parties.',
         path: '/about',
     })
+    // The router doesn't scroll to a #hash by itself
+    const { hash } = useLocation()
+    useEffect(() => {
+        if (hash === '#sources') document.getElementById('sources')?.scrollIntoView({ behavior: 'smooth' })
+    }, [hash])
     return (
         <div className="page about">
             <header className="page-head">
@@ -56,6 +62,18 @@ function About() {
                     <Link to="/" className="btn btn--ghost">✦ Explore the galaxy</Link>
                     <Link to="/feedback?kind=CORRECTION&from=/about" className="btn btn--ghost">✎ Fix something</Link>
                 </div>
+            </section>
+
+            <section id="sources" className="about__part">
+                <h2 className="about__label">// How we check the data</h2>
+                <p>Upcoming events come live from Goabase and from people who add them here; weather from Open-Meteo, tracks and
+                    sets from YouTube, maps from OpenStreetMap.</p>
+                <p>The galaxy itself (the styles, their years and how they grew out of each other, and which artists orbit which
+                    star) is put together by hand. Then it gets checked: artists against the genre tags on MusicBrainz, Discogs and
+                    Last.fm, and against the tags artists and labels set themselves on Bandcamp; label crews against the releases
+                    on Spotify, Deezer and MusicBrainz. When the sources disagree, a person decides, and an artist or label who
+                    claims their page can correct it.</p>
+                <p>Spot something wrong? <Link to="/feedback?kind=CORRECTION&from=/about" className="link">Tell us</Link>.</p>
             </section>
 
             <p className="about__links mono text-xs">

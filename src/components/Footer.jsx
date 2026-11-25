@@ -15,6 +15,17 @@ const dataSources = [
     { label: 'Goabase', href: 'https://www.goabase.net' },
     { label: 'Open-Meteo', href: 'https://open-meteo.com' },
     { label: 'YouTube', href: 'https://www.youtube.com' },
+    { label: 'OpenStreetMap', href: 'https://www.openstreetmap.org/copyright' },
+]
+
+// What the galaxy's artists, genres and label crews were checked against (see About → How we check the data)
+const checkedAgainst = [
+    { label: 'MusicBrainz', href: 'https://musicbrainz.org' },
+    { label: 'Discogs', href: 'https://www.discogs.com' },
+    { label: 'Last.fm', href: 'https://www.last.fm' },
+    { label: 'Spotify', href: 'https://open.spotify.com' },
+    { label: 'Deezer', href: 'https://www.deezer.com' },
+    { label: 'Bandcamp', href: 'https://bandcamp.com' },
 ]
 
 function ExternalLink({ href, children, ...props }) {
@@ -60,6 +71,16 @@ function Footer() {
                                 <ExternalLink href={source.href}>{source.label}</ExternalLink>
                             </span>
                         ))}
+                    </p>
+                    <p className="m-0">
+                        Checked against:{' '}
+                        {checkedAgainst.map((source, i) => (
+                            <span key={source.href}>
+                                {i > 0 && ' · '}
+                                <ExternalLink href={source.href}>{source.label}</ExternalLink>
+                            </span>
+                        ))}
+                        {' · '}<Link to="/about#sources">how ↗</Link>
                     </p>
                 </div>
                 <p className="m-0">
