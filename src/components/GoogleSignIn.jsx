@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { takeAfterLogin } from '../utils/afterLogin.js'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { isNative } from '../native.js'
 import api from '../api/backend'
 
 // The OAuth client id from Google Cloud Console comes from the backend (GOOGLE_CLIENT_ID on Render); while it is
@@ -163,4 +164,7 @@ function GoogleSignIn({ onNewAccount }) {
     )
 }
 
-export default GoogleSignIn
+// Google doesn't allow its sign-in inside an app's web view: in the Android app, email and password only (for now)
+export default function GoogleSignInOutsideApp(props) {
+    return isNative ? null : <GoogleSignIn {...props} />
+}

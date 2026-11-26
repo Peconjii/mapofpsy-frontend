@@ -1,4 +1,5 @@
 import { createContext, useState, useContext, useEffect } from 'react'
+import { forgetOffline } from '../api/offline.js'
 import api from '../api/backend'
 
 const AuthContext = createContext()
@@ -79,6 +80,7 @@ export function AuthProvider({ children }) {
 
     function logout() {
         localStorage.removeItem('token')
+        forgetOffline()
         setToken(null)
         setUser(null)
     }

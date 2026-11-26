@@ -1,0 +1,22 @@
+{
+  "appId": "com.mapofpsy.app",
+  "appName": "Map of Psy",
+  "webDir": "dist",
+  "server": {
+    "hostname": "mapofpsy.com",
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#05040d"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#05040d",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#9d8cff"
+    }
+  }
+}

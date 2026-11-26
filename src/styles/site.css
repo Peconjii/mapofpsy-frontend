@@ -542,3 +542,12 @@ html[data-theme="contrast"] :focus-visible { outline: 3px solid #111; outline-of
   }
   .share__list a, .share__list button { padding: 10px 6px; font-size: 15px; }
 }
+
+/* Android app (native.js): the line shown while the phone has no internet */
+.app-offline {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) 12px 4px;
+  background: #05040d; color: #ffb454; border-bottom: 1px solid #ffb454;
+  font: 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .06em; text-align: center;
+}
+.app-offline[hidden] { display: none; }

@@ -1,6 +1,8 @@
 // The connection to the backend: the address and your login on every request. The calls themselves are in
 // the files next to this one, by topic; backend.js gathers them all.
 import axios from 'axios'
+import { isNative } from '../native.js'
+import { recall, remember } from './offline.js'
 
 const api = axios.create({
     // Set VITE_API_URL at build time (e.g. on Vercel); falls back to the local backend
@@ -17,5 +19,12 @@ api.interceptors.request.use(config => {
     }
     return config
 })
+
+// The Android app keeps some answers for when there is no internet (offline.js)
+if (isNative) {
+    api.interceptors.response.use(
+        response => { remember(response); return response },
+        error => { const kept = recall(error); return kept ? kept : Promise.reject(error) })
+}
 
 export default api

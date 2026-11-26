@@ -9,6 +9,8 @@ import CrewPanel from '../components/crew/CrewPanel.jsx'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import GoingButton from '../components/GoingButton.jsx'
 import ShareButton from '../components/ShareButton.jsx'
+import RemindButton from '../components/RemindButton.jsx'
+import { isNative } from '../native.js'
 import usePageMeta, { SITE_URL } from '../hooks/usePageMeta.js'
 import { artistSlug } from '../map/data/events'
 import { useAuth } from '../context/AuthContext'
@@ -344,7 +346,9 @@ function EventDetails() {
                     <div className="mt-auto pt-4 border-t border-dashed border-[var(--line)] flex flex-wrap items-center gap-3">
                         <FavoriteButton event={event} />
                         <GoingButton eventId={id} status={currentGoing} onChange={status => setGoing({ id, value: status })} />
-                        <a href={calendarUrl(id)} className="btn" title="A calendar file for your phone or calendar app">+ Calendar</a>
+                        {isNative
+                            ? <RemindButton eventId={id} name={event.nameParty} town={event.nameTown} startsAt={details?.startsAt || event.dateStart} />
+                            : <a href={calendarUrl(id)} className="btn" title="A calendar file for your phone or calendar app">+ Calendar</a>}
                         {/* Next to Calendar, so on a phone it stays in the same row instead of a row of its own */}
                         <ShareButton path={`/events/${id}`} title={event.nameParty}
                             text={`${event.nameParty}${event.nameTown ? ` in ${event.nameTown}` : ''} on Map of Psy 🛸`} />
