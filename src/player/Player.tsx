@@ -11,6 +11,8 @@ interface YTPlayer {
   getDuration: () => number;
   getCurrentTime: () => number;
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
+  setVolume: (volume: number) => void;
+  unMute: () => void;
   destroy: () => void;
 }
 interface YTNamespace {
@@ -18,7 +20,7 @@ interface YTNamespace {
     host?: string;
     videoId: string;
     playerVars?: Record<string, number | string>;
-    events?: { onStateChange?: (e: { data: number }) => void };
+    events?: { onReady?: () => void; onStateChange?: (e: { data: number }) => void };
   }) => YTPlayer;
 }
 declare global {
@@ -67,6 +69,32 @@ function SeekBar({ playerRef, trackId }: { playerRef: { current: YTPlayer | null
         onPointerUp={(e) => jump(Number((e.target as HTMLInputElement).value))}
         onKeyUp={(e) => jump(Number((e.target as HTMLInputElement).value))} />
       <span>{clock(time.length)}</span>
+    </div>
+  );
+}
+
+// The volume, kept for the next visit (0-100)
+const VOLUME_KEY = 'playerVolume';
+function savedVolume() {
+  try { const v = Number(localStorage.getItem(VOLUME_KEY)); return localStorage.getItem(VOLUME_KEY) != null && v >= 0 && v <= 100 ? v : 100; } catch { return 100; }
+}
+
+/**
+ * Volume, on computers only (phones use their own buttons): the video's own volume control is fiddly in the small
+ * player.
+ */
+function VolumeBar({ playerRef }: { playerRef: { current: YTPlayer | null } }) {
+  const [volume, setVolume] = useState(savedVolume);
+  const change = (v: number) => {
+    setVolume(v);
+    try { localStorage.setItem(VOLUME_KEY, String(v)); } catch { /* only this visit */ }
+    try { playerRef.current?.setVolume(v); if (v > 0) playerRef.current?.unMute(); } catch { /* not ready yet */ }
+  };
+  return (
+    <div className="player__volume">
+      <span aria-hidden="true">{volume === 0 ? '🔇' : volume < 50 ? '🔉' : '🔊'}</span>
+      <input type="range" min={0} max={100} step={5} value={volume} aria-label="Volume" aria-valuetext={`${volume}%`}
+        onChange={(e) => change(Number(e.target.value))} />
     </div>
   );
 }
@@ -120,6 +148,7 @@ export function Player() {
         videoId: id,
         playerVars: { autoplay: 1, playsinline: 1, rel: 0, ...(start != null ? { start } : {}) },
         events: {
+          onReady: () => { try { playerRef.current?.setVolume(savedVolume()); } catch { /* keeps YouTube's */ } },
           onStateChange: (e) => {
             if (e.data === ENDED) onEndedRef.current();
             if (e.data === PLAYING && seekOnPlay.current) {
@@ -258,6 +287,7 @@ export function Player() {
           )}
           <button className="player__shrink" onClick={() => setMini(true)} aria-label="Shrink the player to a bubble">▾</button>
           {!hidden && !mini && <SeekBar playerRef={playerRef} trackId={track.youtube} />}
+          {!mini && <VolumeBar playerRef={playerRef} />}
           <button onClick={onClose} aria-label="Close player">×</button>
         </div>
       )}

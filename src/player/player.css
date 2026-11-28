@@ -33,6 +33,10 @@ html[data-motion='reduced'] .player__cover span { animation: none; }
 /* Computers: its own row under the title and buttons */
 .player__seek { order: 99; flex: 1 1 100%; display: flex; align-items: center; gap: 8px; padding: 2px 2px 0; font: 11px var(--mono); color: var(--muted); }
 .player__seek input { flex: 1; min-width: 0; accent-color: var(--accent); height: 28px; margin: 0; cursor: pointer; }
+/* Volume: computers only, under the seek bar (phones use their own volume buttons) */
+.player__volume { order: 100; flex: 1 1 100%; display: flex; align-items: center; gap: 8px; padding: 0 2px; font-size: 13px; }
+.player__volume input { flex: 1; min-width: 0; max-width: 160px; accent-color: var(--accent); height: 24px; margin: 0; cursor: pointer; }
+@media (max-width: 700px) { .player__volume { display: none; } }
 
 /* Pages scroll past it: room at the bottom so it never covers the end of a page */
 html.has-player:not(.on-galaxy) body { padding-bottom: 250px; }
