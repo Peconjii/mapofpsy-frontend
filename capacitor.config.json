@@ -16,7 +16,14 @@
       "showSpinner": false
     },
     "LocalNotifications": {
-      "iconColor": "#9d8cff"
+      "iconColor": "#9d8cff",
+      "smallIcon": "ic_stat_psy"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "alert",
+        "sound"
+      ]
     }
   }
 }

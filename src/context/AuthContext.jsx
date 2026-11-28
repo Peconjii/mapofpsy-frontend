@@ -1,5 +1,6 @@
 import { createContext, useState, useContext, useEffect } from 'react'
 import { forgetOffline } from '../api/offline.js'
+import { startPush, stopPush } from '../push.js'
 import api from '../api/backend'
 
 const AuthContext = createContext()
@@ -78,7 +79,13 @@ export function AuthProvider({ children }) {
         return response.data
     }
 
+    // The Android app: a logged-in phone gets push notifications
+    useEffect(() => {
+        if (user) startPush().catch(() => {})
+    }, [user?.username]) // eslint-disable-line react-hooks/exhaustive-deps
+
     function logout() {
+        stopPush()
         localStorage.removeItem('token')
         forgetOffline()
         setToken(null)

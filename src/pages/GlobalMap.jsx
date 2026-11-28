@@ -7,6 +7,7 @@ import { eventPin, matchPin } from '../components/mapPins.js'
 import { DARK_TILES_URL, DARK_TILES_ATTRIBUTION, DARK_TILES_MAX_ZOOM } from '../components/mapTiles.js'
 
 import usePageMeta from '../hooks/usePageMeta.js'
+import PageHint from '../components/PageHint.jsx'
 
 // Leaflet's map object is only reachable from a child of MapContainer, hence this tiny component
 function MapFlyTo({ targetCoords }) {
@@ -90,6 +91,9 @@ function GlobalMap() {
 
     return (
         <div className="page page--wide">
+            <PageHint id="map" title="World map">
+                Every pin is an upcoming event. Type a country, town or event to light it up, and tap a pin to open it.
+            </PageHint>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <header className="page-head m-0">
                     <div className="page-head__tag">// Earth · coordinates</div>

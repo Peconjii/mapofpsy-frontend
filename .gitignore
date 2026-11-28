@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .env
 map-of-psy-*.apk
+
+# Firebase config of the Android app: kept out of the public repo (download it from the Firebase console)
+android/app/google-services.json

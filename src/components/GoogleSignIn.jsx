@@ -83,7 +83,7 @@ function GoogleSignIn({ onNewAccount }) {
 
     // The button is drawn by Google again each time it is on screen (also after "Back")
     useEffect(() => {
-        if (!clientId || newAccount) return
+        if (!clientId || newAccount || isNative) return
         let cancelled = false
         loadGoogle().then(google => {
             if (cancelled || !buttonRef.current) return
@@ -129,6 +129,20 @@ function GoogleSignIn({ onNewAccount }) {
         }
     }
 
+    // In the Android app Google's web button can't work: the phone's own Google account picker gives the same token
+    async function nativeGoogle() {
+        setError('')
+        try {
+            const { SocialLogin } = await import('@capgo/capacitor-social-login')
+            await SocialLogin.initialize({ google: { webClientId: clientId, mode: 'online', skipAuthOnlyAuthorizationAfterSignIn: true } })
+            const { result } = await SocialLogin.login({ provider: 'google', options: {} })
+            if (result?.idToken) await handleCredential(result.idToken)
+        } catch (err) {
+            // Closing the account picker is not an error
+            if (!/cancel/i.test(String(err?.message || err))) setError("Google sign-in didn't work. Try again.")
+        }
+    }
+
     if (!clientId) return null
 
     if (newAccount) {
@@ -158,13 +172,12 @@ function GoogleSignIn({ onNewAccount }) {
     return (
         <div className="grid gap-4 mt-4">
             {error && <p className="notice m-0">{error}</p>}
-            <div ref={buttonRef} className="google-button" />
+            {isNative
+                ? <button type="button" className="btn btn--block" onClick={nativeGoogle}>Continue with Google</button>
+                : <div ref={buttonRef} className="google-button" />}
             <p className="mono text-xs muted text-center m-0">// or with a username</p>
         </div>
     )
 }
 
-// Google doesn't allow its sign-in inside an app's web view: in the Android app, email and password only (for now)
-export default function GoogleSignInOutsideApp(props) {
-    return isNative ? null : <GoogleSignIn {...props} />
-}
+export default GoogleSignIn

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { showGuide } from '../quickGuide.js'
 import { setReducedMotion, useReducedMotion } from '../motion.js'
 import { highContrast, setTheme } from '../theme.js'
 import { setGalaxyYear, toggleGalaxyTravel, useGalaxyYear } from '../galaxyYear.js'
@@ -42,6 +43,7 @@ function BottomNav() {
 }
 
 function MoreSheet({ onClose }) {
+    const navigate = useNavigate()
     const { user, logout } = useAuth()
     const reducedMotion = useReducedMotion()
     const galaxy = useGalaxyYear()
@@ -90,6 +92,9 @@ function MoreSheet({ onClose }) {
                     </button>
                     <button type="button" className="btn btn--ghost" onClick={() => setReducedMotion(!reducedMotion)} aria-pressed={!reducedMotion}>
                         Motion {reducedMotion ? 'off' : 'on'}
+                    </button>
+                    <button type="button" className="btn btn--ghost" onClick={() => { onClose(); navigate('/'); showGuide() }}>
+                        Guide
                     </button>
                 </div>
                 <div className="more-sheet__account">

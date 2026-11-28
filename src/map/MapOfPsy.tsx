@@ -314,6 +314,28 @@ function MapOfPsy() {
     const ids = (events ?? []).filter((e) => e.genres.some((g) => g.genreId === genreId)).map((e) => e.id);
     return { count: ids.length, when: period === 'MONTH' ? 'this month' : 'this week', onOpen: () => openFleet(ids) };
   };
+  // The quick guide (components/QuickGuide.jsx) moves the galaxy: a style's card, the next ship, everything closed
+  const guideRef = useRef<(what: string) => void>(() => {});
+  guideRef.current = (what) => {
+    const ships = (events ?? []).filter((e) => e.genres.length);
+    if (what === 'genre') {
+      // The style with the most ships right now, so its card has something to show
+      const count = new Map<string, number>();
+      ships.forEach((e) => e.genres.forEach((g) => count.set(g.genreId, (count.get(g.genreId) ?? 0) + 1)));
+      const best = [...count.entries()].filter(([id]) => genreById[id]).sort((a, b) => b[1] - a[1])[0]?.[0];
+      reveal(best ?? data.genres[0].id);
+    } else if (what === 'ship') {
+      const next = [...ships].sort((a, b) => (a.dateStart ?? '9').localeCompare(b.dateStart ?? '9'))[0];
+      if (next) openFleet([next.id]);
+    } else if (what === 'clear') {
+      closeAllRef.current();
+    }
+  };
+  useEffect(() => {
+    const onGuide = (e: Event) => guideRef.current((e as CustomEvent<string>).detail);
+    window.addEventListener('guide:galaxy', onGuide);
+    return () => window.removeEventListener('guide:galaxy', onGuide);
+  }, []);
   const openHarbour = () => {
     select(null);
     setHarbour(true);

@@ -7,6 +7,7 @@ import { GenreChip, GenreOptions } from '../components/AdminParts'
 import { genreById } from '../map/data/types'
 import useDebouncedValue from '../hooks/useDebouncedValue.js'
 import usePageMeta from '../hooks/usePageMeta.js'
+import PageHint from '../components/PageHint.jsx'
 
 // The genre filter uses the map's genres (?genre=forest). Links from before (?genre=Dark) still work.
 const OLD_GENRES = { Progressive: 'prog', 'Full On': 'fullon', Dark: 'dark', Forest: 'forest', Goa: 'goa', 'Hi-Tech': 'hitech', Zenonesque: 'zenon' }
@@ -93,6 +94,9 @@ function Events() {
 
     return (
         <div className="page page--wide">
+            <PageHint id="events" title="Events">
+                Search by event or town, or open Filters for country, dates, sound and near me. Tap an event to see its line-up and timetable.
+            </PageHint>
             <header className="page-head flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                     <div className="page-head__tag">// Departures · Goabase + Map of Psy</div>

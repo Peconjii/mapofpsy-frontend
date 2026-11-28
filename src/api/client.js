@@ -11,6 +11,8 @@ const api = axios.create({
 
 // Safely attach token only if it is a valid non-empty string
 api.interceptors.request.use(config => {
+    // A request that brings its own login keeps it (logging out in the app takes the phone off first)
+    if (config.headers.Authorization) return config
     const token = localStorage.getItem('token')
     if (token && token !== 'undefined' && token !== 'null' && token.trim() !== '') {
         config.headers.Authorization = `Bearer ${token}`

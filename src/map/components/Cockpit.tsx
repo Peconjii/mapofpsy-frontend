@@ -44,6 +44,12 @@ function departureLabel(dateStart: string | null): string {
 export function Cockpit({ period, onPeriod, events, view, onLook, onBoard, onHarbour, picked, festivalCount = 0 }: Props) {
   // Phones start with the console folded, so it doesn't cover the map
   const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 700px)').matches);
+  // The quick guide opens and folds it
+  useEffect(() => {
+    const onGuide = (e: Event) => setOpen((e as CustomEvent<boolean>).detail);
+    window.addEventListener('guide:cockpit', onGuide);
+    return () => window.removeEventListener('guide:cockpit', onGuide);
+  }, []);
   const { gigsByEvent } = useFollows();
   const fleets = useMemo(() => buildFleets(events ?? []), [events]);
   const shipCount = fleets.reduce((n, f) => n + f.events.length, 0);

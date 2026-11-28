@@ -551,3 +551,32 @@ html[data-theme="contrast"] :focus-visible { outline: 3px solid #111; outline-of
   font: 11px/1.4 'JetBrains Mono', monospace; letter-spacing: .06em; text-align: center;
 }
 .app-offline[hidden] { display: none; }
+
+/* Quick guide: a short tour on the real galaxy (QuickGuide.jsx). The lit part is a hole in the dark: a box with a
+   huge shadow around it; the card sits under or above it. */
+.guide { position: fixed; inset: 0; z-index: 80; }
+.guide__shade { position: absolute; inset: 0; background: rgba(5, 4, 13, .72); }
+.guide__spot { position: fixed; border: 2px solid #3ee6c4; border-radius: 6px; box-shadow: 0 0 0 9999px rgba(5, 4, 13, .72);
+    transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; pointer-events: none; }
+.guide__spot::after { content: ''; position: absolute; inset: -2px; border: 2px solid #3ee6c4; border-radius: 6px;
+    animation: guide-pulse 1.6s ease-out infinite; }
+@keyframes guide-pulse { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .guide__spot::after { animation: none; } .guide__spot { transition: none; } }
+.guide__card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 32px));
+    background: rgba(14, 12, 32, .98); border: 1px solid #2f2860; border-left: 4px solid #3ee6c4; padding: 20px; }
+.guide__card.is-pinned { top: auto; transform: translateX(-50%); }
+.guide__tag { margin: 0; color: #3ee6c4; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+.guide__title { margin: 8px 0 6px; font-size: 1.4rem; }
+.guide__text { margin: 0; color: #cfcaf2; line-height: 1.5; }
+.guide__dots { display: flex; gap: 6px; margin: 16px 0 12px; }
+.guide__dots span { width: 18px; height: 3px; background: #2f2860; }
+.guide__dots span.is-on { background: #3ee6c4; }
+.guide__buttons { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* One-time hints on a page (PageHint.jsx) */
+.page-hint { position: fixed; left: 16px; right: 16px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 70;
+    max-width: 440px; margin: 0 auto; display: flex; gap: 12px; align-items: flex-start; background: rgba(14, 12, 32, .98);
+    border: 1px solid #2f2860; border-left: 4px solid #3ee6c4; padding: 14px 16px; }
+.page-hint p { margin: 0; color: #cfcaf2; line-height: 1.45; font-size: .95rem; }
+.page-hint b { display: block; color: #3ee6c4; font: 500 .72rem var(--font-mono, monospace); letter-spacing: .18em;
+    text-transform: uppercase; margin-bottom: 4px; }
