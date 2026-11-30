@@ -887,7 +887,7 @@
         "Zyce"
       ],
       "production": {
-        "bass": "Off-beat bass or shorter rolling bass, heavy sidechain",
+        "bass": "Rolling bass locked to the kick, heavy sidechain",
         "kick": "Deep, round kick",
         "atmosphere": "Slow filter sweeps, minimal melodies, hypnotic loops"
       },
@@ -1696,7 +1696,7 @@
         "Hol Baumann"
       ],
       "production": {
-        "bass": "Deep, slow pads instead of a bassline",
+        "bass": "Deep pads over a slow, gently pulsing bassline",
         "kick": "Soft kick or none at all",
         "atmosphere": "Vast reverb, ethnic instruments, layered textures"
       },
