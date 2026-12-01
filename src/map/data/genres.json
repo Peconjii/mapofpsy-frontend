@@ -1142,7 +1142,8 @@
         "Digicult",
         "Ka-Sol",
         "Ocelot",
-        "Ajja"
+        "Ajja",
+        "Jumpstreet"
       ],
       "production": {
         "bass": "Groovy rolling bass",
@@ -1197,6 +1198,11 @@
           "artist": "Ajna",
           "title": "Search For The Divine",
           "youtube": "oG68KAha0Ec"
+        },
+        {
+          "artist": "Jumpstreet",
+          "title": "Nanodroppin",
+          "youtube": "8z8BKKZUHG8"
         }
       ]
     },
@@ -1223,7 +1229,8 @@
         "Archaic",
         "Mokiru",
         "Vox Fabri",
-        "Atriohm"
+        "Atriohm",
+        "Varazslo"
       ],
       "production": {
         "bass": "Fast, distorted rolling bass",
@@ -1298,6 +1305,12 @@
           "artist": "Atriohm",
           "title": "paranormal amplifier",
           "youtube": "yQPNIS3NkfM"
+        },
+        {
+          "artist": "Varazslo",
+          "title": "Hall of Purity",
+          "year": 2020,
+          "youtube": "c6ooyxngyhk"
         }
       ]
     },
@@ -1609,7 +1622,9 @@
         "Xikwri Neyrra",
         "Biomechanimal",
         "Hammerer",
-        "Highko"
+        "Highko",
+        "Varazslo",
+        "!luuli"
       ],
       "production": {
         "bass": "Fast, aggressive bass",
@@ -1669,6 +1684,11 @@
           "artist": "Psynetyk",
           "title": "Expansion Forzada",
           "youtube": "SycIrdAquiQ"
+        },
+        {
+          "artist": "!luuli",
+          "title": "Psydistic",
+          "youtube": "0WexJ2srCtw"
         }
       ]
     },
