@@ -1,0 +1,568 @@
+{
+ "checkedAt": "2026-12-01",
+ "genres": {
+  "goa": {
+   "bpm": {
+    "checked": 8,
+    "inRange": 7,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 12,
+    "found": 10,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 12,
+    "inWikipedia": 8,
+    "source": "Wikipedia"
+   }
+  },
+  "oldschool": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 8,
+    "found": 7,
+    "source": "MusicBrainz"
+   }
+  },
+  "psy": {
+   "bpm": {
+    "checked": 7,
+    "inRange": 5,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 8,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1996,
+    "earliestTagged": 2002,
+    "tagged": 10419,
+    "source": "MusicBrainz"
+   }
+  },
+  "fullon": {
+   "bpm": {
+    "checked": 7,
+    "inRange": 7,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 16,
+    "found": 9,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2001,
+    "earliestTagged": 2010,
+    "tagged": 83,
+    "source": "MusicBrainz"
+   }
+  },
+  "morning": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 8,
+    "source": "MusicBrainz"
+   }
+  },
+  "night": {
+   "bpm": {
+    "checked": 4,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 10,
+    "found": 7,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2005,
+    "earliestTagged": 2016,
+    "tagged": 12,
+    "source": "MusicBrainz"
+   }
+  },
+  "brazil": {
+   "bpm": {
+    "checked": 1,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 4,
+    "found": 4,
+    "source": "MusicBrainz"
+   }
+  },
+  "neogoa": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 10,
+    "found": 8,
+    "source": "MusicBrainz"
+   }
+  },
+  "mainstream": {
+   "bpm": {
+    "checked": 4,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 6,
+    "found": 6,
+    "source": "MusicBrainz"
+   }
+  },
+  "prog": {
+   "bpm": {
+    "checked": 5,
+    "inRange": 5,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 7,
+    "source": "MusicBrainz"
+   }
+  },
+  "offbeat": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 2,
+    "found": 2,
+    "source": "MusicBrainz"
+   }
+  },
+  "zenon": {
+   "bpm": {
+    "checked": 1,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 4,
+    "found": 2,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2004,
+    "earliestTagged": 2009,
+    "tagged": 75,
+    "source": "MusicBrainz"
+   }
+  },
+  "psytechno": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 4,
+    "found": 4,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2014,
+    "earliestTagged": 2008,
+    "tagged": 7,
+    "source": "MusicBrainz"
+   }
+  },
+  "twilight": {
+   "bpm": {
+    "checked": 5,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 8,
+    "found": 8,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2003,
+    "earliestTagged": 2009,
+    "tagged": 39,
+    "source": "MusicBrainz"
+   }
+  },
+  "dark": {
+   "bpm": {
+    "checked": 5,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 11,
+    "found": 9,
+    "source": "MusicBrainz"
+   }
+  },
+  "suomi": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 8,
+    "found": 6,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1997,
+    "earliestTagged": 1996,
+    "tagged": 31,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 2,
+    "inWikipedia": 1,
+    "source": "Wikipedia"
+   }
+  },
+  "forest": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 12,
+    "found": 7,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2007,
+    "earliestTagged": 2007,
+    "tagged": 148,
+    "source": "MusicBrainz"
+   }
+  },
+  "hitech": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 10,
+    "found": 5,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2010,
+    "earliestTagged": 2006,
+    "tagged": 132,
+    "source": "MusicBrainz"
+   }
+  },
+  "psycore": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 5,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2009,
+    "earliestTagged": 1997,
+    "tagged": 49,
+    "source": "MusicBrainz"
+   }
+  },
+  "psybient": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 3,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 8,
+    "found": 7,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1993,
+    "earliestTagged": 1994,
+    "tagged": 544,
+    "source": "MusicBrainz"
+   }
+  },
+  "psyworld": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 0,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 6,
+    "found": 4,
+    "source": "MusicBrainz"
+   }
+  },
+  "psydub": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 8,
+    "found": 7,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2004,
+    "earliestTagged": 2003,
+    "tagged": 8,
+    "source": "MusicBrainz"
+   }
+  },
+  "psystep": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 0,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 6,
+    "found": 4,
+    "source": "MusicBrainz"
+   }
+  },
+  "psybass": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 7,
+    "found": 6,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2005,
+    "earliestTagged": 2013,
+    "tagged": 2,
+    "source": "MusicBrainz"
+   }
+  },
+  "nitzhonot": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 5,
+    "found": 3,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1996,
+    "earliestTagged": 2021,
+    "tagged": 7,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 2,
+    "inWikipedia": 1,
+    "source": "Wikipedia"
+   }
+  },
+  "sapsy": {
+   "bpm": {
+    "checked": 4,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 9,
+    "source": "MusicBrainz"
+   }
+  },
+  "swedish": {
+   "bpm": {
+    "checked": 5,
+    "inRange": 4,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 8,
+    "source": "MusicBrainz"
+   }
+  },
+  "darkprog": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 8,
+    "found": 5,
+    "source": "MusicBrainz"
+   }
+  },
+  "psybreaks": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 9,
+    "found": 4,
+    "source": "MusicBrainz"
+   }
+  },
+  "psyrock": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 3,
+    "found": 3,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1965,
+    "earliestTagged": 1967,
+    "tagged": 25550,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 2,
+    "inWikipedia": 0,
+    "source": "Wikipedia"
+   }
+  },
+  "ebm": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 4,
+    "found": 4,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1981,
+    "earliestTagged": 1983,
+    "tagged": 15685,
+    "source": "MusicBrainz"
+   }
+  },
+  "newbeat": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 0,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 3,
+    "found": 3,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1987,
+    "earliestTagged": 1987,
+    "tagged": 1083,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 2,
+    "inWikipedia": 2,
+    "source": "Wikipedia"
+   }
+  },
+  "acidhouse": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 3,
+    "found": 3,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1987,
+    "earliestTagged": 1985,
+    "tagged": 2474,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 3,
+    "inWikipedia": 3,
+    "source": "Wikipedia"
+   }
+  },
+  "detroit": {
+   "bpm": {
+    "checked": 1,
+    "inRange": 1,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 3,
+    "found": 3,
+    "source": "MusicBrainz"
+   },
+   "links": {
+    "onMap": 2,
+    "inWikipedia": 0,
+    "source": "Wikipedia"
+   }
+  },
+  "frankfurt": {
+   "bpm": {
+    "checked": 3,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 4,
+    "found": 4,
+    "source": "MusicBrainz"
+   }
+  }
+ }
+}
