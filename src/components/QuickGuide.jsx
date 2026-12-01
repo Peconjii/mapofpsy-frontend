@@ -59,6 +59,8 @@ function boxOf(elements) {
 
 export default function QuickGuide() {
     const [step, setStep] = useState(() => {
+        // Not over a shared link to a style or ship (that visitor came to see it); it waits for their next visit
+        if (window.location.search) return null
         try { return localStorage.getItem(KEY) ? null : 0 } catch { return null }
     })
     const [box, setBox] = useState(null)

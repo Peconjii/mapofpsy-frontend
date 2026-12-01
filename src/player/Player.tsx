@@ -117,6 +117,18 @@ export function Player() {
   // Its genre on the galaxy, for "back to the star" from any page
   const { genre } = usePlayer();
   const wrapRef = useRef<HTMLDivElement>(null);
+  // Its height, for what stands on top of it (the galaxy's ship console): the volume and seek rows make it grow
+  const rootRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty('--player-height', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    const watch = new ResizeObserver(set);
+    watch.observe(el);
+    set();
+    return () => { watch.disconnect(); root.style.removeProperty('--player-height'); };
+  }, []);
   const playerRef = useRef<YTPlayer | null>(null);
   const onEndedRef = useRef(onEnded);
   onEndedRef.current = onEnded;
@@ -262,7 +274,7 @@ export function Player() {
   }, [mini]);
 
   return (
-    <section className={['player', hidden && 'is-hidden', mini && 'is-mini', opening && 'is-opening', drag.current?.moved && 'is-dragged'].filter(Boolean).join(' ')}
+    <section ref={rootRef} className={['player', hidden && 'is-hidden', mini && 'is-mini', opening && 'is-opening', drag.current?.moved && 'is-dragged'].filter(Boolean).join(' ')}
       style={bubbleStyle ? { left: bubbleStyle.x, top: bubbleStyle.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Player" hidden={!track?.youtube}
       onClickCapture={mini ? undefined : swallowGhostTap} onPointerUpCapture={mini ? undefined : swallowGhostTap}>
       {track?.youtube && (

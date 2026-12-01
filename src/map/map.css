@@ -371,8 +371,9 @@
   background-image: repeating-linear-gradient(0deg, rgb(var(--tint-rgb) / 0.025) 0 1px, transparent 1px 3px);
 }
 /* While a track plays (the site's mini player, src/player), the console sits on top of it */
-html.has-player .cockpit { bottom: 244px; }
-@media (max-width: 1100px) { html.has-player .cockpit { bottom: 206px; } }
+/* The player's real height (Player.tsx sets it) plus a gap; the old fixed heights stay as a fallback */
+html.has-player .cockpit { bottom: calc(var(--player-height, 216px) + 28px); }
+@media (max-width: 1100px) { html.has-player .cockpit { bottom: calc(var(--player-height, 178px) + 28px); } }
 @media (max-width: 760px) { html.has-player .cockpit { bottom: 64px; } }
 .cockpit.is-folded { padding-bottom: 10px; }
 .is-touring .cockpit { display: none; }
@@ -664,10 +665,14 @@ html[data-theme="contrast"] .radar__star { fill: #3d3a33; opacity: 1; }
   .cockpit.is-folded .cockpit__mini { white-space: nowrap; }
 }
 
-/* "▶ Hear it" under How it sounds: plays the style's first key track */
-.hud__hear {
-  display: inline-flex; gap: 6px; align-items: center; margin: 0 0 10px; padding: 6px 12px;
-  background: transparent; border: 1px solid var(--fam, var(--accent)); color: var(--fam, var(--accent));
-  font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
-}
-.hud__hear:hover { background: color-mix(in srgb, var(--fam, var(--accent)) 14%, transparent); }
+
+/* "Checked" on a style card (Checked.tsx): what the outside sources say, and a clear way to report a mistake */
+.hud__checked { margin: 4px 0 14px; }
+.hud__checked ul { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
+.hud__checked li span { font-family: var(--mono); }
+.hud__checked li.is-good span { color: var(--accent); }
+.hud__checked li.is-weak span { color: var(--muted); }
+.hud__checked li small { color: var(--muted); font: 11px var(--mono); }
+.hud__checked-note { margin: 0 0 8px; font: 11px var(--mono); color: var(--muted); }
+.hud__wrong { font: 12px var(--mono); color: var(--fam, var(--accent)); text-decoration: none; }
+.hud__wrong:hover { text-decoration: underline; }

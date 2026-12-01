@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchEventById, fetchEventDetails, fetchGenresForEvents } from '../api/events.js'
 import { data, genreById } from '../map/data/types'
-import { yearImage } from './yearImage.js'
 
 // "Your year in psy" on the profile: the events this account pressed I'm going on this year, as a few numbers
-// (events, countries, km between them), the sounds and the artists it saw the most, and a story picture to share.
+// (events, countries, km between them), and the sounds and the artists it saw the most.
 const MAX_EVENTS = 40
 
 function km(a, b) {
@@ -23,7 +22,6 @@ export default function YearInPsy({ going }) {
     const mine = going.filter(item => item.startsOn?.startsWith(String(year))).slice(0, MAX_EVENTS)
     const key = mine.map(item => item.eventId).join(',')
     const [stats, setStats] = useState(null)
-    const [busy, setBusy] = useState(false)
 
     useEffect(() => {
         if (!key) return
@@ -60,26 +58,6 @@ export default function YearInPsy({ going }) {
         return () => { cancelled = true }
     }, [key, year])
 
-    const share = async () => {
-        setBusy(true)
-        try {
-            const blob = await yearImage(stats)
-            const fileName = `my-${year}-in-psy.png`
-            const file = new File([blob], fileName, { type: 'image/png' })
-            if (navigator.canShare?.({ files: [file] })) {
-                await navigator.share({ files: [file], title: `My ${year} in psy` }).catch(() => {})
-            } else {
-                const link = document.createElement('a')
-                link.href = URL.createObjectURL(blob)
-                link.download = fileName
-                link.click()
-                setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
-            }
-        } finally {
-            setBusy(false)
-        }
-    }
-
     if (!mine.length) {
         return (
             <section className="panel year-psy">
@@ -108,7 +86,6 @@ export default function YearInPsy({ going }) {
                             {stats.artists.map(a => <span key={a.name}>{a.name}</span>)}
                         </p>
                     )}
-                    <button type="button" className="btn" onClick={share} disabled={busy}>{busy ? '…' : '📷 Share my year'}</button>
                 </>
             )}
         </section>
