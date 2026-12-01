@@ -9,6 +9,7 @@ import TimetableEditor from '../components/TimetableEditor.jsx'
 import OwnerNumbers from '../components/OwnerNumbers.jsx'
 import TrustPanel from '../components/TrustPanel.jsx'
 import LinkFields from '../components/LinkFields.jsx'
+import GigsWidgetCode from '../components/GigsWidgetCode.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { errorOf } from '../components/formErrors.js'
 import { WEEKDAY_DAY as DAY } from '../dates.js'
@@ -108,6 +109,8 @@ function OrganizerEdit() {
             <TrustPanel kind="ORGANIZER" id={slug} />
 
             <OwnerNumbers kind="organizer" id={slug} />
+
+            <GigsWidgetCode slug={slug} kind="organizers" />
 
             <section className="panel mb-4">
                 <h2 className="panel__label">Timetables of your events · {edit.events.length}</h2>

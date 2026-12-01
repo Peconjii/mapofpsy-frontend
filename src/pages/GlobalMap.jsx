@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchMapEvents } from '../api/backend.js'
+import { fetchGoingForEvents } from '../api/events.js'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import 'leaflet/dist/leaflet.css'
 import { eventPin, matchPin } from '../components/mapPins.js'
@@ -32,6 +33,26 @@ function GlobalMap() {
     const [loading, setLoading] = useState(true)
     const [searchTerm, setSearchTerm] = useState('')
     const [targetCoords, setTargetCoords] = useState(null)
+    // { [eventId]: { count } }: how many people pressed I'm going, fetched 100 events at a time (the backend's limit)
+    const [going, setGoing] = useState({})
+    useEffect(() => {
+        if (!events.length) return
+        const controller = new AbortController()
+        const parts = []
+        for (let i = 0; i < events.length; i += 100) parts.push(events.slice(i, i + 100))
+        Promise.all(parts.map(part => fetchGoingForEvents(part, controller.signal)))
+            .then(maps => { if (!controller.signal.aborted) setGoing(Object.assign({}, ...maps)) })
+        return () => controller.abort()
+    }, [events])
+    // Where people are going: towns by the number of I'm going on their events, no names
+    const towns = Object.values(events.reduce((acc, e) => {
+        const n = going[e.id]?.count ?? 0
+        if (!n || !e.nameTown) return acc
+        const key = `${e.nameTown}|${e.nameCountry ?? ''}`
+        acc[key] ??= { town: e.nameTown, country: e.nameCountry, count: 0, lat: e.lat, lon: e.lon }
+        acc[key].count += n
+        return acc
+    }, {})).sort((a, b) => b.count - a.count).slice(0, 6)
 
     useEffect(() => {
         let isMounted = true;
@@ -161,6 +182,9 @@ function GlobalMap() {
                                             <strong className="text-sm font-medium">{event.nameParty}</strong>
                                             <span className="muted text-xs">{[event.nameTown, event.nameCountry].filter(Boolean).join(', ')}</span>
                                             <span className="mono text-xs soft">{event.dateStart?.split('T')[0]}</span>
+                                            {going[event.id]?.count > 0 && (
+                                                <span className="mono text-xs" style={{ color: 'var(--accent)' }}>{going[event.id].count} going</span>
+                                            )}
                                             <Link to={`/events/${event.id}`} state={{ event }} className="link mono text-xs mt-1">
                                                 Line-up and details →
                                             </Link>
@@ -171,6 +195,20 @@ function GlobalMap() {
                         })}
                     </MapContainer>
                 </div>
+            )}
+            {towns.length > 0 && (
+                <section className="panel mt-6" aria-label="Where people are going">
+                    <h2 className="panel__label m-0">// Where people are going</h2>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                        {towns.map(t => (
+                            <button key={t.town + t.country} type="button" className="btn btn--ghost"
+                                onClick={() => setTargetCoords([t.lat, t.lon])}>
+                                {t.town}{t.country ? `, ${t.country}` : ''} · <span style={{ color: 'var(--accent)' }}>{t.count} going</span>
+                            </button>
+                        ))}
+                    </div>
+                    <p className="muted text-xs mt-3 mb-0">Counted from I'm going on upcoming events. No names, just numbers.</p>
+                </section>
             )}
         </div>
     )

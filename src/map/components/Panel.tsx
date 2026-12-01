@@ -396,6 +396,15 @@ export function Panel({
       {(g.production.bass || g.production.kick || g.production.atmosphere) && (
         <>
           <div className="hud__label">How it sounds</div>
+          {/* Read it, then hear it: the first key track that has a video */}
+          {(() => {
+            const sample = g.tracks.find((t) => t.youtube);
+            return sample && (
+              <button className="hud__hear" onClick={() => onPlay(sample, g.tracks.filter((t) => t.youtube))}>
+                ▶ Hear it · {sample.artist}
+              </button>
+            );
+          })()}
           <dl className="hud__specs">
             {g.production.bass && <><dt>BASS</dt><dd>{g.production.bass}</dd></>}
             {g.production.kick && <><dt>KICK</dt><dd>{g.production.kick}</dd></>}

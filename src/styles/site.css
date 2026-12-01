@@ -580,3 +580,24 @@ html[data-theme="contrast"] :focus-visible { outline: 3px solid #111; outline-of
 .page-hint p { margin: 0; color: #cfcaf2; line-height: 1.45; font-size: .95rem; }
 .page-hint b { display: block; color: #3ee6c4; font: 500 .72rem var(--font-mono, monospace); letter-spacing: .18em;
     text-transform: uppercase; margin-bottom: 4px; }
+
+/* The event as a ship (ShipManifest.jsx): its triangle in the genre's colour, then captain, crew, course, passengers */
+.ship-manifest { display: flex; gap: 24px; align-items: flex-start; border-left: 3px solid var(--c); }
+.ship-manifest__ship { width: 56px; height: 56px; flex: none; margin-top: 4px; filter: drop-shadow(0 0 12px var(--c)); }
+.ship-manifest__ship polygon { fill: var(--c); }
+.ship-manifest__rows { flex: 1; min-width: 0; }
+.ship-manifest dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 12px 0 0; font-size: .92rem; }
+.ship-manifest dt { font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); padding-top: 3px; }
+.ship-manifest dd { margin: 0; min-width: 0; }
+.ship-manifest__crew { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.ship-manifest__crew .badge { text-decoration: none; }
+.ship-manifest__crew a.badge:hover { color: var(--c); border-color: var(--c); }
+@media (max-width: 700px) { .ship-manifest { gap: 14px; } .ship-manifest__ship { width: 36px; height: 36px; } }
+
+/* "Your year in psy" on the profile (YearInPsy.jsx) */
+.year-psy__numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.year-psy__numbers div { border: 1px solid var(--line); padding: 12px; }
+.year-psy__numbers b { display: block; font: 700 1.8rem var(--display, inherit); color: var(--accent); }
+.year-psy__numbers span { font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.year-psy__line { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 0 0 12px; }
+.year-psy__line .field-label { margin: 0; width: 100%; }

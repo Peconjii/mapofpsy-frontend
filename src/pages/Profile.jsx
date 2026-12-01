@@ -15,6 +15,8 @@ import BuddySettingsForm from '../components/BuddySettingsForm.jsx'
 import MyCrews from '../components/crew/MyCrews.jsx'
 
 // "2026-10-14" in the browser's time zone, to compare with the dates the backend sends
+import YearInPsy from '../components/YearInPsy.jsx'
+
 function todayIso() {
     const now = new Date()
     return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
@@ -186,6 +188,8 @@ function Profile() {
                     className="switch shrink-0"
                 />
             </section>
+
+            {goingLoaded && <YearInPsy going={going.items} />}
 
             <section className="panel">
                 <h2 className="panel__label">Your crews</h2>

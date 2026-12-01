@@ -663,3 +663,11 @@ html[data-theme="contrast"] .radar__star { fill: #3d3a33; opacity: 1; }
   .cockpit.is-folded .cockpit__tag { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
   .cockpit.is-folded .cockpit__mini { white-space: nowrap; }
 }
+
+/* "▶ Hear it" under How it sounds: plays the style's first key track */
+.hud__hear {
+  display: inline-flex; gap: 6px; align-items: center; margin: 0 0 10px; padding: 6px 12px;
+  background: transparent; border: 1px solid var(--fam, var(--accent)); color: var(--fam, var(--accent));
+  font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+}
+.hud__hear:hover { background: color-mix(in srgb, var(--fam, var(--accent)) 14%, transparent); }

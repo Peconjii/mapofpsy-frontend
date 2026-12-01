@@ -13,6 +13,7 @@ import RemindButton from '../components/RemindButton.jsx'
 import { isNative } from '../native.js'
 import usePageMeta, { SITE_URL } from '../hooks/usePageMeta.js'
 import { artistSlug } from '../map/data/events'
+import ShipManifest from '../components/ShipManifest.jsx'
 import { useAuth } from '../context/AuthContext'
 import { data, genreById } from '../map/data/types'
 import { stageParts } from '../components/stageText.js'
@@ -365,6 +366,8 @@ function EventDetails() {
                     </div>
                 </div>
             </div>
+
+            <ShipManifest event={event} details={details} going={currentGoing} />
 
             {error && (
                 <p className="notice mt-6">

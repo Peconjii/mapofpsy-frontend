@@ -73,6 +73,7 @@ function Shell() {
       <Suspense fallback={null}>
         <Routes>
           <Route path="/embed/artists/:slug" element={<EmbedGigs />} />
+          <Route path="/embed/organizers/:slug" element={<EmbedGigs kind="organizers" />} />
         </Routes>
       </Suspense>
     )

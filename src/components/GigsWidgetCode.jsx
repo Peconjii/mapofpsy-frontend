@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { SITE_URL } from '../hooks/usePageMeta.js'
 
 // For the artist: "my next gigs" on their own website (an iframe that stays up to date) and the link for Linktree
-function GigsWidgetCode({ slug }) {
+// For an organizer (kind="organizers") the same, with their next events
+function GigsWidgetCode({ slug, kind = 'artists' }) {
+    const what = kind === 'organizers' ? 'events' : 'gigs'
     const [copied, setCopied] = useState('')
-    const widget = `${SITE_URL}/embed/artists/${encodeURIComponent(slug)}`
-    const page = `${SITE_URL}/artists/${encodeURIComponent(slug)}`
-    const code = `<iframe src="${widget}" title="Next gigs" width="100%" height="420" style="border:0"></iframe>`
+    const widget = `${SITE_URL}/embed/${kind}/${encodeURIComponent(slug)}`
+    const page = `${SITE_URL}/${kind}/${encodeURIComponent(slug)}`
+    const code = `<iframe src="${widget}" title="Next ${what}" width="100%" height="420" style="border:0"></iframe>`
 
     const copy = async (what, text) => {
         try {
@@ -20,10 +22,10 @@ function GigsWidgetCode({ slug }) {
     return (
         <section className="panel mb-4 grid gap-3">
             <div>
-                <h2 className="panel__label m-0">Your next gigs on your website</h2>
+                <h2 className="panel__label m-0">Your next {what} on your website</h2>
                 <p className="muted text-sm mt-1 mb-0">
-                    Paste this where your website takes HTML (an "embed" or "code" block): it always shows your next gigs
-                    from the line-ups. <a className="link" href={widget} target="_blank" rel="noopener noreferrer">See it ↗</a>
+                    Paste this where your website takes HTML (an "embed" or "code" block): it always shows your next {what}
+                    {kind === 'organizers' ? 'from Map of Psy.' : 'from the line-ups.'} <a className="link" href={widget} target="_blank" rel="noopener noreferrer">See it ↗</a>
                 </p>
             </div>
             <textarea className="field mono text-xs" rows={3} readOnly value={code} aria-label="Widget code"
