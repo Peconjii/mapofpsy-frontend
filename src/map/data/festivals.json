@@ -248,7 +248,8 @@
     "genres": [
       "hitech",
       "dark",
-      "psycore"
+      "psycore",
+      "experimental"
     ]
   },
   {
@@ -261,7 +262,8 @@
     "genres": [
       "hitech",
       "dark",
-      "psycore"
+      "psycore",
+      "experimental"
     ]
   },
   {
@@ -309,7 +311,8 @@
     "y": 2440,
     "genres": [
       "psycore",
-      "dark"
+      "dark",
+      "experimental"
     ]
   },
   {
