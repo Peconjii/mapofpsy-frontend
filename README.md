@@ -72,7 +72,7 @@ the site knows offered while typing.
 - A **guide on the first visit**: seven steps on the real galaxy (a style's card, the next ship, the ship console,
   the tabs), each lighting up the part it talks about; again from More → Guide. It waits when someone comes in on
   a shared link. One-time **tips** on Events and the world map.
-- **Checked** on every style card: what the monthly check (`scripts/check-galaxy.py`) found against outside
+- **Checked** on every style card: what the galaxy check (in the maintenance scripts) found against outside
   sources, weak results shown as weak, and "Something wrong here? Tell us".
 - **✎ Fix** on every star, artist, festival, label and key track opens the feedback form about it, and
   **+ Suggest a track** (on an artist) and **+ Suggest an artist** (on a genre) open it with fields for the
@@ -179,16 +179,9 @@ setting: the frontend asks the backend for it (`GOOGLE_CLIENT_ID` there), and wi
 
 ## Scripts
 
-Run from this folder with Python 3 (no packages needed). They only read and write files; nothing changes on the site
-until you commit the result.
-
-- `scripts/check-galaxy.py [report.md]`: checks the hand-written galaxy against outside sources (tempo of key
-  tracks on Deezer, tracks and style years on MusicBrainz, links on Wikipedia), writes a report and
-  `src/map/data/checks.json`, which the style cards show as **Checked**. About 30 minutes the first time
-  (MusicBrainz allows a request a second); answers are kept a week in `~/.cache/mapofpsy-checks`.
-- `scripts/find-artists.py [report.md]`: suggests artists who aren't on the map yet for the styles that need them
-  most (few artists or tracks, weak checks), from MusicBrainz tags, ranked by fans on Deezer. A list to check by
-  ear, not facts.
+The maintenance scripts (the galaxy check that writes `src/map/data/checks.json`, artist suggestions and proposals,
+the file-vs-site sync check, the dead link check) live in a separate private repository with the other tools that
+look after the site.
 
 The Android app (Capacitor) is in `android/`; how to build the APK is in [ANDROID.md](ANDROID.md).
 
