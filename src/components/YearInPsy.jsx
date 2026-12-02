@@ -2,20 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchEventById, fetchEventDetails, fetchGenresForEvents } from '../api/events.js'
 import { data, genreById } from '../map/data/types'
+import { top, travelled } from './yearStats.js'
 
 // "Your year in psy" on the profile: the events this account pressed I'm going on this year, as a few numbers
 // (events, countries, km between them), and the sounds and the artists it saw the most.
 const MAX_EVENTS = 40
-
-function km(a, b) {
-    const rad = Math.PI / 180
-    const dLat = (b.lat - a.lat) * rad
-    const dLon = (b.lon - a.lon) * rad
-    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2
-    return 6371 * 2 * Math.asin(Math.sqrt(h))
-}
-
-const top = (counts, n) => [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, n)
 
 export default function YearInPsy({ going }) {
     const year = new Date().getFullYear()
@@ -35,9 +26,6 @@ export default function YearInPsy({ going }) {
             if (cancelled) return
             const found = events.map((e, i) => e && { ...e, lineUp: details[i]?.lineUp ?? [] }).filter(Boolean)
                 .sort((a, b) => (a.dateStart ?? '').localeCompare(b.dateStart ?? ''))
-            const placed = found.filter(e => e.lat != null && e.lon != null)
-            let distance = 0
-            for (let i = 1; i < placed.length; i++) distance += km(placed[i - 1], placed[i])
             const genreCount = new Map()
             found.forEach(e => (genres[e.id] ?? []).forEach(g => {
                 if (genreById[g.genreId]) genreCount.set(g.genreId, (genreCount.get(g.genreId) ?? 0) + 1)
@@ -49,7 +37,7 @@ export default function YearInPsy({ going }) {
                 year,
                 events: found.length,
                 countries: new Set(found.map(e => e.nameCountry).filter(Boolean)).size,
-                km: Math.round(distance),
+                km: travelled(found),
                 genres: top(genreCount, 3).map(([id]) => ({ id, name: genreById[id].name, color: data.families[genreById[id].family].color })),
                 // An artist counts once they were on two of your line-ups; with one event, simply its first names
                 artists: top(artistCount, 3).filter(([, n]) => n > 1 || found.length === 1).map(([name]) => ({ name })),

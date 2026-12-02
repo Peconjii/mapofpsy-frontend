@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-01",
+ "checkedAt": "2026-12-02",
  "genres": {
   "goa": {
    "bpm": {
@@ -9,7 +9,13 @@
    },
    "tracks": {
     "checked": 12,
-    "found": 10,
+    "found": 11,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1990,
+    "earliestTagged": 1994,
+    "tagged": 2855,
     "source": "MusicBrainz"
    },
    "links": {
@@ -38,7 +44,7 @@
    },
    "tracks": {
     "checked": 9,
-    "found": 8,
+    "found": 9,
     "source": "MusicBrainz"
    },
    "year": {
@@ -56,7 +62,7 @@
    },
    "tracks": {
     "checked": 16,
-    "found": 9,
+    "found": 11,
     "source": "MusicBrainz"
    },
    "year": {
@@ -116,7 +122,7 @@
    },
    "tracks": {
     "checked": 10,
-    "found": 8,
+    "found": 10,
     "source": "MusicBrainz"
    }
   },
@@ -140,7 +146,13 @@
    },
    "tracks": {
     "checked": 9,
-    "found": 7,
+    "found": 8,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2000,
+    "earliestTagged": 2016,
+    "tagged": 1,
     "source": "MusicBrainz"
    }
   },
@@ -164,7 +176,7 @@
    },
    "tracks": {
     "checked": 4,
-    "found": 2,
+    "found": 3,
     "source": "MusicBrainz"
    },
    "year": {
@@ -199,8 +211,8 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 8,
-    "found": 8,
+    "checked": 10,
+    "found": 10,
     "source": "MusicBrainz"
    },
    "year": {
@@ -217,8 +229,8 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 11,
-    "found": 9,
+    "checked": 12,
+    "found": 10,
     "source": "MusicBrainz"
    }
   },
@@ -230,7 +242,7 @@
    },
    "tracks": {
     "checked": 8,
-    "found": 6,
+    "found": 7,
     "source": "MusicBrainz"
    },
    "year": {
@@ -253,7 +265,7 @@
    },
    "tracks": {
     "checked": 12,
-    "found": 7,
+    "found": 10,
     "source": "MusicBrainz"
    },
    "year": {
@@ -271,7 +283,7 @@
    },
    "tracks": {
     "checked": 10,
-    "found": 5,
+    "found": 7,
     "source": "MusicBrainz"
    },
    "year": {
@@ -288,14 +300,26 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 9,
-    "found": 5,
+    "checked": 10,
+    "found": 8,
     "source": "MusicBrainz"
    },
    "year": {
     "card": 2009,
     "earliestTagged": 1997,
     "tagged": 49,
+    "source": "MusicBrainz"
+   }
+  },
+  "experimental": {
+   "bpm": {
+    "checked": 2,
+    "inRange": 2,
+    "source": "Deezer"
+   },
+   "tracks": {
+    "checked": 11,
+    "found": 3,
     "source": "MusicBrainz"
    }
   },
@@ -355,7 +379,7 @@
    },
    "tracks": {
     "checked": 6,
-    "found": 4,
+    "found": 5,
     "source": "MusicBrainz"
    }
   },
@@ -367,7 +391,7 @@
    },
    "tracks": {
     "checked": 7,
-    "found": 6,
+    "found": 7,
     "source": "MusicBrainz"
    },
    "year": {
@@ -385,7 +409,7 @@
    },
    "tracks": {
     "checked": 5,
-    "found": 3,
+    "found": 4,
     "source": "MusicBrainz"
    },
    "year": {
@@ -420,7 +444,7 @@
    },
    "tracks": {
     "checked": 9,
-    "found": 8,
+    "found": 9,
     "source": "MusicBrainz"
    }
   },
@@ -432,7 +456,7 @@
    },
    "tracks": {
     "checked": 8,
-    "found": 5,
+    "found": 6,
     "source": "MusicBrainz"
    }
   },
@@ -445,6 +469,12 @@
    "tracks": {
     "checked": 9,
     "found": 4,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 2001,
+    "earliestTagged": 2013,
+    "tagged": 26,
     "source": "MusicBrainz"
    }
   },
@@ -544,6 +574,12 @@
    "tracks": {
     "checked": 3,
     "found": 3,
+    "source": "MusicBrainz"
+   },
+   "year": {
+    "card": 1985,
+    "earliestTagged": 1988,
+    "tagged": 286,
     "source": "MusicBrainz"
    },
    "links": {

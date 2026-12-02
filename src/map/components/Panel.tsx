@@ -389,7 +389,7 @@ export function Panel({
       <button className="hud__compare" onClick={() => onCompare(g.id)}>⇄ Compare</button>
       <div className="hud__stats">
         <span>DISCOVERED <b>≈{g.year}</b></span>
-        <span>TEMPO <b>{g.bpm[0]}–{g.bpm[1]} BPM</b></span>
+        <span>TEMPO <b>{g.bpm[0]}–{g.bpm[1]}{g.bpmOpen ? "+" : ""} BPM</b></span>
       </div>
       <p>{g.description}</p>
 

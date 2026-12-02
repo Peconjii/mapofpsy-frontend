@@ -48,7 +48,7 @@ export function Compare({ ids, playing, onChange, onPlay, onClose }: Props) {
         {[a, b].map((g, i) => (
           <div key={i} className="compare__bpm" style={{ ['--c' as string]: color(g) }}>
             <div className="compare__track"><i style={{ left: `${pct(g.bpm[0])}%`, width: `${pct(g.bpm[1]) - pct(g.bpm[0])}%` }} /></div>
-            <b>{g.bpm[0]}–{g.bpm[1]} BPM</b>
+            <b>{g.bpm[0]}–{g.bpm[1]}{g.bpmOpen ? "+" : ""} BPM</b>
           </div>
         ))}
 

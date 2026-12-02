@@ -8,13 +8,14 @@ import { artistSlug } from '../map/data/events'
 // the people who pressed I'm going are the passengers, and it flies in its genre's colour.
 export default function ShipManifest({ event, details, going }) {
     const [genres, setGenres] = useState([])
+    const eventId = event.id
     useEffect(() => {
         const controller = new AbortController()
-        fetchGenresForEvents([event], controller.signal).then(found => {
-            if (!controller.signal.aborted) setGenres((found[event.id] ?? []).filter(g => genreById[g.genreId]))
+        fetchGenresForEvents([{ id: eventId }], controller.signal).then(found => {
+            if (!controller.signal.aborted) setGenres((found[eventId] ?? []).filter(g => genreById[g.genreId]))
         })
         return () => controller.abort()
-    }, [event])
+    }, [eventId])
 
     const crew = (details?.lineUp ?? []).filter(line => line.artist)
     const main = genres[0] && genreById[genres[0].genreId]
@@ -36,9 +37,9 @@ export default function ShipManifest({ event, details, going }) {
                     <dt>Crew</dt>
                     <dd>{crew.length === 0 ? <span className="muted">Line-up not out yet</span> : (
                         <span className="ship-manifest__crew">
-                            {shown.map(line => line.artistSlug
-                                ? <Link key={line.artist} className="badge" to={`/artists/${encodeURIComponent(line.artistSlug)}`}>{line.artist}</Link>
-                                : <span key={line.artist} className="badge">{line.artist}</span>)}
+                            {shown.map((line, i) => line.artistSlug
+                                ? <Link key={i + line.artist} className="badge" to={`/artists/${encodeURIComponent(line.artistSlug)}`}>{line.artist}</Link>
+                                : <span key={i + line.artist} className="badge">{line.artist}</span>)}
                             {crew.length > shown.length && <span className="muted text-sm">+{crew.length - shown.length} more</span>}
                         </span>
                     )}</dd>
@@ -46,8 +47,11 @@ export default function ShipManifest({ event, details, going }) {
                     <dd>{main
                         ? <Link className="link" to={`/?genre=${main.id}`}>✦ {genres.map(g => genreById[g.genreId].name).join(' · ')}</Link>
                         : <span className="muted">In harbour: genre not known yet</span>}</dd>
-                    <dt>Passengers</dt>
-                    <dd>{going?.count > 0 ? `${going.count} going` : <span className="muted">Be the first: press I'm going</span>}</dd>
+                    {/* Without a count (still loading, or it couldn't be read) the row stays away */}
+                    {going && <>
+                        <dt>Passengers</dt>
+                        <dd>{going.count > 0 ? `${going.count} going` : <span className="muted">Be the first: press I'm going</span>}</dd>
+                    </>}
                 </dl>
             </div>
         </section>

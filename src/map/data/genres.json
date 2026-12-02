@@ -1203,6 +1203,12 @@
           "artist": "Jumpstreet",
           "title": "Nanodroppin",
           "youtube": "8z8BKKZUHG8"
+        },
+        {
+          "artist": "Jumpstreet & Siloka",
+          "title": "Overmotivated",
+          "year": 2025,
+          "youtube": "PzKrKYclNLE"
         }
       ]
     },
@@ -1612,6 +1618,7 @@
         160,
         200
       ],
+      "bpmOpen": true,
       "size": 0.8,
       "x": 1755,
       "y": 2275,
@@ -1689,6 +1696,135 @@
           "artist": "!luuli",
           "title": "Psydistic",
           "youtube": "0WexJ2srCtw"
+        }
+      ]
+    },
+    {
+      "id": "experimental",
+      "name": "Experimental",
+      "family": "dark",
+      "year": 2009,
+      "bpm": [
+        100,
+        220
+      ],
+      "bpmOpen": true,
+      "size": 0.6,
+      "x": 1380,
+      "y": 2340,
+      "description": "Psy that doesn't fit the other styles: no fixed tempo or time signature, more a sonic journey than a dancefloor track. It runs from slow experimental dark psy to fast experimental psycore.",
+      "artists": [
+        "Sectio Aurea",
+        "Audiopathik",
+        "Oblium",
+        "Sanathana",
+        "Rose Red Flechette",
+        "!luuli",
+        "Plankton",
+        "Barba Mutante",
+        "Okage"
+      ],
+      "production": {
+        "bass": "Anything from slow and sparse to fast and broken; often no steady bassline",
+        "kick": "Irregular, sometimes missing, odd time signatures",
+        "atmosphere": "Glitches, field recordings, ritual and ethnic sounds, abrupt changes"
+      },
+      "labels": [],
+      "countries": [
+        "Switzerland",
+        "Mexico",
+        "USA"
+      ],
+      "festivals": [
+        "Masters of Puppets",
+        "MoDem (Momento Demento)"
+      ],
+      "tracks": [
+        {
+          "artist": "Sectio Aurea",
+          "title": "UT",
+          "year": 2019,
+          "youtube": "lza9Tdy4Mb4"
+        },
+        {
+          "artist": "Audiopathik",
+          "title": "Everything is possible",
+          "youtube": "mBMsvYpFF0Y"
+        },
+        {
+          "artist": "Oblium",
+          "title": "A.T.B.O.D.",
+          "youtube": "qfkRJFKqCdo"
+        },
+        {
+          "artist": "Sanathana",
+          "title": "Vastu Shastra",
+          "youtube": "HOpO00HIFmA"
+        },
+        {
+          "artist": "Sanathana",
+          "title": "Pachamama's Embrace",
+          "youtube": "AMqCZ2_lDTQ"
+        },
+        {
+          "artist": "Rose Red Flechette",
+          "title": "Tragedian",
+          "youtube": "wVHFjV2ZLm0"
+        },
+        {
+          "artist": "Rose Red Flechette",
+          "title": "Infest Destiny",
+          "youtube": "PvNHF3U1PT8"
+        },
+        {
+          "artist": "Rose Red Flechette",
+          "title": "Penetrative",
+          "youtube": "EGwjcAruy0c"
+        },
+        {
+          "artist": "Sectio Aurea",
+          "title": "Giove",
+          "youtube": "wuqspWlTYIo"
+        },
+        {
+          "artist": "Sectio Aurea",
+          "title": "Baba French",
+          "youtube": "EkYrC-7BwFA"
+        },
+        {
+          "artist": "!luuli",
+          "title": "Uncurse Me",
+          "youtube": "bbMnaQEL-_4"
+        },
+        {
+          "artist": "Plankton",
+          "title": "Nearly Dead",
+          "youtube": "cDPJHy5_o_4"
+        },
+        {
+          "artist": "Plankton",
+          "title": "Resonnant Fear",
+          "youtube": "wHQngYAmpiA"
+        },
+        {
+          "artist": "Barba Mutante",
+          "title": "Secrav Loby",
+          "youtube": "JDyOyC4X76A"
+        },
+        {
+          "artist": "Barba Mutante & Glitchtrip",
+          "title": "Glitch Mutant Protocol",
+          "youtube": "GGPjLrgdz84"
+        },
+        {
+          "artist": "Okage",
+          "title": "Spiritual Linguistics",
+          "youtube": "2wKfcszagY4"
+        },
+        {
+          "artist": "Okage",
+          "title": "Demons",
+          "youtube": "Hx8p2bAeN3Q"
         }
       ]
     },
@@ -3018,6 +3154,14 @@
     [
       "prog",
       "offbeat"
+    ],
+    [
+      "dark",
+      "experimental"
+    ],
+    [
+      "psycore",
+      "experimental"
     ]
   ]
 }

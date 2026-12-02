@@ -69,6 +69,11 @@ the site knows offered while typing.
   than the intro.
 - Artist panels with tracks, labels, festivals and their **next gigs**.
 - Shareable links: `/?genre=forest&artist=Derango`, `/?ship=118537`.
+- A **guide on the first visit**: seven steps on the real galaxy (a style's card, the next ship, the ship console,
+  the tabs), each lighting up the part it talks about; again from More → Guide. It waits when someone comes in on
+  a shared link. One-time **tips** on Events and the world map.
+- **Checked** on every style card: what the monthly check (`scripts/check-galaxy.py`) found against outside
+  sources, weak results shown as weak, and "Something wrong here? Tell us".
 - **✎ Fix** on every star, artist, festival, label and key track opens the feedback form about it, and
   **+ Suggest a track** (on an artist) and **+ Suggest an artist** (on a genre) open it with fields for the
   track or artist, so listeners can fill the gaps.
@@ -79,7 +84,10 @@ the site knows offered while typing.
   and "this weekend" filters, infinite scroll.
 - Event page: line-up with a link to every artist, **timetable per stage**, venue, entry, description,
   organizer, map, aftermovie, reviews.
-- World map of every party (Leaflet), with star pins in the site's style.
+- World map of every party (Leaflet), with star pins in the site's style, how many are going to each, and the
+  towns people are going to (numbers only, no names).
+- The event page shows the party as a **ship**: captain (organizer), crew (the line-up), course (its genres) and
+  passengers (I'm going).
 - Artists (DJ, producer, live act) and organizers: everyone in the upcoming line-ups, each with a page.
 - **"+ Calendar"** (.ics) on every event; filters by map genre.
 
@@ -91,11 +99,15 @@ the site knows offered while typing.
 - **Owners**: an artist, organizer, label or festival edits its own page and sees numbers only it sees.
   "Is this you? **Claim this page**": an email on the page's official website makes it yours at once,
   otherwise an admin checks the link you send. **"Not on the map yet?"** asks for a page the site doesn't have.
+- **Widgets** for the owner's own website: an artist's next gigs (`/embed/artists/<slug>`) and an organizer's next
+  events (`/embed/organizers/<slug>`), always up to date.
 
 **Accounts**
 - Register (the email is confirmed with a link), log in (JWT), or **Continue with Google** (a new Google account
   picks a username first), and reset a forgotten password by email.
 - Favorites, "I'm going", reviews, reminder emails before saved events.
+- **Your year in psy** on the profile: events, countries and kilometres between them, top sounds, artists seen
+  most, from the events you pressed I'm going on.
 - **Follow artists** (☆ Follow): their ships get a spreading halo on the map, and an email arrives when they
   are added to a new line-up. The profile lists who you follow.
 - **Add an event** that isn't on Goabase: the line-up as **stage cards** (stage genre, set times, live) that
@@ -165,6 +177,21 @@ calls `http://localhost:8080`), so a change to it needs a redeploy. `vercel.json
 `index.html` so React Router can handle it. The Google client id for "Continue with Google" is not a build
 setting: the frontend asks the backend for it (`GOOGLE_CLIENT_ID` there), and without it there is no button.
 
+## Scripts
+
+Run from this folder with Python 3 (no packages needed). They only read and write files; nothing changes on the site
+until you commit the result.
+
+- `scripts/check-galaxy.py [report.md]`: checks the hand-written galaxy against outside sources (tempo of key
+  tracks on Deezer, tracks and style years on MusicBrainz, links on Wikipedia), writes a report and
+  `src/map/data/checks.json`, which the style cards show as **Checked**. About 30 minutes the first time
+  (MusicBrainz allows a request a second); answers are kept a week in `~/.cache/mapofpsy-checks`.
+- `scripts/find-artists.py [report.md]`: suggests artists who aren't on the map yet for the styles that need them
+  most (few artists or tracks, weak checks), from MusicBrainz tags, ranked by fans on Deezer. A list to check by
+  ear, not facts.
+
+The Android app (Capacitor) is in `android/`; how to build the APK is in [ANDROID.md](ANDROID.md).
+
 ## Project structure
 
 ```
@@ -188,6 +215,8 @@ src/
 - **Placements from the backend.** Which artist orbits which star lives in the database, so admins can change
   it. `placements.ts` loads it before the galaxy is drawn, waits at most 4 seconds, and otherwise keeps the
   placements bundled in `genres.json`. `content.ts` does the same for each genre's texts and key tracks.
+  The backend copies `genres.json` into its tables once; a genre new in the file gets its artists and card on the
+  next start, but a change to an existing genre needs Admin → Galaxy or a database migration.
 - **Ships.** `events.ts` places each party at the share-weighted middle of its genres' stars, moves it out of a
   star's glow, and groups parties within one grid cell into a fleet. The same fleets feed the cockpit radar.
 - **Live fleets.** `liveFleet.ts` turns a timetable into one ship per genre: each leaves the party's ship an

@@ -6,6 +6,8 @@ import { GUIDE_KEY as KEY } from '../quickGuide.js'
 // per browser/phone; "Guide" in the More sheet shows it again.
 const galaxy = (what) => window.dispatchEvent(new CustomEvent('guide:galaxy', { detail: what }))
 const cockpit = (open) => window.dispatchEvent(new CustomEvent('guide:cockpit', { detail: open }))
+// On phones the console starts folded and goes back to it; on a computer it starts open and stays so
+const fold = () => { if (phone()) cockpit(false) }
 const tabs = (...n) => () => [...document.querySelectorAll('.bottom-nav__tab')].filter((_, i) => n.includes(i))
 const one = (selector) => () => [document.querySelector(selector)].filter(Boolean)
 const openCard = one('.hud:not(.hud--idle)')
@@ -16,7 +18,7 @@ const phone = () => window.matchMedia('(max-width: 700px)').matches
 const STEPS = [
     { tag: 'Welcome aboard', title: 'Map of Psy',
         text: 'A galaxy of psytrance. Every glowing star is a style, from Goa to hi-tech, coloured by family. Here is a quick look around.',
-        enter: () => { galaxy('clear'); cockpit(false) } },
+        enter: () => { galaxy('clear'); fold() } },
     { tag: 'Styles', title: 'Tap a star',
         text: 'Tapping a style opens its card: its sound, history and key tracks. Zoom in close to see its artists orbiting.',
         enter: () => galaxy('genre'), target: openCard },
@@ -28,7 +30,7 @@ const STEPS = [
         enter: () => { galaxy('clear'); cockpit(true) }, target: one('.cockpit') },
     { tag: 'Tabs', title: 'Events · Map · Search',
         text: 'Events: the full list, soonest first, with filters. Map: where they are on the globe. Search: artists, labels, festivals and events.',
-        enter: () => cockpit(false), target: tabs(1, 2, 3),
+        enter: fold, target: tabs(1, 2, 3),
         desk: { title: 'Events · World map · Search', target: links('Events', 'World map', 'Search'),
             text: 'In the top bar. Events: the full list, soonest first, with filters. World map: where they are on the globe. Search: artists, labels, festivals and events.' } },
     { tag: 'More', title: 'The More tab',
@@ -93,6 +95,7 @@ export default function QuickGuide() {
     const close = () => {
         try { localStorage.setItem(KEY, '1') } catch { /* shows again next time */ }
         galaxy('clear')
+        fold()
         setStep(null)
         setBox(null)
     }

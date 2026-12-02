@@ -107,9 +107,13 @@ def mb_track(artist, title):
     return True, (min(real) if real else None)
 
 
+# Styles whose own name is a much wider tag on MusicBrainz ("experimental" is all experimental music)
+TAG_FOR = {'experimental': 'experimental psytrance'}
+
+
 def mb_tag_name(genre):
     # "Psybient / Psychill" -> "psybient"; "Full-on" -> "full-on"
-    return genre['name'].split('/')[0].strip().lower()
+    return TAG_FOR.get(genre['id'], genre['name'].split('/')[0].strip().lower())
 
 
 def mb_earliest(tag):

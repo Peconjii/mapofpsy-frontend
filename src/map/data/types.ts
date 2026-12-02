@@ -21,6 +21,8 @@ export interface Genre {
   family: FamilyId;
   year: number;
   bpm: [number, number];
+  /** The top of the range is open ("220+ BPM"): the style has tracks faster than that */
+  bpmOpen?: boolean;
   /** Relative star size (popularity) */
   size: number;
   /** Position in galaxy world coordinates */
