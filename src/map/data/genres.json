@@ -45,7 +45,8 @@
         "Total Eclipse",
         "Pleiadians",
         "Koxbox",
-        "Prana"
+        "Prana",
+        "Hux Flux"
       ],
       "production": {
         "bass": "Pulsing 16th-note bassline, often from an analog synth",
@@ -251,7 +252,8 @@
         "Space Tribe",
         "X-Dream",
         "Cosmic Dimension",
-        "Alien Project"
+        "Alien Project",
+        "Hux Flux"
       ],
       "production": {
         "bass": "The rolling bass starts replacing Goa lines",
@@ -319,6 +321,18 @@
           "artist": "Psysex",
           "title": "Blasting Carrots",
           "youtube": "sm8LKtKjuzk"
+        },
+        {
+          "artist": "Hux Flux",
+          "title": "Idiot",
+          "year": 1999,
+          "youtube": "-o-gCOSrJnI",
+          "famous": true
+        },
+        {
+          "artist": "Hux Flux",
+          "title": "Monkey Business",
+          "youtube": "KYRGHBd__CI"
         }
       ]
     },
@@ -483,7 +497,8 @@
         "Bliss",
         "Ajja",
         "Ital",
-        "Sesto Sento"
+        "Sesto Sento",
+        "Digicult"
       ],
       "production": {
         "bass": "Rolling bass with a softer tone",
@@ -547,6 +562,11 @@
           "artist": "Tristan & Bliss",
           "title": "Meltdown",
           "youtube": "cz1XgN7UB6c"
+        },
+        {
+          "artist": "Digicult & Hux Flux",
+          "title": "The Moksha Medicine",
+          "youtube": "CQ8WNrkSTWE"
         }
       ]
     },
@@ -718,7 +738,8 @@
         "E-Mantra",
         "Chi-A.D.",
         "Hypnoxock",
-        "Imba"
+        "Imba",
+        "Ajna"
       ],
       "production": {
         "bass": "Goa-style 16th-note lines",
@@ -788,6 +809,11 @@
           "artist": "Imba",
           "title": "Impossible Astronaut",
           "youtube": "EdGZ9y5smSc"
+        },
+        {
+          "artist": "Ajna",
+          "title": "Search For The Divine",
+          "youtube": "oG68KAha0Ec"
         }
       ]
     },
@@ -884,7 +910,8 @@
         "Interactive Noise",
         "Tegma",
         "Morten Granau",
-        "Zyce"
+        "Zyce",
+        "Digicult"
       ],
       "production": {
         "bass": "Rolling bass locked to the kick, heavy sidechain",
@@ -1136,14 +1163,11 @@
       "y": 1274,
       "description": "Between full-on and dark: a dark atmosphere, but with groove and melodies.",
       "artists": [
-        "Hux Flux",
         "Xikwri Neyrra",
-        "Ajna",
-        "Digicult",
-        "Ka-Sol",
-        "Ocelot",
         "Ajja",
-        "Jumpstreet"
+        "Jumpstreet",
+        "Rezonant",
+        "Render"
       ],
       "production": {
         "bass": "Groovy rolling bass",
@@ -1158,48 +1182,6 @@
       "festivals": [],
       "tracks": [
         {
-          "artist": "Hux Flux",
-          "title": "Idiot",
-          "year": 1999,
-          "youtube": "-o-gCOSrJnI",
-          "famous": true
-        },
-        {
-          "artist": "Hux Flux",
-          "title": "Monkey Business",
-          "youtube": "KYRGHBd__CI"
-        },
-        {
-          "artist": "Ka-Sol",
-          "title": "Skreno",
-          "youtube": "uvbRMoLHImo"
-        },
-        {
-          "artist": "Ocelot",
-          "title": "Damn",
-          "youtube": "pkDl5tIogYs"
-        },
-        {
-          "artist": "Ka-Sol",
-          "title": "The Light",
-          "youtube": "Eg-Qd9k2pSw"
-        },
-        {
-          "artist": "Ocelot",
-          "title": "RTT",
-          "youtube": "AhE56Ub6BWk"
-        },
-        {
-          "artist": "Digicult & Hux Flux",
-          "title": "The Moksha Medicine",
-          "youtube": "CQ8WNrkSTWE"
-        },
-        {
-          "artist": "Ajna",
-          "title": "Search For The Divine",
-          "youtube": "oG68KAha0Ec"
-        },
-        {
           "artist": "Jumpstreet",
           "title": "Nanodroppin",
           "youtube": "8z8BKKZUHG8"
@@ -1209,6 +1191,17 @@
           "title": "Overmotivated",
           "year": 2025,
           "youtube": "PzKrKYclNLE"
+        },
+        {
+          "artist": "Rezonant",
+          "title": "Time Code",
+          "year": 2019,
+          "youtube": "EKP6m478eew"
+        },
+        {
+          "artist": "Render & Oxyflux",
+          "title": "S-Ex Machina",
+          "youtube": "i6Yw2Ut1EsY"
         }
       ]
     },
@@ -1237,7 +1230,8 @@
         "Vox Fabri",
         "Atriohm",
         "Varazslo",
-        "Egon's Embrace"
+        "Egon's Embrace",
+        "Ocelot"
       ],
       "production": {
         "bass": "Fast, distorted rolling bass",
@@ -1318,6 +1312,16 @@
           "title": "Hall of Purity",
           "year": 2020,
           "youtube": "c6ooyxngyhk"
+        },
+        {
+          "artist": "Ocelot",
+          "title": "Damn",
+          "youtube": "pkDl5tIogYs"
+        },
+        {
+          "artist": "Torog",
+          "title": "Obscured by Clouds",
+          "youtube": "5z9Ei33EIoY"
         }
       ]
     },
@@ -1609,11 +1613,6 @@
           "artist": "Kashyyyk",
           "title": "Teonanacatl",
           "youtube": "Aci1_huKLFo"
-        },
-        {
-          "artist": "Torog",
-          "title": "Obscured by Clouds",
-          "youtube": "5z9Ei33EIoY"
         },
         {
           "artist": "Zis0ky",

@@ -1306,22 +1306,6 @@
       "fullon"
     ]
   },
-  "Ka-Sol": {
-    "musicbrainz": "f7dc12b6-6faa-461f-b5ca-621485c0f1ae",
-    "discogs": 74469,
-    "tags": [
-      "psy-trance",
-      "psychedelic",
-      "psychedelic trance",
-      "trance",
-      "forest psytrance",
-      "dark psytrance"
-    ],
-    "check": {
-      "twilight": "related"
-    },
-    "suggest": []
-  },
   "Ocelot": {
     "musicbrainz": "febb200b-f91c-476f-a2aa-815126ed072d",
     "discogs": 51514,
