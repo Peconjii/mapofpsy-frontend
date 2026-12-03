@@ -614,7 +614,8 @@
         "Tristan",
         "Cosinus",
         "Rezonant",
-        "Fungus Funk"
+        "Fungus Funk",
+        "RENDER"
       ],
       "production": {
         "bass": "Rolling bass with more distortion",
@@ -1201,7 +1202,7 @@
         "Ajja",
         "Jumpstreet",
         "Rezonant",
-        "Render"
+        "RENDER"
       ],
       "production": {
         "bass": "Groovy rolling bass",
@@ -1233,7 +1234,7 @@
           "youtube": "EKP6m478eew"
         },
         {
-          "artist": "Render & Oxyflux",
+          "artist": "RENDER & Oxyflux",
           "title": "S-Ex Machina",
           "youtube": "i6Yw2Ut1EsY"
         }
