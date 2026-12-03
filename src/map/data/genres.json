@@ -364,7 +364,8 @@
         "Freedom Fighters",
         "Burn In Noise",
         "Wrecked Machines",
-        "E-Clip"
+        "E-Clip",
+        "Digicult"
       ],
       "production": {
         "bass": "Classic rolling bass: kick plus three bass notes in between",
@@ -935,7 +936,6 @@
         "Tegma",
         "Morten Granau",
         "Zyce",
-        "Digicult",
         "E-Clip"
       ],
       "production": {
@@ -1237,6 +1237,13 @@
           "artist": "RENDER & Oxyflux",
           "title": "S-Ex Machina",
           "youtube": "i6Yw2Ut1EsY"
+        },
+        {
+          "artist": "RENDER, Braincell & Siloka",
+          "title": "Kill Bills",
+          "year": 2024,
+          "youtube": "UiO5703oitY",
+          "drop": 163
         }
       ]
     },
