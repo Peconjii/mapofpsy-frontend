@@ -4,6 +4,7 @@ import { buildFleets, HARBOUR, type EventPeriod, type MapEvent } from '../data/e
 import type { ViewBounds } from '../galaxy/Galaxy';
 import { useFollows } from '../../context/FollowsContext';
 import { startOfToday } from '../../dates.js';
+import { GUIDE_EVENTS } from '../../quickGuide.js';
 
 interface Props {
   period: EventPeriod | null;
@@ -47,8 +48,8 @@ export function Cockpit({ period, onPeriod, events, view, onLook, onBoard, onHar
   // The quick guide opens and folds it
   useEffect(() => {
     const onGuide = (e: Event) => setOpen((e as CustomEvent<boolean>).detail);
-    window.addEventListener('guide:cockpit', onGuide);
-    return () => window.removeEventListener('guide:cockpit', onGuide);
+    window.addEventListener(GUIDE_EVENTS.cockpit, onGuide);
+    return () => window.removeEventListener(GUIDE_EVENTS.cockpit, onGuide);
   }, []);
   const { gigsByEvent } = useFollows();
   const fleets = useMemo(() => buildFleets(events ?? []), [events]);

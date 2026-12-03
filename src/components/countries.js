@@ -8,7 +8,8 @@ try {
     names = null
 }
 
-export const countryName = (code) => (code && names?.of(code)) || code || ''
+// A two-letter code becomes its English name; anything else (an old free-text country) is shown as it is
+export const countryName = (code) => (/^[A-Z]{2}$/.test(code || '') && names?.of(code)) || code || ''
 
 export const flag = (code) => (code ? String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '')
 

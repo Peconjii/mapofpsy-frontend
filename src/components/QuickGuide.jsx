@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { GUIDE_KEY as KEY } from '../quickGuide.js'
+import { GUIDE_EVENTS, GUIDE_KEY as KEY } from '../quickGuide.js'
+import { markSeen, seen } from '../seen.js'
 
 // The first time someone opens the galaxy: a short tour on the real map. Each step moves the galaxy (opens a style,
 // the next ship, the ship console) and lights up the part it talks about; the rest of the screen goes dark. Seen once
 // per browser/phone; "Guide" in the More sheet shows it again.
-const galaxy = (what) => window.dispatchEvent(new CustomEvent('guide:galaxy', { detail: what }))
-const cockpit = (open) => window.dispatchEvent(new CustomEvent('guide:cockpit', { detail: open }))
+const galaxy = (what) => window.dispatchEvent(new CustomEvent(GUIDE_EVENTS.galaxy, { detail: what }))
+const cockpit = (open) => window.dispatchEvent(new CustomEvent(GUIDE_EVENTS.cockpit, { detail: open }))
 // On phones the console starts folded and goes back to it; on a computer it starts open and stays so
 const fold = () => { if (phone()) cockpit(false) }
 const tabs = (...n) => () => [...document.querySelectorAll('.bottom-nav__tab')].filter((_, i) => n.includes(i))
@@ -63,14 +64,14 @@ export default function QuickGuide() {
     const [step, setStep] = useState(() => {
         // Not over a shared link to a style or ship (that visitor came to see it); it waits for their next visit
         if (window.location.search) return null
-        try { return localStorage.getItem(KEY) ? null : 0 } catch { return null }
+        return seen(KEY) ? null : 0
     })
     const [box, setBox] = useState(null)
 
     useEffect(() => {
         const open = () => setStep(0)
-        window.addEventListener('quick-guide', open)
-        return () => window.removeEventListener('quick-guide', open)
+        window.addEventListener(GUIDE_EVENTS.open, open)
+        return () => window.removeEventListener(GUIDE_EVENTS.open, open)
     }, [])
 
     // Each step moves the galaxy once, then follows its target while the camera flies and panels slide in
@@ -93,7 +94,7 @@ export default function QuickGuide() {
 
     if (step === null) return null
     const close = () => {
-        try { localStorage.setItem(KEY, '1') } catch { /* shows again next time */ }
+        markSeen(KEY)
         galaxy('clear')
         fold()
         setStep(null)

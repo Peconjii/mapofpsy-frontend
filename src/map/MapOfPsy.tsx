@@ -1,3 +1,4 @@
+import { GUIDE_EVENTS } from '../quickGuide.js';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -333,8 +334,8 @@ function MapOfPsy() {
   };
   useEffect(() => {
     const onGuide = (e: Event) => guideRef.current((e as CustomEvent<string>).detail);
-    window.addEventListener('guide:galaxy', onGuide);
-    return () => window.removeEventListener('guide:galaxy', onGuide);
+    window.addEventListener(GUIDE_EVENTS.galaxy, onGuide);
+    return () => window.removeEventListener(GUIDE_EVENTS.galaxy, onGuide);
   }, []);
   const openHarbour = () => {
     select(null);
