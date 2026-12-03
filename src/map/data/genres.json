@@ -363,7 +363,8 @@
         "Hypnoise",
         "Freedom Fighters",
         "Burn In Noise",
-        "Wrecked Machines"
+        "Wrecked Machines",
+        "E-Clip"
       ],
       "production": {
         "bass": "Classic rolling bass: kick plus three bass notes in between",
@@ -498,7 +499,9 @@
         "Ajja",
         "Ital",
         "Sesto Sento",
-        "Digicult"
+        "Digicult",
+        "Braincell",
+        "Mandala"
       ],
       "production": {
         "bass": "Rolling bass with a softer tone",
@@ -567,6 +570,26 @@
           "artist": "Digicult & Hux Flux",
           "title": "The Moksha Medicine",
           "youtube": "CQ8WNrkSTWE"
+        },
+        {
+          "artist": "Braincell",
+          "title": "Back In The Woods",
+          "youtube": "eGrp-Yv9Zi0"
+        },
+        {
+          "artist": "Braincell & Martian Arts",
+          "title": "Groovy Days",
+          "youtube": "fRI74MzpUtk"
+        },
+        {
+          "artist": "Mandala",
+          "title": "Chasing That Feeling",
+          "youtube": "1TYoK_SovT0"
+        },
+        {
+          "artist": "Mandala & Laughing Buddha",
+          "title": "Weirder and Weirder",
+          "youtube": "fQC0_yvyptI"
         }
       ]
     },
@@ -911,7 +934,8 @@
         "Tegma",
         "Morten Granau",
         "Zyce",
-        "Digicult"
+        "Digicult",
+        "E-Clip"
       ],
       "production": {
         "bass": "Rolling bass locked to the kick, heavy sidechain",
@@ -983,6 +1007,16 @@
           "title": "Source Code",
           "year": 2011,
           "youtube": "dSapDLR53OY"
+        },
+        {
+          "artist": "E-Clip",
+          "title": "Chat With A Fire",
+          "youtube": "Qex-6joqrUI"
+        },
+        {
+          "artist": "E-Clip",
+          "title": "Wind Of Change",
+          "youtube": "SIbXRFVXgYQ"
         }
       ]
     },
