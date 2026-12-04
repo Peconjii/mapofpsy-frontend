@@ -11,7 +11,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/app -w /app node:
 mkdir -p "$HOME/.cache/mapofpsy-gradle"
 docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -e GRADLE_USER_HOME=/gradle -e MAPOFPSY_SIGNING=/k/android-signing.properties \
   -v "$HOME/.cache/mapofpsy-gradle":/gradle -v "$K":/k:ro -v "$PWD":/app -w /app/android mapofpsy-android-build \
-  sh -c './gradlew --no-daemon -q assembleRelease 2>&1 | grep -iE "error|fail|wrong" || true'
+  sh -c 'sh ./gradlew --no-daemon -q assembleRelease 2>&1 | grep -iE "error|fail|wrong" || true'
 APK=android/app/build/outputs/apk/release/app-release.apk
 [ -f "$APK" ] || { echo "APK not built"; exit 1; }
 V=$(grep -o 'versionName "[^"]*"' android/app/build.gradle | cut -d'"' -f2)

@@ -25,6 +25,7 @@
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
     "@capgo/capacitor-social-login": "^8.7.13",
+    "@capgo/capacitor-updater": "8.54.2",
     "@vercel/analytics": "^1.6.1",
     "axios": "^1.17.0",
     "leaflet": "^1.9.4",

@@ -13,6 +13,16 @@ In a browser nothing changes: every app-only part checks `isNative`.
 - Not yet: Google sign-in (Google blocks it inside an app's web view; needs the native plugin and an Android
   OAuth client), push notifications (Firebase), links that open in the app (App Links), the quick guide.
 
+## Updates
+- **Live updates** (`src/liveUpdate.js`, plugin `@capgo/capacitor-updater`, no Capgo account or cloud): on every push to
+  master, `.github/workflows/app-web-update.yml` builds the site for the app, zips it and puts it on the pre-release
+  `app-web` with `latest.json` (version, SHA-256, and the app version it needs: `versionName` from `build.gradle`).
+  The app checks it at start, downloads a newer package and switches to it the next time it goes to the background.
+  A package that fails to start is rolled back by the plugin. So site changes reach the app without a new APK.
+- **A new APK** is needed only for native changes (a new Capacitor plugin, permissions, icon, Android settings):
+  raise `versionName`; packages built after that need the new app, and older apps show the new-version note instead
+  (`src/appUpdate.js`: GitHub's `app-X.Y.Z` releases with an .apk, "Download" / "Later").
+
 ## The address
 The app runs at `https://mapofpsy.com` inside the phone (`server.hostname`), so the backend's CORS already lets it in.
 The backend address is in `.env.android` (now Render; change it there when the box takes over).

@@ -1,0 +1,64 @@
+name: App live update
+
+# Every push to master: the site, built for the Android app, as a package the app downloads by itself
+# (src/liveUpdate.js). It goes to the pre-release "app-web": latest.json says which package is the newest,
+# which app version it needs ("native", from android/app/build.gradle) and its SHA-256.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-web-update
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Build and publish the app package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Tests
+        run: npm test
+
+      - name: Build the site for the app
+        run: npx vite build --mode android --outDir app-bundle --emptyOutDir
+
+      - name: Pack it
+        id: pack
+        run: |
+          VERSION="$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          NATIVE="$(grep -o 'versionName "[^"]*"' android/app/build.gradle | cut -d'"' -f2)"
+          ZIP="bundle-$VERSION.zip"
+          (cd app-bundle && zip -qr "../$ZIP" .)
+          SUM="$(sha256sum "$ZIP" | cut -d' ' -f1)"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/app-web/$ZIP"
+          printf '{"version":"%s","native":"%s","url":"%s","checksum":"%s"}\n' "$VERSION" "$NATIVE" "$URL" "$SUM" > latest.json
+          cat latest.json
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to the app-web pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app-web >/dev/null 2>&1 || gh release create app-web --prerelease \
+            --title "App live update (automatic)" \
+            --notes "Made by the App live update workflow on every push to master. Not for download by hand."
+          # The package first, then the manifest that points to it
+          gh release upload app-web "${{ steps.pack.outputs.zip }}"
+          gh release upload app-web latest.json --clobber
+          # Keep the three newest packages
+          gh release view app-web --json assets --jq '[.assets[] | select(.name | startswith("bundle-"))] | sort_by(.createdAt) | reverse | .[3:] | .[].name' \
+            | while read -r old; do gh release delete-asset app-web "$old" --yes; done

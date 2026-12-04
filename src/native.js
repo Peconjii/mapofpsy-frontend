@@ -44,6 +44,9 @@ export async function startNative() {
     Network.getStatus().then(s => show(s.connected)).catch(() => {})
     Network.addListener('networkStatusChange', s => show(s.connected))
 
+    // A newer site package: downloaded now, used from the next time the app is reopened (liveUpdate.js)
+    import('./liveUpdate.js').then(({ liveUpdate }) => liveUpdate()).catch(() => {})
+
     // A newer app version on GitHub: a note with a download link (appUpdate.js)
     App.getInfo()
         .then(({ version }) => import('./appUpdate.js').then(({ checkForUpdate }) => checkForUpdate(version)))
