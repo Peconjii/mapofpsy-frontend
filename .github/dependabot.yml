@@ -22,3 +22,11 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  # Android app (Gradle): security fixes only. The rest is set by Capacitor on `cap sync`, so no monthly updates
+  # here (a limit of 0 turns off version updates but keeps security updates).
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
