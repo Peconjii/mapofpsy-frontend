@@ -43,4 +43,9 @@ export async function startNative() {
     const show = (connected) => { bar.hidden = connected }
     Network.getStatus().then(s => show(s.connected)).catch(() => {})
     Network.addListener('networkStatusChange', s => show(s.connected))
+
+    // A newer app version on GitHub: a note with a download link (appUpdate.js)
+    App.getInfo()
+        .then(({ version }) => import('./appUpdate.js').then(({ checkForUpdate }) => checkForUpdate(version)))
+        .catch(() => {})
 }

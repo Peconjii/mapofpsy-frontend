@@ -292,6 +292,10 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
   onSelectRef.current = onSelect;
   const onSelectArtistRef = useRef(onSelectArtist);
   onSelectArtistRef.current = onSelectArtist;
+  // On a phone a finger often lands on a star, label or ship and then drags the map: that touch ends as a "tap"
+  // on the thing under it, which flew the camera back. A press that moved the map is a drag, never a tap.
+  const draggedRef = useRef(false);
+  const tap = (handler: () => void) => () => { if (!draggedRef.current) handler(); };
 
   // Set up the Pixi scene (once)
   useEffect(() => {
@@ -312,6 +316,11 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
         events: app.renderer.events,
       });
       vp.drag().pinch().wheel().decelerate().clampZoom({ minScale: 0.23, maxScale: 3 });
+      // Each new press starts as a possible tap; moving the map (past the viewport's small threshold) or pinching
+      // turns it into a drag
+      vp.on('pointerdown', () => { draggedRef.current = false; });
+      vp.on('drag-start', () => { draggedRef.current = true; });
+      vp.on('pinch-start', () => { draggedRef.current = true; });
       // A tap (not a drag) that lands on nothing but space
       vp.on('clicked', (e: { event: { target: unknown } }) => { if (e.event.target === vp) onBackgroundRef.current?.(); });
       // Leave room for the top bar so the northern stars are not hidden under it
@@ -415,7 +424,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
       harbour.eventMode = 'static';
       harbour.cursor = 'pointer';
       harbour.hitArea = { contains: (x: number, y: number) => (Math.abs(x) < 20 && Math.abs(y) < 22) || (Math.abs(x) < harbourText.width / 2 && y > 18 && y < 22 + harbourText.height) };
-      harbour.on('pointertap', () => onSelectHarbourRef.current());
+      harbour.on('pointertap', tap(() => onSelectHarbourRef.current()));
       harbour.visible = false;
       eventLayer.addChild(harbour);
       const liveLayer = new Container();
@@ -443,7 +452,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
         node.eventMode = 'static';
         node.cursor = 'pointer';
         node.hitArea = { contains: (x: number, y: number) => (Math.abs(x) < 16 && Math.abs(y) < 16) || (Math.abs(x) < text.width / 2 && y > 12 && y < 30) };
-        node.on('pointertap', () => onSelectLabelRef.current(name));
+        node.on('pointertap', tap(() => onSelectLabelRef.current(name)));
         labelLayer.addChild(node);
         labelNodesRef.current.push({ node, name });
         labelTexts.push(text);
@@ -470,7 +479,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
         node.eventMode = 'static';
         node.cursor = 'pointer';
         node.hitArea = { contains: (x: number, y: number) => (Math.abs(x) < 18 && Math.abs(y) < 18) || (Math.abs(x) < text.width / 2 && y > 12 && y < 32) };
-        node.on('pointertap', () => onSelectFestivalRef.current(fest.id));
+        node.on('pointertap', tap(() => onSelectFestivalRef.current(fest.id)));
         stationLayer.addChild(node);
         stationNodesRef.current.push({ node, id: fest.id });
         stations.push(icon);
@@ -501,7 +510,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
         root.eventMode = 'static';
         root.cursor = 'pointer';
         root.hitArea = { contains: (x: number, y: number) => x * x + y * y < (40 * g.size) ** 2 };
-        root.on('pointertap', () => onSelectRef.current(g.id));
+        root.on('pointertap', tap(() => onSelectRef.current(g.id)));
         starLayer.addChild(root);
 
         // Artist satellites on two alternating orbits so neighbouring labels don't collide
@@ -526,7 +535,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
           node.eventMode = 'static';
           node.cursor = 'pointer';
           node.hitArea = { contains: (x: number, y: number) => (x * x + y * y < 14 * 14) || (Math.abs(x) < text.width / 2 && y > 6 && y < 24) };
-          node.on('pointertap', () => onSelectArtistRef.current(g.id, name));
+          node.on('pointertap', tap(() => onSelectArtistRef.current(g.id, name)));
           orbit.addChild(node);
           return { name, node, dot, radius: inner + (i % 2) * 26, phase: (i / g.artists.length) * Math.PI * 2 };
         });
@@ -961,7 +970,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
       node.hitArea = { contains: (px: number, py: number) => px * px + py * py < (festival ? 34 : 26) ** 2 };
       node.on('pointerover', () => { hoverFleetRef.current = fleetEvents; drawFleetLines.current(); });
       node.on('pointerout', () => { hoverFleetRef.current = null; drawFleetLines.current(); });
-      node.on('pointertap', () => onSelectFleetRef.current(fleetEvents.map((e) => e.id)));
+      node.on('pointertap', tap(() => onSelectFleetRef.current(fleetEvents.map((e) => e.id))));
       layer.addChild(node);
       fleetsRef.current.push({
         events: fleetEvents, x, y, node, name, body, trail, color, engines,
@@ -1012,7 +1021,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
         node.eventMode = 'static';
         node.cursor = 'pointer';
         node.hitArea = { contains: (px: number, py: number) => px * px + py * py < 18 * 18 };
-        node.on('pointertap', () => onSelectFleetRef.current([fleet.eventId]));
+        node.on('pointertap', tap(() => onSelectFleetRef.current([fleet.eventId])));
         layer.addChild(node);
         liveShipsRef.current.push({ fleet, ship, node, body, label });
       }
@@ -1053,7 +1062,7 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
       node.eventMode = 'static';
       node.cursor = 'pointer';
       node.hitArea = { contains: (x: number, y: number) => (x * x + y * y < 14 * 14) || (Math.abs(x) < text.width / 2 && y > 6 && y < 24) };
-      node.on('pointertap', () => onSelectCrewRef.current(member));
+      node.on('pointertap', tap(() => onSelectCrewRef.current(member)));
       orbit.addChild(node);
       return { node, radius: radiusOf(i), phase: ((i % 24) / ringSize(i)) * Math.PI * 2 };
     });

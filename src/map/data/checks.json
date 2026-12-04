@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-02",
+ "checkedAt": "2026-12-04",
  "genres": {
   "goa": {
    "bpm": {
@@ -32,19 +32,19 @@
    },
    "tracks": {
     "checked": 8,
-    "found": 7,
+    "found": 8,
     "source": "MusicBrainz"
    }
   },
   "psy": {
    "bpm": {
-    "checked": 7,
-    "inRange": 5,
+    "checked": 9,
+    "inRange": 7,
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 9,
-    "found": 9,
+    "checked": 11,
+    "found": 11,
     "source": "MusicBrainz"
    },
    "year": {
@@ -74,13 +74,13 @@
   },
   "morning": {
    "bpm": {
-    "checked": 3,
-    "inRange": 3,
+    "checked": 4,
+    "inRange": 4,
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 9,
-    "found": 8,
+    "checked": 14,
+    "found": 11,
     "source": "MusicBrainz"
    }
   },
@@ -121,8 +121,8 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 10,
-    "found": 10,
+    "checked": 11,
+    "found": 11,
     "source": "MusicBrainz"
    }
   },
@@ -145,8 +145,8 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 9,
-    "found": 8,
+    "checked": 11,
+    "found": 9,
     "source": "MusicBrainz"
    },
    "year": {
@@ -206,13 +206,13 @@
   },
   "twilight": {
    "bpm": {
-    "checked": 5,
-    "inRange": 3,
+    "checked": 0,
+    "inRange": 0,
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 10,
-    "found": 10,
+    "checked": 5,
+    "found": 4,
     "source": "MusicBrainz"
    },
    "year": {
@@ -224,13 +224,13 @@
   },
   "dark": {
    "bpm": {
-    "checked": 5,
-    "inRange": 3,
+    "checked": 7,
+    "inRange": 4,
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 12,
-    "found": 10,
+    "checked": 14,
+    "found": 12,
     "source": "MusicBrainz"
    }
   },
@@ -264,8 +264,8 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 12,
-    "found": 10,
+    "checked": 15,
+    "found": 12,
     "source": "MusicBrainz"
    },
    "year": {
@@ -277,12 +277,12 @@
   },
   "hitech": {
    "bpm": {
-    "checked": 2,
+    "checked": 1,
     "inRange": 1,
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 10,
+    "checked": 9,
     "found": 7,
     "source": "MusicBrainz"
    },
@@ -318,8 +318,8 @@
     "source": "Deezer"
    },
    "tracks": {
-    "checked": 11,
-    "found": 3,
+    "checked": 17,
+    "found": 4,
     "source": "MusicBrainz"
    }
   },

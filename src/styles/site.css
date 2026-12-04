@@ -552,6 +552,18 @@ html[data-theme="contrast"] :focus-visible { outline: 3px solid #111; outline-of
 }
 .app-offline[hidden] { display: none; }
 
+/* Android app (appUpdate.js): a newer app version is out */
+.app-update {
+  position: fixed; left: 12px; right: 12px; z-index: 9998;
+  bottom: calc(var(--bottom-nav, 0px) + 12px);
+  padding: 14px 16px; background: #0b0920; color: #e9e6ff;
+  border: 1px solid #3ee6c4; border-left-width: 3px;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.app-update p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+.app-update b { display: block; font: 600 11px 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #3ee6c4; margin-bottom: 4px; }
+.app-update div { display: flex; gap: 8px; }
+
 /* Quick guide: a short tour on the real galaxy (QuickGuide.jsx). The lit part is a hole in the dark: a box with a
    huge shadow around it; the card sits under or above it. */
 .guide { position: fixed; inset: 0; z-index: 80; }
