@@ -760,7 +760,6 @@
         "Filteria",
         "Ra",
         "Artifact303",
-        "E-Mantra",
         "Chi-A.D.",
         "Hypnoxock",
         "Imba",
@@ -793,20 +792,9 @@
           "youtube": "Zfkh5D7BUfI"
         },
         {
-          "artist": "E-Mantra",
-          "title": "Night Walker",
-          "year": 2012,
-          "youtube": "rm5AWlDjZd4"
-        },
-        {
           "artist": "Chi-A.D.",
           "title": "Eye am the I",
           "youtube": "cGBK2NHprek"
-        },
-        {
-          "artist": "E-Mantra",
-          "title": "Snow Began to Fall",
-          "youtube": "wnf-aFAzuWs"
         },
         {
           "artist": "Chi-A.D.",
@@ -1910,7 +1898,8 @@
         "Aes Dana",
         "Asura",
         "Ishq",
-        "Hol Baumann"
+        "Hol Baumann",
+        "E-Mantra"
       ],
       "production": {
         "bass": "Deep pads over a slow, gently pulsing bassline",
@@ -1979,6 +1968,17 @@
           "title": "Yu",
           "year": 2000,
           "youtube": "ADxY3lyq5eY"
+        },
+        {
+          "artist": "E-Mantra",
+          "title": "Night Walker",
+          "year": 2012,
+          "youtube": "rm5AWlDjZd4"
+        },
+        {
+          "artist": "E-Mantra",
+          "title": "Snow Began to Fall",
+          "youtube": "wnf-aFAzuWs"
         }
       ]
     },
