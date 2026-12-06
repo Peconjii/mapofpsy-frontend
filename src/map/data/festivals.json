@@ -26,6 +26,17 @@
       "forest",
       "psybient",
       "psyworld"
+    ],
+    "website": "http://www.boomfestival.org/",
+    "channels": [
+      "https://www.youtube.com/channel/UCPPCFgfts3yiPatg-pxQcIw",
+      "https://www.youtube.com/channel/UCaM2EbYAeaIEhAVMa9Cr0sw"
+    ],
+    "aftermovies": [
+      {
+        "video": "Pxg-kaYG6Zo",
+        "year": 2018
+      }
     ]
   },
   {
@@ -43,6 +54,17 @@
       "dark",
       "psybient",
       "psydub"
+    ],
+    "aftermovies": [
+      {
+        "video": "0GendKSv8_0",
+        "year": 2022
+      }
+    ],
+    "website": "https://ozorafestival.eu/",
+    "channels": [
+      "https://www.youtube.com/channel/UCl9Z_QLgI8EimikuIMhw6oA",
+      "https://www.youtube.com/channel/UCsgcXbjl1R2oPuVUhBn3lQQ"
     ]
   },
   {
@@ -59,6 +81,35 @@
       "night",
       "prog",
       "dark"
+    ],
+    "aftermovies": [
+      {
+        "video": "NWg58dA9gAA"
+      },
+      {
+        "video": "aNPf8FySask",
+        "year": 2016
+      },
+      {
+        "video": "Lsj7K8yq7hw",
+        "year": 2015
+      },
+      {
+        "video": "Uwlw4i8LatU",
+        "year": 2022
+      },
+      {
+        "video": "ogCjiA5-Iio",
+        "year": 2022
+      },
+      {
+        "video": "vl0IBtkEZ8o",
+        "year": 2022
+      }
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UC624crEZpUTzTeyp8fX61gA",
+      "https://www.youtube.com/channel/UCMO1D17dUCd2bHhKAyiZ6uQ"
     ]
   },
   {
@@ -74,6 +125,16 @@
       "prog",
       "psytechno",
       "psybient"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UC4gTRCzzaBTE3kkJ6R2QAHw",
+      "https://www.youtube.com/channel/UCyAJe8VSr0rDITStHNEp1KA"
+    ],
+    "aftermovies": [
+      {
+        "video": "G-pm0jUMAmY",
+        "year": 2019
+      }
     ]
   },
   {
@@ -89,6 +150,37 @@
       "prog",
       "forest",
       "dark"
+    ],
+    "aftermovies": [
+      {
+        "video": "P84aXN4H0zQ",
+        "year": 2017
+      },
+      {
+        "video": "1rVLP11bTX8",
+        "year": 2016
+      },
+      {
+        "video": "YbQS7EoIWww",
+        "year": 2017
+      },
+      {
+        "video": "F1NnAmvKZ5g",
+        "year": 2014
+      },
+      {
+        "video": "ZKtFB_2kaaI",
+        "year": 2015
+      },
+      {
+        "video": "QZLChP8FLMk"
+      }
+    ],
+    "since": 2013,
+    "website": "https://www.psy-fi.nl/",
+    "channels": [
+      "https://www.youtube.com/channel/UCeUiV1dHwxHJ-M1XrEscmBg",
+      "https://www.youtube.com/channel/UCdC2UD_MoTSGJH9CYWBtdSA"
     ]
   },
   {
@@ -103,6 +195,64 @@
       "prog",
       "psytechno",
       "dark"
+    ],
+    "aftermovies": [
+      {
+        "video": "as002xHpj7s",
+        "year": 2026
+      },
+      {
+        "video": "AW9wA5zpvrk",
+        "year": 2025
+      },
+      {
+        "video": "qGSVrevgCDQ",
+        "year": 2024
+      },
+      {
+        "video": "s0bM3ZYVhvk",
+        "year": 2023
+      },
+      {
+        "video": "-Co-cB31xLE",
+        "year": 2022
+      },
+      {
+        "video": "FFdc8mowhZ4",
+        "year": 2019
+      },
+      {
+        "video": "4RMMORLOgIQ",
+        "year": 2019
+      },
+      {
+        "video": "xT4lkQzecFw",
+        "year": 2017
+      },
+      {
+        "video": "QI40Ba3QrBI",
+        "year": 2017
+      },
+      {
+        "video": "lFN4PiQDF-Q",
+        "year": 2017
+      },
+      {
+        "video": "CnLbhJ28QAU",
+        "year": 2017
+      },
+      {
+        "video": "VuUMpBo3Dr4",
+        "year": 2016
+      },
+      {
+        "video": "RX_95mmz59Y",
+        "year": 2014
+      }
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UC05BDJN1gUOnu81Fx8-rhlA",
+      "https://www.youtube.com/channel/UCUx0GHLNN5smk-ty_nKva8A"
     ]
   },
   {
@@ -116,6 +266,48 @@
       "sapsy",
       "prog",
       "fullon"
+    ],
+    "aftermovies": [
+      {
+        "video": "LpfalNyseQY",
+        "year": 2025
+      },
+      {
+        "video": "X_13y4x7cIs",
+        "year": 2008
+      },
+      {
+        "video": "X9z1NPEhG_M",
+        "year": 2013
+      },
+      {
+        "video": "v0v3kODie4M",
+        "year": 2015
+      },
+      {
+        "video": "12UiBy7fcTs",
+        "year": 2016
+      },
+      {
+        "video": "rJ3y5AH6FeE",
+        "year": 2017
+      },
+      {
+        "video": "ygWEKQEXPYE",
+        "year": 2017
+      },
+      {
+        "video": "d5Lmb7vHbsY",
+        "year": 2019
+      },
+      {
+        "video": "pO36wpXIbOM",
+        "year": 2020
+      }
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCLfTCVXdebBCz4LMFydUrhQ",
+      "https://www.youtube.com/channel/UCs7cRbTVWWtG14xySAxqMww"
     ]
   },
   {
@@ -129,6 +321,31 @@
       "sapsy",
       "forest",
       "night"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UC3zp6RxIzK-qgMAhwGUQ0mA"
+    ],
+    "aftermovies": [
+      {
+        "video": "xcYeve2mZVQ",
+        "year": 2024
+      },
+      {
+        "video": "Fk0ts1n4t3A",
+        "year": 2023
+      },
+      {
+        "video": "8yS63_Jh5BY",
+        "year": 2020
+      },
+      {
+        "video": "HgFc6jnFMbs",
+        "year": 2019
+      },
+      {
+        "video": "GwjSVV7qSDU",
+        "year": 2016
+      }
     ]
   },
   {
@@ -159,6 +376,47 @@
       "hitech",
       "prog",
       "experimental"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCU9CtsgMNo4PV44uEDHFfnQ"
+    ],
+    "aftermovies": [
+      {
+        "video": "DySRlW9LcyI",
+        "year": 2025
+      },
+      {
+        "video": "H2HJMRCgoY0",
+        "year": 2024
+      },
+      {
+        "video": "r-LtvKzYd0E",
+        "year": 2024
+      },
+      {
+        "video": "mD6bToC8Wtg",
+        "year": 2024
+      },
+      {
+        "video": "xiTXE7BFgzE",
+        "year": 2023
+      },
+      {
+        "video": "O-tMx0xtc7E",
+        "year": 2019
+      },
+      {
+        "video": "GiyVf2_NzS0",
+        "year": 2016
+      },
+      {
+        "video": "lIjeIP3_EqA",
+        "year": 2021
+      },
+      {
+        "video": "WWGh5vidIuA",
+        "year": 2019
+      }
     ]
   },
   {
@@ -175,6 +433,112 @@
       "psycore",
       "forest",
       "experimental"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UC3hQxQ3FbUNk-Y50tfycRng"
+    ],
+    "aftermovies": [
+      {
+        "video": "1gPzJTZW4Ps",
+        "year": 2025
+      },
+      {
+        "video": "ZpAEx7Dq7kE",
+        "year": 2024
+      },
+      {
+        "video": "eQbvfbvbEhQ",
+        "year": 2024
+      },
+      {
+        "video": "YPNNIH6YV6s",
+        "year": 2023
+      },
+      {
+        "video": "bGx6uxSwUU0",
+        "year": 2022
+      },
+      {
+        "video": "zq0SoNfp97o",
+        "year": 2022
+      },
+      {
+        "video": "8a6TvsKkWkY",
+        "year": 2022
+      },
+      {
+        "video": "uhDyDHxjuj0",
+        "year": 2022
+      },
+      {
+        "video": "zVir2P8Kmj8",
+        "year": 2018
+      },
+      {
+        "video": "u3hvIqdy8gs",
+        "year": 2018
+      },
+      {
+        "video": "53iBP1_Jbhg",
+        "year": 2019
+      },
+      {
+        "video": "MwiSAKoRI34"
+      },
+      {
+        "video": "co0jkkcR2WE",
+        "year": 2019
+      },
+      {
+        "video": "g-LMdBznK40"
+      },
+      {
+        "video": "BKvJVWqFe6c",
+        "year": 2019
+      },
+      {
+        "video": "ojUDVfSXaTw"
+      },
+      {
+        "video": "9R5SOpJcsLg",
+        "year": 2019
+      },
+      {
+        "video": "nCLTlLlIqPs"
+      },
+      {
+        "video": "qNE_gJq7Myg"
+      },
+      {
+        "video": "vkz53yG2eHw"
+      },
+      {
+        "video": "pFfLe7yUwB0"
+      },
+      {
+        "video": "zXyGu1zoSz8"
+      },
+      {
+        "video": "ig54Fqe4xhs",
+        "year": 2022
+      },
+      {
+        "video": "85VbfQntM0M"
+      },
+      {
+        "video": "BMm5rz6PBSw"
+      },
+      {
+        "video": "hZoFhUl5AfY",
+        "year": 2022
+      },
+      {
+        "video": "V2vSQ0a18D4"
+      },
+      {
+        "video": "3WsnAJFDz2U",
+        "year": 2022
+      }
     ]
   },
   {
@@ -189,6 +553,20 @@
       "hitech",
       "psycore",
       "forest"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCHrhb9PrsEAmgoSdtFCLWTA"
+    ],
+    "aftermovies": [
+      {
+        "video": "yGiyg9qJoMw"
+      },
+      {
+        "video": "-XPOkAwgauc"
+      },
+      {
+        "video": "sI0-RaSFNDg"
+      }
     ]
   },
   {
@@ -202,6 +580,21 @@
       "dark",
       "psycore",
       "forest"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCWfJHgSoiyRRvfJHQIBANBQ",
+      "https://www.youtube.com/channel/UCpoJ0eXCmafTpXmgOh7ipxw"
+    ],
+    "aftermovies": [
+      {
+        "video": "l10OOh5wkQs"
+      },
+      {
+        "video": "dGekJAcnFNk"
+      },
+      {
+        "video": "2lCr8lwFM5s"
+      }
     ]
   },
   {
@@ -216,6 +609,23 @@
       "fullon",
       "dark",
       "forest"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCyl2Gs1sPLjeQmWnGVzHKKg"
+    ],
+    "aftermovies": [
+      {
+        "video": "-TPm_II3Qt8",
+        "year": 2019
+      },
+      {
+        "video": "WCRfSPeWGmk",
+        "year": 2018
+      },
+      {
+        "video": "5K9zphsQQag",
+        "year": 2016
+      }
     ]
   },
   {
@@ -236,6 +646,14 @@
       "psydub",
       "psybient",
       "psytechno"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCRullXUlK9aEoSLUfVmSrWw"
+    ],
+    "aftermovies": [
+      {
+        "video": "vPhz-0GM-AM"
+      }
     ]
   },
   {
@@ -278,6 +696,15 @@
       "dark",
       "psycore",
       "forest"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCBj9rgTuv4OVZelIzoOcCbg"
+    ],
+    "aftermovies": [
+      {
+        "video": "m7XF45XucOo",
+        "year": 2021
+      }
     ]
   },
   {
@@ -289,6 +716,19 @@
     "y": 2060,
     "genres": [
       "dark"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCyUfnpY9uOVW6WNiDJMpbHA"
+    ],
+    "aftermovies": [
+      {
+        "video": "VSU344qEAMU",
+        "year": 2025
+      },
+      {
+        "video": "9XgmngWjn4w",
+        "year": 2025
+      }
     ]
   },
   {
@@ -300,6 +740,18 @@
     "y": 1960,
     "genres": [
       "hitech"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCQRikXyc5g4MEpDpR6cpsgA"
+    ],
+    "aftermovies": [
+      {
+        "video": "j8x5MUwNftQ"
+      },
+      {
+        "video": "TLfGaZGFYbI",
+        "year": 2023
+      }
     ]
   },
   {
@@ -325,6 +777,20 @@
     "genres": [
       "forest",
       "dark"
+    ],
+    "channels": [
+      "https://www.youtube.com/channel/UCyKs2TADaBStNgBGSTGKe4Q",
+      "https://www.youtube.com/channel/UCBs_PpHmOysDE0EWbaUf7Ew"
+    ],
+    "aftermovies": [
+      {
+        "video": "UHEK8bDeHHo",
+        "year": 2023
+      },
+      {
+        "video": "ulMH-vLK2Ik",
+        "year": 2022
+      }
     ]
   }
 ]

@@ -9,6 +9,12 @@
       "festival": "boom",
       "video": "dtk5CdOvVuc",
       "title": "Astral Projection - Boom Festival 2023"
+    },
+    {
+      "festival": "ozora",
+      "video": "T3IfdiCnMOI",
+      "title": "Astral Projection – Ozora Festival 2026",
+      "year": 2026
     }
   ],
   "Hallucinogen": [
@@ -33,6 +39,12 @@
       "festival": "boom",
       "video": "KkdoRGNpNSM",
       "title": "Man With No Name - Live - Boom Festival 2014"
+    },
+    {
+      "festival": "boom",
+      "video": "wAvYTbwEPnE",
+      "title": "Man With No Name – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Juno Reactor": [
@@ -117,6 +129,12 @@
       "festival": "ozora",
       "video": "hi1aIaFZvrQ",
       "title": "OZORA 2010 - Green Nuns Of The Revolution"
+    },
+    {
+      "festival": "boom",
+      "video": "Qfi1lOOqlUQ",
+      "title": "Green Nuns of the Revolution – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Eat Static": [
@@ -213,6 +231,12 @@
       "festival": "boom",
       "video": "jATod_i_z7k",
       "title": "GMS & Dickster - Boom Festival 2023 - Dance Temple Closing Set (FULL SET MOVIE )"
+    },
+    {
+      "festival": "freeearth",
+      "video": "1xDNFbRx2II",
+      "title": "GMS – Free Earth Festival 2024",
+      "year": 2024
     }
   ],
   "Astrix": [
@@ -235,6 +259,29 @@
       "festival": "psyfi",
       "video": "WCF9f8wGq94",
       "title": "Astrix @ Psy-Fi Festival 2017 [Full Set]"
+    },
+    {
+      "festival": "psyfi",
+      "video": "FTJuMJ2IcO0",
+      "title": "Astrix – Psy-Fi 2017",
+      "year": 2017
+    },
+    {
+      "festival": "boom",
+      "video": "HS4c4a8OCj4",
+      "title": "Astrix – Boom Festival 2022",
+      "year": 2022
+    },
+    {
+      "festival": "up",
+      "video": "Dd3ZQOzyquo",
+      "title": "Astrix – Universo Paralello"
+    },
+    {
+      "festival": "up",
+      "video": "VLqvah_xogg",
+      "title": "Astrix – Universo Paralello 2017",
+      "year": 2017
     }
   ],
   "Talamasca": [
@@ -273,6 +320,23 @@
       "festival": "boom",
       "video": "p-zcEJIMSZw",
       "title": "Ajja @ Dance Temple / BOOM Festival 2016 [August 17th]"
+    },
+    {
+      "festival": "psyfi",
+      "video": "z465P9sk0PA",
+      "title": "Ajja – Psy-Fi 2018",
+      "year": 2018
+    },
+    {
+      "festival": "ozora",
+      "video": "rJBVF-nrOjE",
+      "title": "Ajja – Ozora Festival 2019",
+      "year": 2019
+    },
+    {
+      "festival": "jungle",
+      "video": "IjmeY2u6O3I",
+      "title": "Ajja – Jungle Festival"
     }
   ],
   "Ital": [
@@ -346,6 +410,36 @@
       "festival": "ozora",
       "video": "i2-MheZJARg",
       "title": "Avalon Live @ Ozora Festival 2022 (Full Set Movie)"
+    },
+    {
+      "festival": "boom",
+      "video": "fXjVs_e4SKE",
+      "title": "Avalon – Boom Festival 2014",
+      "year": 2014
+    },
+    {
+      "festival": "boom",
+      "video": "fAJhEWGd1Qs",
+      "title": "Avalon – Boom Festival 2022",
+      "year": 2022
+    },
+    {
+      "festival": "ozora",
+      "video": "0mxGx_l99AY",
+      "title": "Avalon – Ozora Festival 2026",
+      "year": 2026
+    },
+    {
+      "festival": "origin",
+      "video": "Cny_9j3_uls",
+      "title": "Avalon – Origin Festival 2018",
+      "year": 2018
+    },
+    {
+      "festival": "freeearth",
+      "video": "w1-kERjj_ZA",
+      "title": "Avalon – Free Earth Festival 2025",
+      "year": 2025
     }
   ],
   "Tristan": [
@@ -372,6 +466,41 @@
     {
       "festival": "jungle",
       "title": "Jungle Island 2025 line-up"
+    },
+    {
+      "festival": "boom",
+      "video": "KD0_rNMdFm0",
+      "title": "Tristan – Boom Festival 2014",
+      "year": 2014
+    },
+    {
+      "festival": "ozora",
+      "video": "m22qSI4wWaM",
+      "title": "Tristan – Ozora Festival 2026",
+      "year": 2026
+    },
+    {
+      "festival": "ozora",
+      "video": "gLD1hjsnsRY",
+      "title": "Tristan – Ozora Festival 2025",
+      "year": 2025
+    },
+    {
+      "festival": "freeearth",
+      "video": "OWvyHh4hl4c",
+      "title": "Tristan – Free Earth Festival 2019",
+      "year": 2019
+    },
+    {
+      "festival": "freeearth",
+      "video": "XRsRSIN4Me8",
+      "title": "Tristan – Free Earth Festival 2019",
+      "year": 2019
+    },
+    {
+      "festival": "jungle",
+      "video": "GAOehIFzIGs",
+      "title": "Tristan – Jungle Festival"
     }
   ],
   "Cosinus": [
@@ -403,6 +532,18 @@
       "festival": "up",
       "video": "91MYtYAHKLs",
       "title": "Vegas @ Universo Paralello Festival #17 2024 FULL VIDEO"
+    },
+    {
+      "festival": "up",
+      "video": "6w4aRuZxFYY",
+      "title": "Vegas – Universo Paralello 2023",
+      "year": 2023
+    },
+    {
+      "festival": "up",
+      "video": "6bRGO7r0E-Y",
+      "title": "Vegas – Universo Paralello 2019",
+      "year": 2019
     }
   ],
   "Burn In Noise": [
@@ -420,6 +561,12 @@
       "festival": "up",
       "video": "-ctBCPGKom4",
       "title": "Burn in Noise - Universo Paralello Festival - Pratigi (Brasil) (2024 / 2025) Full Video"
+    },
+    {
+      "festival": "up",
+      "video": "3gI0EmjD3J0",
+      "title": "Burn In Noise – Universo Paralello 2022",
+      "year": 2022
     }
   ],
   "Zyce": [
@@ -456,6 +603,12 @@
       "festival": "psyfi",
       "video": "OiTiwuUpnJI",
       "title": "VINI VICI Full set @ Psy-Fi 2018"
+    },
+    {
+      "festival": "psyfi",
+      "video": "O6w6OXvKSYM",
+      "title": "Vini Vici – Psy-Fi 2016",
+      "year": 2016
     }
   ],
   "Ace Ventura": [
@@ -478,6 +631,42 @@
       "festival": "up",
       "video": "4aMPHB7RY74",
       "title": "Ace Ventura set @ Universo Paralello Festival 2023/2024 [Full Movie]"
+    },
+    {
+      "festival": "boom",
+      "video": "fnEFEqKmVhY",
+      "title": "Ace Ventura – Boom Festival 2014",
+      "year": 2014
+    },
+    {
+      "festival": "psyfi",
+      "video": "N-mjeLBWh-Y",
+      "title": "Ace Ventura – Psy-Fi 2019",
+      "year": 2019
+    },
+    {
+      "festival": "psyfi",
+      "video": "AEUoOezH6Tk",
+      "title": "Ace Ventura – Psy-Fi 2017",
+      "year": 2017
+    },
+    {
+      "festival": "boom",
+      "video": "il4QCVV0U4Q",
+      "title": "Ace Ventura – Boom Festival 2025",
+      "year": 2025
+    },
+    {
+      "festival": "ozora",
+      "video": "c_mph6Iq-dM",
+      "title": "Ace Ventura – Ozora Festival 2025",
+      "year": 2025
+    },
+    {
+      "festival": "psyfi",
+      "video": "uQFFWKMKdtQ",
+      "title": "Ace Ventura – Psy-Fi 2019",
+      "year": 2019
     }
   ],
   "Liquid Soul": [
@@ -499,6 +688,41 @@
     {
       "festival": "pyramid",
       "title": "Pyramid Festival 2026 line-up"
+    },
+    {
+      "festival": "psyfi",
+      "video": "J8igFB8S9IM",
+      "title": "Liquid Soul – Psy-Fi 2019",
+      "year": 2019
+    },
+    {
+      "festival": "hadra",
+      "video": "ZlsTPGQ6nQw",
+      "title": "Liquid Soul – Hadra Trance Festival"
+    },
+    {
+      "festival": "boom",
+      "video": "6GHiYo3530o",
+      "title": "Liquid Soul – Boom Festival 2022",
+      "year": 2022
+    },
+    {
+      "festival": "ozora",
+      "video": "4FLkUW71McI",
+      "title": "Liquid Soul – Ozora Festival 2023",
+      "year": 2023
+    },
+    {
+      "festival": "ozora",
+      "video": "oS8d3Dtmfps",
+      "title": "Liquid Soul – Ozora Festival 2017",
+      "year": 2017
+    },
+    {
+      "festival": "psyfi",
+      "video": "7y4Tpeou6Do",
+      "title": "Liquid Soul – Psy-Fi 2019",
+      "year": 2019
     }
   ],
   "Atmos": [
@@ -515,6 +739,12 @@
     {
       "festival": "pyramid",
       "title": "Pyramid Festival 2026 line-up"
+    },
+    {
+      "festival": "boom",
+      "video": "j39imsklPoE",
+      "title": "Atmos – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Ritmo": [
@@ -554,6 +784,12 @@
       "festival": "psyfi",
       "video": "e0Nt2UJb5ao",
       "title": "Captain Hook @ Psy-Fi Festival 2018 [Full Movie]"
+    },
+    {
+      "festival": "ozora",
+      "video": "QrsQBiE1q_A",
+      "title": "Captain Hook – Ozora Festival 2025",
+      "year": 2025
     }
   ],
   "Talpa": [
@@ -576,6 +812,12 @@
       "festival": "psyfi",
       "video": "aeBtP9Dul2g",
       "title": "Talpa @ Psy Fi festival 2015"
+    },
+    {
+      "festival": "psyfi",
+      "video": "0OLhHhLjlYU",
+      "title": "Talpa – Psy-Fi 2015",
+      "year": 2015
     }
   ],
   "Neelix": [
@@ -583,6 +825,12 @@
       "festival": "up",
       "video": "fONegAhyBRU",
       "title": "Neelix at Universo Paralello"
+    },
+    {
+      "festival": "up",
+      "video": "hOhhVxIDZIg",
+      "title": "Neelix – Universo Paralello 2024",
+      "year": 2024
     }
   ],
   "Phaxe": [
@@ -602,6 +850,12 @@
       "festival": "freeearth",
       "video": "jzBUmemK9eQ",
       "title": "Free Earth Festival 2016 - Morten Granau p1"
+    },
+    {
+      "festival": "freeearth",
+      "video": "uclPwE3JF1Y",
+      "title": "Morten Granau – Free Earth Festival 2016",
+      "year": 2016
     }
   ],
   "Sensient": [
@@ -648,6 +902,12 @@
       "festival": "origin",
       "video": "t1mqDWJoWjA",
       "title": "Hypnoise - Live Set - ORIGIN Festival 2015"
+    },
+    {
+      "festival": "boom",
+      "video": "DD647RezL8A",
+      "title": "Hypnoise – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Freedom Fighters": [
@@ -665,6 +925,12 @@
       "festival": "boom",
       "video": "OrWYUQdQ1jo",
       "title": "Freedom Fighters - BOOM Festival 2025"
+    },
+    {
+      "festival": "ozora",
+      "video": "OqJIvI1_ZXI",
+      "title": "Freedom Fighters – Ozora Festival 2026",
+      "year": 2026
     }
   ],
   "Vertical Mode": [
@@ -682,6 +948,12 @@
       "festival": "hadra",
       "video": "BOpjrhALWkw",
       "title": "Vertical Mode Dropping 'We R Machines' @ Hadra Festival 2016"
+    },
+    {
+      "festival": "boom",
+      "video": "IF1uizW5dDQ",
+      "title": "Vertical Mode – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Symphonix": [
@@ -737,6 +1009,18 @@
       "festival": "ozora",
       "video": "ffFD1aItwWo",
       "title": "OZORA Festival 2015 @ Kindzadza"
+    },
+    {
+      "festival": "psyfi",
+      "video": "ui1f4gp-Hc4",
+      "title": "Kindzadza – Psy-Fi 2019",
+      "year": 2019
+    },
+    {
+      "festival": "spiritgust",
+      "video": "g13ju-014n0",
+      "title": "Kindzadza – Spiritgust Festival 2019",
+      "year": 2019
     }
   ],
   "Parasense": [
@@ -749,6 +1033,12 @@
       "festival": "psyfi",
       "video": "GJUs6A3Ai6c",
       "title": "Parasense Live @ Psy-Fi 2017"
+    },
+    {
+      "festival": "boom",
+      "video": "yXr8X90U7_E",
+      "title": "Parasense – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Psykovsky": [
@@ -770,6 +1060,11 @@
       "festival": "modem",
       "video": "N7bd8Sr3Mks",
       "title": "Archaic - Modem festival 2026"
+    },
+    {
+      "festival": "psyland",
+      "video": "z3bi8PXRw78",
+      "title": "Archaic – Psyland Festival"
     }
   ],
   "Texas Faggott": [
@@ -910,6 +1205,18 @@
       "festival": "psyfi",
       "video": "njN4gFG9DDk",
       "title": "BuzZ & Daksinamurti (sangoma Records) @ Psy-Fi Festival 2015 (Netherlands) - Alternative stage -"
+    },
+    {
+      "festival": "modem",
+      "video": "wFvbP_0hioI",
+      "title": "Daksinamurti – MoDem (Momento Demento) 2025",
+      "year": 2025
+    },
+    {
+      "festival": "modem",
+      "video": "Tf3mG6E4uGQ",
+      "title": "Daksinamurti – MoDem (Momento Demento) 2017",
+      "year": 2017
     }
   ],
   "Naima": [
@@ -963,6 +1270,12 @@
       "festival": "magna",
       "video": "zbxsBeFCn9o",
       "title": "ZikOre (Zik & Orestis) at Magna Mysteria 2025 Part 1"
+    },
+    {
+      "festival": "magna",
+      "video": "LKvvgh3VyWs",
+      "title": "Zik – Magna Mysteria 2024",
+      "year": 2024
     }
   ],
   "Arjuna": [
@@ -992,6 +1305,12 @@
       "festival": "psyfi",
       "video": "SbIIj06bvnU",
       "title": "OXIDAKSI Full set at Psy-Fi Festival 2018"
+    },
+    {
+      "festival": "psyfi",
+      "video": "7zKDDBaWxi4",
+      "title": "Oxidaksi – Psy-Fi 2015",
+      "year": 2015
     }
   ],
   "Arcek": [
@@ -1015,6 +1334,12 @@
     {
       "festival": "magna",
       "title": "Magna Mysteria line-up (recent editions)"
+    },
+    {
+      "festival": "magna",
+      "video": "NuMqUBq_O7o",
+      "title": "Necropsycho – Magna Mysteria 2024",
+      "year": 2024
     }
   ],
   "Dark Whisper": [
@@ -1050,6 +1375,12 @@
       "festival": "ozora",
       "video": "A6V3rUcz3B0",
       "title": "Shpongle Static Live at Ozora 2019 (FULL ALBUM)"
+    },
+    {
+      "festival": "naturaiz",
+      "video": "aIwwaEHgt0w",
+      "title": "Shpongle – Naturaíz 2024",
+      "year": 2024
     }
   ],
   "Entheogenic": [
@@ -1084,6 +1415,12 @@
       "festival": "hadra",
       "video": "OhHSwFS4MSk",
       "title": "Carbon Based Lifeforms - Supersede - Live (Hadra Trance Festival 7)"
+    },
+    {
+      "festival": "boom",
+      "video": "HZazYPz-PeE",
+      "title": "Carbon Based Lifeforms – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Solar Fields": [
@@ -1108,6 +1445,12 @@
       "festival": "ozora",
       "video": "95ODxCecYv8",
       "title": "Aes Dana @ The Dome, OZORA 2018"
+    },
+    {
+      "festival": "boom",
+      "video": "NBMqog5ukEA",
+      "title": "Aes Dana – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Asura": [
@@ -1178,6 +1521,12 @@
       "festival": "hadra",
       "video": "t7NyezvWEPU",
       "title": "Kalya Scintilla - The Calling - Live (Hadra Trance Festival 7)"
+    },
+    {
+      "festival": "freeearth",
+      "video": "fRhwz2jZ8zk",
+      "title": "Kalya Scintilla – Free Earth Festival 2016",
+      "year": 2016
     }
   ],
   "Globular": [
@@ -1233,6 +1582,18 @@
       "festival": "up",
       "video": "RdpDq6Ch09A",
       "title": "HEADROOM (SA) @ Universo Paralello Festival 15 (Full 4K Set)"
+    },
+    {
+      "festival": "origin",
+      "video": "hAtKJQhPKjQ",
+      "title": "Headroom – Origin Festival 2026",
+      "year": 2026
+    },
+    {
+      "festival": "origin",
+      "video": "-u0tucW00tM",
+      "title": "Headroom – Origin Festival 2020",
+      "year": 2020
     }
   ],
   "Broken Toy": [
@@ -1291,6 +1652,12 @@
       "festival": "rainbow",
       "video": "KM-0woDN4_0",
       "title": "Ticon live at Market Stage, Rainbow Serpent Festival 2016"
+    },
+    {
+      "festival": "boom",
+      "video": "ZGDQDjryaZM",
+      "title": "Ticon – Boom Festival 2014",
+      "year": 2014
     }
   ],
   "Kromagon": [
@@ -1325,6 +1692,18 @@
       "festival": "up",
       "video": "_5-6IKTdAzI",
       "title": "Hypogeo @ Universo Paralello (aftermovie)!"
+    },
+    {
+      "festival": "boom",
+      "video": "2P2PL40YdMg",
+      "title": "HypoGeo – Boom Festival 2014",
+      "year": 2014
+    },
+    {
+      "festival": "modem",
+      "video": "k_2XKUw9BlY",
+      "title": "HypoGeo – MoDem (Momento Demento) 2022",
+      "year": 2022
     }
   ],
   "Digitalis": [
@@ -1346,6 +1725,138 @@
       "festival": "psypek",
       "title": "Psypek 2025 line-up",
       "year": 2025
+    }
+  ],
+  "E-Clip": [
+    {
+      "festival": "boom",
+      "video": "I-fwF8XW-Pk",
+      "title": "E-Clip – Boom Festival 2014",
+      "year": 2014
+    },
+    {
+      "festival": "freeearth",
+      "video": "tL__g9828-k",
+      "title": "E-Clip – Free Earth Festival 2016",
+      "year": 2016
+    },
+    {
+      "festival": "freeearth",
+      "video": "c0FO6fa_Nro",
+      "title": "E-Clip – Free Earth Festival 2025",
+      "year": 2025
+    }
+  ],
+  "Audiopathik": [
+    {
+      "festival": "up",
+      "video": "pPs-d80MPAM",
+      "title": "Audiopathik – Universo Paralello 2023",
+      "year": 2023
+    },
+    {
+      "festival": "spiritgust",
+      "video": "mwRPAre9Qws",
+      "title": "Audiopathik – Spiritgust Festival"
+    }
+  ],
+  "Psysex": [
+    {
+      "festival": "psyfi",
+      "video": "kWdpj3l-CKo",
+      "title": "Psysex – Psy-Fi"
+    }
+  ],
+  "Nibiru": [
+    {
+      "festival": "modem",
+      "video": "b9rff8JIDLI",
+      "title": "Nibiru – MoDem (Momento Demento) 2025",
+      "year": 2025
+    }
+  ],
+  "Amras": [
+    {
+      "festival": "modem",
+      "video": "KWNEZaG9fUM",
+      "title": "Amras – MoDem (Momento Demento) 2025",
+      "year": 2025
+    }
+  ],
+  "Sectio Aurea": [
+    {
+      "festival": "magna",
+      "video": "brrRixn4v2k",
+      "title": "Sectio Aurea – Magna Mysteria 2024",
+      "year": 2024
+    },
+    {
+      "festival": "magna",
+      "video": "jhS1wGYAAh8",
+      "title": "Sectio Aurea – Magna Mysteria 2024",
+      "year": 2024
+    },
+    {
+      "festival": "magna",
+      "video": "kDf5xWo6qBM",
+      "title": "Sectio Aurea – Magna Mysteria 2024",
+      "year": 2024
+    },
+    {
+      "festival": "magna",
+      "video": "sd_qMou14ik",
+      "title": "Sectio Aurea – Magna Mysteria 2024",
+      "year": 2024
+    },
+    {
+      "festival": "magna",
+      "video": "AubUcOCh1Bc",
+      "title": "Sectio Aurea – Magna Mysteria 2024",
+      "year": 2024
+    },
+    {
+      "festival": "magna",
+      "video": "djQRMUvx_BM",
+      "title": "Sectio Aurea – Magna Mysteria 2024",
+      "year": 2024
+    }
+  ],
+  "Plankton": [
+    {
+      "festival": "naturaiz",
+      "video": "fmqY6ljwSVs",
+      "title": "Plankton – Naturaíz 2025",
+      "year": 2025
+    }
+  ],
+  "Varazslo": [
+    {
+      "festival": "naturaiz",
+      "video": "YmEmVLwFxks",
+      "title": "Varazslo – Naturaíz 2024",
+      "year": 2024
+    }
+  ],
+  "Sonic System": [
+    {
+      "festival": "velocity",
+      "video": "bGxwv6fHzYI",
+      "title": "Sonic System – Velocity – Valley of the Freaks 2024",
+      "year": 2024
+    },
+    {
+      "festival": "camakavum",
+      "video": "8MmLcXdaaE0",
+      "title": "Sonic System – Camakavum Festival 2024",
+      "year": 2024
+    }
+  ],
+  "Inner Coma": [
+    {
+      "festival": "camakavum",
+      "video": "3W7mtVPcldE",
+      "title": "Inner Coma – Camakavum Festival 2024",
+      "year": 2024
     }
   ]
 }

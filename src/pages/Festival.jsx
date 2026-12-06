@@ -13,6 +13,7 @@ import { useStatsView } from '../components/statsView.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { artistSlug } from '../map/data/events'
 import { appearances, artistsAtFestival, data, festivalById, genreById } from '../map/data/types'
+import { usePlayer } from '../player/PlayerContext'
 import useDiscography from '../hooks/useDiscography.js'
 import ShareButton from '../components/ShareButton.jsx'
 import { DAY_YEAR as DAY } from '../dates.js'
@@ -33,6 +34,7 @@ function Festival() {
     // Festivals admins added to the map are looked up once they are loaded
     const extrasReady = useMapExtras()
     const festival = festivalById[id]
+    const player = usePlayer()
     usePageMeta({
         title: festival ? `${festival.name} – Psytrance Festival` : 'Festival',
         description: festival ? `${festival.name}: its sound, sets and editions on Map of Psy.` : undefined,
@@ -131,18 +133,35 @@ function Festival() {
                     </>
                 )}
                 <div className="flex flex-wrap gap-2 mt-3">{festival.genres.map(g => <GenreChip key={g} id={g} />)}</div>
-                {(page?.organizer || profile?.websiteUrl || profile?.ticketUrl || profile?.instagramUrl) && (
+                {(page?.organizer || profile?.websiteUrl || festival.website || festival.channels?.length || profile?.ticketUrl || profile?.instagramUrl) && (
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 mono text-xs">
                         {page?.organizer && (
                             <Link className="link" to={`/organizers/${encodeURIComponent(page.organizer.slug)}`}>Organized by {page.organizer.name} →</Link>
                         )}
-                        {[['Tickets', profile?.ticketUrl], ['Website', profile?.websiteUrl], ['Instagram', profile?.instagramUrl]]
+                        {[['Tickets', profile?.ticketUrl], ['Website', profile?.websiteUrl || festival.website], ['Instagram', profile?.instagramUrl],
+                            ...(festival.channels ?? []).map((c, i) => [i ? `YouTube ${i + 1}` : 'YouTube', c])]
                             .filter(([, link]) => link).map(([label, link]) => (
                                 <a key={label} className="link" href={link} target="_blank" rel="noopener noreferrer">{label} ↗</a>
                             ))}
                     </div>
                 )}
             </section>
+
+            {/* An aftermovie per edition, from the festival's own channel (festival-sources.py), played in the site's player */}
+            {festival.aftermovies?.length > 0 && (
+                <section className="panel mb-4">
+                    <h2 className="panel__label">Aftermovies · {festival.aftermovies.length}</h2>
+                    <ul className="list-none p-0 m-0 flex flex-wrap gap-2">
+                        {[...festival.aftermovies].sort((a, b) => (b.year ?? 0) - (a.year ?? 0)).map(a => (
+                            <li key={a.video}>
+                                <button type="button" className="chip" onClick={() => player.play({ artist: festival.name, title: `Aftermovie${a.year ? ` ${a.year}` : ''}`, youtube: a.video })}>
+                                    ▶ {a.year ?? 'Aftermovie'}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             {!stats ? (
                 <p className="mono text-xs muted">Loading…</p>

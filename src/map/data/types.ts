@@ -59,9 +59,11 @@ export interface MapData {
   families: Record<FamilyId, Family>;
   genres: Genre[];
   links: [string, string][];
+  /** Each artist's main genre, the star they orbit (local/fajl-kao-sajt.py copies it from the site) */
+  mainGenres?: Record<string, string>;
 }
 
-export const data = raw as MapData;
+export const data = raw as unknown as MapData;
 // High contrast theme: the same scenes, in brighter colors (everything that colors by scene reads them here)
 if (highContrast) {
   for (const [id, color] of Object.entries(CONTRAST_SCENES)) {
@@ -82,10 +84,10 @@ export const artists = artistsRaw as Record<string, ArtistProfile>;
 export const genresOfArtist = (name: string) => data.genres.filter((g) => g.artists.includes(name));
 
 // An artist orbits one star only, their main genre (set by an admin: the first of their genres). The others still
-// count everywhere else. Without the backend's answer the first genre of the map that has them is the main one.
+// count everywhere else. Without the backend's answer genres.json's mainGenres says it, else the first genre that has them.
 let mainGenres: Record<string, string> = {};
 export const useMainGenres = (byArtist: Record<string, string>) => { mainGenres = byArtist; };
-export const mainGenreOf = (name: string): string | undefined => mainGenres[name] ?? genresOfArtist(name)[0]?.id;
+export const mainGenreOf = (name: string): string | undefined => mainGenres[name] ?? data.mainGenres?.[name] ?? genresOfArtist(name)[0]?.id;
 /** The artists that orbit this genre's star */
 export const orbitingArtists = (g: Genre) => g.artists.filter((name) => mainGenreOf(name) === g.id);
 /** The genres that have this track among their key tracks (the first is where "back to the star" goes) */
@@ -145,6 +147,10 @@ export interface Festival {
   aliases?: string[];
   /** What to type into YouTube to find its sets, when the name alone finds another festival */
   youtube?: string;
+  /** Its own YouTube channels and website, and an aftermovie per edition (festival-sources.py, checked by hand) */
+  channels?: string[];
+  website?: string;
+  aftermovies?: { video: string; year?: number }[];
   country: string;
   /** First edition, only where it is well documented */
   since?: number;
