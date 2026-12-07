@@ -159,7 +159,8 @@
           "artist": "Cosmosis",
           "title": "Dance of The Cosmic Serpent",
           "year": 2007,
-          "youtube": "Y4FQIub5nfs"
+          "youtube": "Y4FQIub5nfs",
+          "drop": 315
         },
         {
           "artist": "Cosmosis",
@@ -171,25 +172,29 @@
           "artist": "Electric Universe",
           "title": "The Prayer",
           "year": 2004,
-          "youtube": "XUO3aRzkUPQ"
+          "youtube": "XUO3aRzkUPQ",
+          "drop": 368
         },
         {
           "artist": "Etnica",
           "title": "Starship 101",
           "year": 1996,
-          "youtube": "OFeenJz5Wl0"
+          "youtube": "OFeenJz5Wl0",
+          "drop": 306
         },
         {
           "artist": "Etnica",
           "title": "Trip Tonite",
           "year": 1996,
-          "youtube": "Z2-XeKSaKtU"
+          "youtube": "Z2-XeKSaKtU",
+          "drop": 302
         },
         {
           "artist": "Human Blue",
           "title": "Breaking Limits",
           "year": 1999,
-          "youtube": "L_xp19Vy6Fs"
+          "youtube": "L_xp19Vy6Fs",
+          "drop": 386
         },
         {
           "artist": "Human Blue",
@@ -207,13 +212,15 @@
           "artist": "Koxbox",
           "title": "The Lost Frequency",
           "year": 2025,
-          "youtube": "1oIjor_abc4"
+          "youtube": "1oIjor_abc4",
+          "drop": 265
         },
         {
           "artist": "Man With No Name",
           "title": "Possessed",
           "year": 1998,
-          "youtube": "hJk6d7WCSS0"
+          "youtube": "hJk6d7WCSS0",
+          "drop": 256
         },
         {
           "artist": "Man With No Name",
@@ -225,13 +232,15 @@
           "artist": "Pleiadians",
           "title": "Vimana pt. 2",
           "year": 2006,
-          "youtube": "1YT1Ib0iR8E"
+          "youtube": "1YT1Ib0iR8E",
+          "drop": 335
         },
         {
           "artist": "Pleiadians",
           "title": "I Believe",
           "year": 2006,
-          "youtube": "_Dazjxb0Q7c"
+          "youtube": "_Dazjxb0Q7c",
+          "drop": 358
         },
         {
           "artist": "Technossomy",
@@ -243,7 +252,8 @@
           "artist": "Technossomy",
           "title": "Electron Bender",
           "year": 1997,
-          "youtube": "qHS0LAvCVZs"
+          "youtube": "qHS0LAvCVZs",
+          "drop": 337
         },
         {
           "artist": "Total Eclipse",
@@ -358,13 +368,15 @@
           "artist": "Eat Static",
           "title": "Pharaoh",
           "year": 2008,
-          "youtube": "gs5FV7XAvZY"
+          "youtube": "gs5FV7XAvZY",
+          "drop": 234
         },
         {
           "artist": "Shakta",
           "title": "Lepton Head Part III",
           "year": 1997,
-          "youtube": "44ldOumF2wQ"
+          "youtube": "44ldOumF2wQ",
+          "drop": 292
         }
       ]
     },
@@ -473,12 +485,14 @@
           "title": "Idiot",
           "year": 1999,
           "youtube": "-o-gCOSrJnI",
-          "famous": true
+          "famous": true,
+          "drop": 396
         },
         {
           "artist": "Hux Flux",
           "title": "Monkey Business",
-          "youtube": "KYRGHBd__CI"
+          "youtube": "KYRGHBd__CI",
+          "drop": 160
         },
         {
           "artist": "1200 Micrograms",
@@ -496,19 +510,22 @@
           "artist": "Alien Project",
           "title": "Aztechno Dream",
           "year": 2002,
-          "youtube": "TKQDiJLLa1w"
+          "youtube": "TKQDiJLLa1w",
+          "drop": 411
         },
         {
           "artist": "Alien Project",
           "title": "Crystal Skulls",
           "year": 2002,
-          "youtube": "v6ydjYjii00"
+          "youtube": "v6ydjYjii00",
+          "drop": 434
         },
         {
           "artist": "Cosmic Dimension",
           "title": "Time Beyond The Universe",
           "year": 2013,
-          "youtube": "4HChZX-j6_k"
+          "youtube": "4HChZX-j6_k",
+          "drop": 216
         },
         {
           "artist": "Cosmic Dimension",
@@ -520,19 +537,22 @@
           "artist": "Psysex",
           "title": "2020",
           "year": 2019,
-          "youtube": "5rXVRpWhuhk"
+          "youtube": "5rXVRpWhuhk",
+          "drop": 497
         },
         {
           "artist": "Psysex",
           "title": "Light Code",
           "year": 2019,
-          "youtube": "yQaVvu1QlYI"
+          "youtube": "yQaVvu1QlYI",
+          "drop": 271
         },
         {
           "artist": "X-Dream",
           "title": "Radio",
           "year": 1998,
-          "youtube": "yS256e8aZcI"
+          "youtube": "yS256e8aZcI",
+          "drop": 3867
         },
         {
           "artist": "X-Dream",
@@ -697,13 +717,15 @@
           "artist": "Bizzare Contact",
           "title": "Run Away",
           "year": 2004,
-          "youtube": "DdRziw-LnP4"
+          "youtube": "DdRziw-LnP4",
+          "drop": 378
         },
         {
           "artist": "Bizzare Contact",
           "title": "Plastic Fantastic",
           "year": 2004,
-          "youtube": "8SJRcXXGRp8"
+          "youtube": "8SJRcXXGRp8",
+          "drop": 365
         },
         {
           "artist": "Dickster",
@@ -715,19 +737,22 @@
           "artist": "Domestic",
           "title": "Non Human",
           "year": 2006,
-          "youtube": "eJhhNo_VSs4"
+          "youtube": "eJhhNo_VSs4",
+          "drop": 339
         },
         {
           "artist": "Domestic",
           "title": "Bloom on Day",
           "year": 2006,
-          "youtube": "cSoS-2zLmtY"
+          "youtube": "cSoS-2zLmtY",
+          "drop": 280
         },
         {
           "artist": "Electro Sun",
           "title": "Double Trouble",
           "year": 2007,
-          "youtube": "VsPLkWFNIWs"
+          "youtube": "VsPLkWFNIWs",
+          "drop": 376
         },
         {
           "artist": "Electro Sun",
@@ -739,43 +764,50 @@
           "artist": "Freedom Fighters",
           "title": "Million Little Pieces",
           "year": 2015,
-          "youtube": "Ng317420V3k"
+          "youtube": "Ng317420V3k",
+          "drop": 300
         },
         {
           "artist": "Hypnoise",
           "title": "Om Tryambakam",
           "year": 2014,
-          "youtube": "fGw-YHflKKI"
+          "youtube": "fGw-YHflKKI",
+          "drop": 398
         },
         {
           "artist": "Skazi",
           "title": "Acelera",
           "year": 2017,
-          "youtube": "teQ4NAPHc3w"
+          "youtube": "teQ4NAPHc3w",
+          "drop": 341
         },
         {
           "artist": "Space Cat",
           "title": "Tranceformer",
           "year": 2004,
-          "youtube": "aucFJbVNzvc"
+          "youtube": "aucFJbVNzvc",
+          "drop": 282
         },
         {
           "artist": "Space Cat",
           "title": "Daybreaks",
           "year": 2004,
-          "youtube": "nssByqNiKGQ"
+          "youtube": "nssByqNiKGQ",
+          "drop": 294
         },
         {
           "artist": "Talamasca",
           "title": "A Frenchman In Mumbai",
           "year": 2015,
-          "youtube": "qr4QuTp3DYo"
+          "youtube": "qr4QuTp3DYo",
+          "drop": 318
         },
         {
           "artist": "Wrecked Machines",
           "title": "Rubberneck",
           "year": 2005,
-          "youtube": "uBWwPy8Xm-Q"
+          "youtube": "uBWwPy8Xm-Q",
+          "drop": 260
         },
         {
           "artist": "Wrecked Machines",
@@ -864,7 +896,8 @@
           "artist": "Tropical Bleyage",
           "title": "Ex Universe",
           "year": 2017,
-          "youtube": "DBtQfsw_0Sc"
+          "youtube": "DBtQfsw_0Sc",
+          "drop": 325
         },
         {
           "artist": "Tropical Bleyage",
@@ -889,27 +922,32 @@
         {
           "artist": "Tropical Bleyage",
           "title": "Fluent in silance",
-          "youtube": "edwn782fYYo"
+          "youtube": "edwn782fYYo",
+          "drop": 299
         },
         {
           "artist": "Digicult & Hux Flux",
           "title": "The Moksha Medicine",
-          "youtube": "CQ8WNrkSTWE"
+          "youtube": "CQ8WNrkSTWE",
+          "drop": 217
         },
         {
           "artist": "Braincell",
           "title": "Back In The Woods",
-          "youtube": "eGrp-Yv9Zi0"
+          "youtube": "eGrp-Yv9Zi0",
+          "drop": 335
         },
         {
           "artist": "Braincell & Martian Arts",
           "title": "Groovy Days",
-          "youtube": "fRI74MzpUtk"
+          "youtube": "fRI74MzpUtk",
+          "drop": 198
         },
         {
           "artist": "Mandala",
           "title": "Chasing That Feeling",
-          "youtube": "1TYoK_SovT0"
+          "youtube": "1TYoK_SovT0",
+          "drop": 441
         },
         {
           "artist": "Mandala & Laughing Buddha",
@@ -926,19 +964,22 @@
           "artist": "Digicult",
           "title": "The Optimist",
           "year": 2012,
-          "youtube": "hyhTJ-XBTHc"
+          "youtube": "hyhTJ-XBTHc",
+          "drop": 336
         },
         {
           "artist": "Digicult",
           "title": "Rite Of Passage",
           "year": 2012,
-          "youtube": "iqIv0b-vm1c"
+          "youtube": "iqIv0b-vm1c",
+          "drop": 293
         },
         {
           "artist": "Sesto Sento",
           "title": "Happy People Happy Music",
           "year": 2012,
-          "youtube": "7Rvin2Rvl78"
+          "youtube": "7Rvin2Rvl78",
+          "drop": 252
         },
         {
           "artist": "Vibe Tribe",
@@ -1012,7 +1053,8 @@
           "artist": "Hujaboy",
           "title": "Little Monsters",
           "year": 2019,
-          "youtube": "SOqtfjAYyrA"
+          "youtube": "SOqtfjAYyrA",
+          "drop": 392
         },
         {
           "artist": "Hujaboy",
@@ -1024,7 +1066,8 @@
           "artist": "Rinkadink",
           "title": "Bahamut",
           "year": 2024,
-          "youtube": "C8qnzHCsXpI"
+          "youtube": "C8qnzHCsXpI",
+          "drop": 213
         }
       ]
     },
@@ -1145,7 +1188,8 @@
         {
           "artist": "Chi-A.D.",
           "title": "Eye am the I",
-          "youtube": "cGBK2NHprek"
+          "youtube": "cGBK2NHprek",
+          "drop": 374
         },
         {
           "artist": "Chi-A.D.",
@@ -1193,19 +1237,22 @@
           "artist": "Artifact303",
           "title": "Magnetic Fields",
           "year": 2011,
-          "youtube": "COyFCsV0KFQ"
+          "youtube": "COyFCsV0KFQ",
+          "drop": 486
         },
         {
           "artist": "Artifact303",
           "title": "For A Better World",
           "year": 2011,
-          "youtube": "Ym9es8hLaQQ"
+          "youtube": "Ym9es8hLaQQ",
+          "drop": 195
         },
         {
           "artist": "Chi-A.D.",
           "title": "Biocandy",
           "year": 2020,
-          "youtube": "ub7AqdF4fDo"
+          "youtube": "ub7AqdF4fDo",
+          "drop": 325
         },
         {
           "artist": "Filteria",
@@ -1223,19 +1270,22 @@
           "artist": "Hypnoxock",
           "title": "Gravitational Isolation",
           "year": 2020,
-          "youtube": "Zk6I7zkY-iI"
+          "youtube": "Zk6I7zkY-iI",
+          "drop": 338
         },
         {
           "artist": "Hypnoxock",
           "title": "Big Crunch",
           "year": 2020,
-          "youtube": "6bCQpf_HHHs"
+          "youtube": "6bCQpf_HHHs",
+          "drop": 450
         },
         {
           "artist": "Imba",
           "title": "Cosmos In Her Eyes",
           "year": 2016,
-          "youtube": "6Dbo7o0MRsM"
+          "youtube": "6Dbo7o0MRsM",
+          "drop": 332
         }
       ]
     },
@@ -1344,13 +1394,15 @@
           "artist": "Blastoyz",
           "title": "Zoom",
           "year": 2016,
-          "youtube": "mrUP6QG3Ymg"
+          "youtube": "mrUP6QG3Ymg",
+          "drop": 213
         },
         {
           "artist": "Hilight Tribe",
           "title": "Shankara",
           "year": 2014,
-          "youtube": "joX9fJMCzAo"
+          "youtube": "joX9fJMCzAo",
+          "drop": 81
         }
       ]
     },
@@ -1478,18 +1530,21 @@
         {
           "artist": "E-Clip",
           "title": "Chat With A Fire",
-          "youtube": "Qex-6joqrUI"
+          "youtube": "Qex-6joqrUI",
+          "drop": 355
         },
         {
           "artist": "E-Clip",
           "title": "Wind Of Change",
-          "youtube": "SIbXRFVXgYQ"
+          "youtube": "SIbXRFVXgYQ",
+          "drop": 258
         },
         {
           "artist": "Ace Ventura",
           "title": "Come with Us",
           "year": 2015,
-          "youtube": "KH3_iE3DvYE"
+          "youtube": "KH3_iE3DvYE",
+          "drop": 431
         },
         {
           "artist": "Atmos",
@@ -1501,19 +1556,22 @@
           "artist": "Interactive Noise",
           "title": "The Punisher feat. Lil Jorck",
           "year": 2023,
-          "youtube": "gPEoMqhnJPc"
+          "youtube": "gPEoMqhnJPc",
+          "drop": 175
         },
         {
           "artist": "Interactive Noise",
           "title": "Voodoo",
           "year": 2016,
-          "youtube": "PFctHucIQGI"
+          "youtube": "PFctHucIQGI",
+          "drop": 173
         },
         {
           "artist": "Liquid Soul",
           "title": "Unannounced Portal",
           "year": 2006,
-          "youtube": "DnAV5Dlb_6k"
+          "youtube": "DnAV5Dlb_6k",
+          "drop": 362
         },
         {
           "artist": "Liquid Soul",
@@ -1525,67 +1583,78 @@
           "artist": "Neelix",
           "title": "Let's Just Leave",
           "year": 2020,
-          "youtube": "UtmnvV6U2H8"
+          "youtube": "UtmnvV6U2H8",
+          "drop": 1257
         },
         {
           "artist": "Neelix",
           "title": "Shadows",
           "year": 2020,
-          "youtube": "ADmoGojHfuo"
+          "youtube": "ADmoGojHfuo",
+          "drop": 156
         },
         {
           "artist": "Phaxe",
           "title": "Disturbed",
           "year": 2013,
-          "youtube": "i-pH38Qqm64"
+          "youtube": "i-pH38Qqm64",
+          "drop": 290
         },
         {
           "artist": "Ritmo",
           "title": "Organic Rhythm",
           "year": 2023,
-          "youtube": "v-07RKw77IQ"
+          "youtube": "v-07RKw77IQ",
+          "drop": 357
         },
         {
           "artist": "Ritmo",
           "title": "Adventures",
           "year": 2016,
-          "youtube": "0WVlKqgR3sM"
+          "youtube": "0WVlKqgR3sM",
+          "drop": 321
         },
         {
           "artist": "Talpa",
           "title": "Perfect Psychopath",
           "year": 2014,
-          "youtube": "_pvoji-jrOg"
+          "youtube": "_pvoji-jrOg",
+          "drop": 294
         },
         {
           "artist": "Talpa",
           "title": "The End",
           "year": 2020,
-          "youtube": "E98hEss7owA"
+          "youtube": "E98hEss7owA",
+          "drop": 224
         },
         {
           "artist": "Tegma",
           "title": "A Night in Cairo",
           "year": 2006,
-          "youtube": "oQOBWASeFLw"
+          "youtube": "oQOBWASeFLw",
+          "drop": 356
         },
         {
           "artist": "Tegma",
           "title": "Tribal Dancer",
           "year": 2006,
-          "youtube": "GVfiMy0hN70"
+          "youtube": "GVfiMy0hN70",
+          "drop": 306
         },
         {
           "artist": "Zyce",
           "title": "Shiva",
           "year": 2016,
-          "youtube": "KZYgjfwAylU"
+          "youtube": "KZYgjfwAylU",
+          "drop": 251
         },
         {
           "artist": "Zyce",
           "title": "Star Dust",
           "year": 2016,
-          "youtube": "ItD3Mzhv4Ho"
+          "youtube": "ItD3Mzhv4Ho",
+          "drop": 280
         }
       ]
     },
@@ -1703,25 +1772,29 @@
           "artist": "Grouch",
           "title": "Minimila",
           "year": 2010,
-          "youtube": "J3pU5Xc2jMY"
+          "youtube": "J3pU5Xc2jMY",
+          "drop": 294
         },
         {
           "artist": "Grouch",
           "title": "Octophlange",
           "year": 2010,
-          "youtube": "zOUfOnhNcRU"
+          "youtube": "zOUfOnhNcRU",
+          "drop": 340
         },
         {
           "artist": "Sensient",
           "title": "Galaxians",
           "year": 2013,
-          "youtube": "x4P7J6LXyBg"
+          "youtube": "x4P7J6LXyBg",
+          "drop": 347
         },
         {
           "artist": "Sensient",
           "title": "Galaxians (Boris Violin Edit)",
           "year": 2013,
-          "youtube": "ZLu0RTr18oU"
+          "youtube": "ZLu0RTr18oU",
+          "drop": 347
         },
         {
           "artist": "Tetrameth",
@@ -1801,25 +1874,29 @@
           "artist": "Symphonix",
           "title": "Moonlight (Mix Cut)",
           "year": 2021,
-          "youtube": "SzPveVcumJo"
+          "youtube": "BRtmJQQpYWg",
+          "drop": 241
         },
         {
           "artist": "Symphonix",
           "title": "Dreams We Have (Mix Cut)",
           "year": 2021,
-          "youtube": "vfu1HxSe19Y"
+          "youtube": "cSpAHFC6-MI",
+          "drop": 115
         },
         {
           "artist": "Vertical Mode",
           "title": "Inside Your Head",
           "year": 2020,
-          "youtube": "qXnIXrKMNww"
+          "youtube": "qXnIXrKMNww",
+          "drop": 336
         },
         {
           "artist": "Vertical Mode",
           "title": "The Age of Giants",
           "year": 2020,
-          "youtube": "LeWIUWBLs84"
+          "youtube": "LeWIUWBLs84",
+          "drop": 305
         }
       ]
     },
@@ -1866,13 +1943,15 @@
         {
           "artist": "Jumpstreet",
           "title": "Nanodroppin",
-          "youtube": "8z8BKKZUHG8"
+          "youtube": "8z8BKKZUHG8",
+          "drop": 196
         },
         {
           "artist": "Jumpstreet & Siloka",
           "title": "Overmotivated",
           "year": 2025,
-          "youtube": "PzKrKYclNLE"
+          "youtube": "PzKrKYclNLE",
+          "drop": 273
         },
         {
           "artist": "Rezonant",
@@ -1896,7 +1975,8 @@
           "artist": "Jumpstreet",
           "title": "Habanero Hero",
           "year": 2022,
-          "youtube": "llSabs8aZxc"
+          "youtube": "llSabs8aZxc",
+          "drop": 286
         },
         {
           "artist": "Rezonant",
@@ -2012,12 +2092,14 @@
           "artist": "Varazslo",
           "title": "Hall of Purity",
           "year": 2020,
-          "youtube": "c6ooyxngyhk"
+          "youtube": "c6ooyxngyhk",
+          "drop": 204
         },
         {
           "artist": "Ocelot",
           "title": "Damn",
-          "youtube": "pkDl5tIogYs"
+          "youtube": "pkDl5tIogYs",
+          "drop": 251
         },
         {
           "artist": "Torog",
@@ -2046,7 +2128,8 @@
           "artist": "Archaic",
           "title": "Mountain Powers",
           "year": 2018,
-          "youtube": "j0Dz5D5I-AU"
+          "youtube": "j0Dz5D5I-AU",
+          "drop": 292
         },
         {
           "artist": "Dark Nebula",
@@ -2058,7 +2141,8 @@
           "artist": "Kindzadza",
           "title": "Quantime",
           "year": 2012,
-          "youtube": "ROXmDzKmBwA"
+          "youtube": "ROXmDzKmBwA",
+          "drop": 299
         },
         {
           "artist": "Kindzadza",
@@ -2070,7 +2154,8 @@
           "artist": "Ocelot",
           "title": "Oxymoron",
           "year": 2013,
-          "youtube": "1sn7Uh8qqlI"
+          "youtube": "1sn7Uh8qqlI",
+          "drop": 158
         },
         {
           "artist": "Parasense",
@@ -2118,13 +2203,15 @@
           "artist": "Xenomorph",
           "title": "Torrent Of Insanity",
           "year": 1998,
-          "youtube": "0LarcGPgc_Y"
+          "youtube": "0LarcGPgc_Y",
+          "drop": 256
         },
         {
           "artist": "Xenomorph",
           "title": "Shaari Avadon",
           "year": 2003,
-          "youtube": "cdvD9oiJ1C4"
+          "youtube": "cdvD9oiJ1C4",
+          "drop": 381
         }
       ]
     },
@@ -2383,13 +2470,15 @@
         {
           "artist": "Krapul",
           "title": "Final Ode",
-          "youtube": "Rr21tsGqb2A"
+          "youtube": "Rr21tsGqb2A",
+          "drop": 298
         },
         {
           "artist": "Third Eye of Monkey",
           "title": "Perpetual Footprints",
           "year": 2022,
-          "youtube": "QXtpe0RmZ9g"
+          "youtube": "QXtpe0RmZ9g",
+          "drop": 252
         },
         {
           "artist": "Cosinus",
@@ -2423,19 +2512,22 @@
           "artist": "Amras",
           "title": "Mahna Mahna",
           "year": 2019,
-          "youtube": "11hxsfZZkMM"
+          "youtube": "11hxsfZZkMM",
+          "drop": 209
         },
         {
           "artist": "Amras",
           "title": "From Ash with Love",
           "year": 2019,
-          "youtube": "-2mqSjm-lJw"
+          "youtube": "-2mqSjm-lJw",
+          "drop": 332
         },
         {
           "artist": "Amras",
           "title": "Do It",
           "year": 2019,
-          "youtube": "yIDR21kQ60c"
+          "youtube": "yIDR21kQ60c",
+          "drop": 226
         },
         {
           "artist": "Atriohm",
@@ -2447,7 +2539,8 @@
           "artist": "Atriohm",
           "title": "Shesharka",
           "year": 2023,
-          "youtube": "VaHpHEntY1I"
+          "youtube": "VaHpHEntY1I",
+          "drop": 243
         },
         {
           "artist": "Cosinus",
@@ -2459,19 +2552,22 @@
           "artist": "Cosinus",
           "title": "Through the Looking Glass",
           "year": 2023,
-          "youtube": "tau2KUSnFWM"
+          "youtube": "tau2KUSnFWM",
+          "drop": 278
         },
         {
           "artist": "Daksinamurti",
           "title": "Hippietalamus",
           "year": 2022,
-          "youtube": "nurjqy-vbYQ"
+          "youtube": "nurjqy-vbYQ",
+          "drop": 248
         },
         {
           "artist": "Daksinamurti",
           "title": "Gorrest Fump",
           "year": 2022,
-          "youtube": "VNgKdfbpMBg"
+          "youtube": "VNgKdfbpMBg",
+          "drop": 277
         },
         {
           "artist": "Derango",
@@ -2489,7 +2585,8 @@
           "artist": "Farebi Jalebi",
           "title": "Giga Dizzy",
           "year": 2022,
-          "youtube": "PFbdf1DdKug"
+          "youtube": "PFbdf1DdKug",
+          "drop": 276
         },
         {
           "artist": "Fungus Funk",
@@ -2501,7 +2598,8 @@
           "artist": "Fungus Funk",
           "title": "The History of Imagination",
           "year": 2024,
-          "youtube": "BPmsojuRcTs"
+          "youtube": "BPmsojuRcTs",
+          "drop": 250
         },
         {
           "artist": "Kalilaskov AS",
@@ -2669,13 +2767,15 @@
           "artist": "Arcek",
           "title": "Inframundo",
           "year": 2019,
-          "youtube": "NLXOBbN8uiA"
+          "youtube": "NLXOBbN8uiA",
+          "drop": 169
         },
         {
           "artist": "Arcek",
           "title": "The Creation",
           "year": 2019,
-          "youtube": "62x8W1wjO20"
+          "youtube": "62x8W1wjO20",
+          "drop": 86
         },
         {
           "artist": "Astroalien",
@@ -2705,13 +2805,15 @@
           "artist": "Atim",
           "title": "BioMech",
           "year": 2020,
-          "youtube": "9J1D3xJWPtI"
+          "youtube": "9J1D3xJWPtI",
+          "drop": 318
         },
         {
           "artist": "Atim",
           "title": "Rebel Forces",
           "year": 2020,
-          "youtube": "HnB7MjBJF5Q"
+          "youtube": "HnB7MjBJF5Q",
+          "drop": 259
         },
         {
           "artist": "Highko",
@@ -2735,31 +2837,36 @@
           "artist": "Paralocks",
           "title": "Universal Collective",
           "year": 2024,
-          "youtube": "TG20xWeBKTo"
+          "youtube": "TG20xWeBKTo",
+          "drop": 260
         },
         {
           "artist": "Paralocks",
           "title": "Cyanescens",
           "year": 2024,
-          "youtube": "rDSQdzHPXfU"
+          "youtube": "rDSQdzHPXfU",
+          "drop": 277
         },
         {
           "artist": "Paralocks",
           "title": "It's Chasing You",
           "year": 2023,
-          "youtube": "s9NclSGR5mA"
+          "youtube": "s9NclSGR5mA",
+          "drop": 263
         },
         {
           "artist": "Torog",
           "title": "Olenekian",
           "year": 2016,
-          "youtube": "93cjUCR7N8Q"
+          "youtube": "93cjUCR7N8Q",
+          "drop": 127
         },
         {
           "artist": "Torog",
           "title": "Turonian",
           "year": 2016,
-          "youtube": "K55s0uv16WQ"
+          "youtube": "K55s0uv16WQ",
+          "drop": 115
         }
       ]
     },
@@ -2847,7 +2954,8 @@
         {
           "artist": "MogliCore",
           "title": "A Shamanic Day",
-          "youtube": "u_YQXquDrPA"
+          "youtube": "u_YQXquDrPA",
+          "drop": 217
         },
         {
           "artist": "Psynetyk",
@@ -2857,19 +2965,22 @@
         {
           "artist": "!luuli",
           "title": "Psydistic",
-          "youtube": "0WexJ2srCtw"
+          "youtube": "0WexJ2srCtw",
+          "drop": 533
         },
         {
           "artist": "Dark Whisper",
           "title": "Idir",
           "year": 2016,
-          "youtube": "xJICjc65unQ"
+          "youtube": "xJICjc65unQ",
+          "drop": 146
         },
         {
           "artist": "Necropsycho",
           "title": "Mantravadi",
           "year": 2025,
-          "youtube": "IKva6UuGjQ0"
+          "youtube": "IKva6UuGjQ0",
+          "drop": 278
         },
         {
           "artist": "Xikwri Neyrra",
@@ -2928,7 +3039,8 @@
           "artist": "Sectio Aurea",
           "title": "UT",
           "year": 2019,
-          "youtube": "lza9Tdy4Mb4"
+          "youtube": "lza9Tdy4Mb4",
+          "drop": 758
         },
         {
           "artist": "Audiopathik",
@@ -2938,7 +3050,8 @@
         {
           "artist": "Oblium",
           "title": "A.T.B.O.D.",
-          "youtube": "qfkRJFKqCdo"
+          "youtube": "qfkRJFKqCdo",
+          "drop": 212
         },
         {
           "artist": "Sanathana",
@@ -2953,7 +3066,8 @@
         {
           "artist": "Rose Red Flechette",
           "title": "Tragedian",
-          "youtube": "wVHFjV2ZLm0"
+          "youtube": "wVHFjV2ZLm0",
+          "drop": 369
         },
         {
           "artist": "Rose Red Flechette",
@@ -2963,7 +3077,8 @@
         {
           "artist": "Rose Red Flechette",
           "title": "Penetrative",
-          "youtube": "EGwjcAruy0c"
+          "youtube": "EGwjcAruy0c",
+          "drop": 380
         },
         {
           "artist": "Sectio Aurea",
@@ -2973,17 +3088,20 @@
         {
           "artist": "Sectio Aurea",
           "title": "Baba French",
-          "youtube": "EkYrC-7BwFA"
+          "youtube": "EkYrC-7BwFA",
+          "drop": 473
         },
         {
           "artist": "!luuli",
           "title": "Uncurse Me",
-          "youtube": "bbMnaQEL-_4"
+          "youtube": "bbMnaQEL-_4",
+          "drop": 579
         },
         {
           "artist": "Plankton",
           "title": "Nearly Dead",
-          "youtube": "cDPJHy5_o_4"
+          "youtube": "cDPJHy5_o_4",
+          "drop": 249
         },
         {
           "artist": "Plankton",
@@ -2993,22 +3111,26 @@
         {
           "artist": "Barba Mutante",
           "title": "Secrav Loby",
-          "youtube": "JDyOyC4X76A"
+          "youtube": "JDyOyC4X76A",
+          "drop": 346
         },
         {
           "artist": "Barba Mutante & Glitchtrip",
           "title": "Glitch Mutant Protocol",
-          "youtube": "GGPjLrgdz84"
+          "youtube": "GGPjLrgdz84",
+          "drop": 327
         },
         {
           "artist": "Okage",
           "title": "Spiritual Linguistics",
-          "youtube": "2wKfcszagY4"
+          "youtube": "2wKfcszagY4",
+          "drop": 163
         },
         {
           "artist": "Okage",
           "title": "Demons",
-          "youtube": "Hx8p2bAeN3Q"
+          "youtube": "Hx8p2bAeN3Q",
+          "drop": 359
         },
         {
           "artist": "Audiopathik",
@@ -3020,7 +3142,8 @@
           "artist": "Audiopathik",
           "title": "Interdimensional",
           "year": 2019,
-          "youtube": "PhNYCfC5eZU"
+          "youtube": "PhNYCfC5eZU",
+          "drop": 152
         },
         {
           "artist": "Plankton",
@@ -3140,7 +3263,8 @@
         {
           "artist": "E-Mantra",
           "title": "Snow Began to Fall",
-          "youtube": "wnf-aFAzuWs"
+          "youtube": "wnf-aFAzuWs",
+          "drop": 254
         },
         {
           "artist": "Aes Dana",
@@ -3152,13 +3276,15 @@
           "artist": "Aes Dana",
           "title": "Iris Rotation",
           "year": 2004,
-          "youtube": "anIHBN8VGNc"
+          "youtube": "anIHBN8VGNc",
+          "drop": 129
         },
         {
           "artist": "Asura",
           "title": "Atlantis Child",
           "year": 2010,
-          "youtube": "H6gBP05Ia0Y"
+          "youtube": "H6gBP05Ia0Y",
+          "drop": 471
         },
         {
           "artist": "Entheogenic",
@@ -3182,7 +3308,8 @@
           "artist": "Ishq",
           "title": "Opal",
           "year": 2000,
-          "youtube": "GzEYBHmfQjU"
+          "youtube": "GzEYBHmfQjU",
+          "drop": 348
         },
         {
           "artist": "Shpongle",
@@ -3200,7 +3327,8 @@
           "artist": "Solar Fields",
           "title": "Phase 09 - Sombrero",
           "year": 2011,
-          "youtube": "5HzZ3zMLQHI"
+          "youtube": "5HzZ3zMLQHI",
+          "drop": 193
         },
         {
           "artist": "Solar Fields",
@@ -3286,13 +3414,15 @@
           "artist": "Desert Dwellers",
           "title": "Wandering Sadhu",
           "year": 2012,
-          "youtube": "eMrxX3rqmVo"
+          "youtube": "eMrxX3rqmVo",
+          "drop": 300
         },
         {
           "artist": "Desert Dwellers",
           "title": "Dreams Within a Dream",
           "year": 2019,
-          "youtube": "3kJbksABxvc"
+          "youtube": "3kJbksABxvc",
+          "drop": 466
         }
       ]
     },
@@ -3386,7 +3516,8 @@
           "artist": "Globular",
           "title": "The Observatory",
           "year": 2020,
-          "youtube": "XmyyB2oObo0"
+          "youtube": "XmyyB2oObo0",
+          "drop": 381
         },
         {
           "artist": "Globular",
@@ -3398,7 +3529,8 @@
           "artist": "Kalya Scintilla",
           "title": "The Calling",
           "year": 2014,
-          "youtube": "Is5C09D6Xa4"
+          "youtube": "Is5C09D6Xa4",
+          "drop": 213
         }
       ]
     },
@@ -3474,7 +3606,8 @@
           "artist": "Kaminanda",
           "title": "Euphoric Stillness",
           "year": 2014,
-          "youtube": "tmGpr-BMDt8"
+          "youtube": "tmGpr-BMDt8",
+          "drop": 245
         },
         {
           "artist": "Liquid Stranger",
@@ -3574,7 +3707,8 @@
           "artist": "Tipper",
           "title": "No Dice",
           "year": 2003,
-          "youtube": "ybv6neDBUh0"
+          "youtube": "ybv6neDBUh0",
+          "drop": 140
         }
       ]
     },
@@ -3748,13 +3882,15 @@
           "artist": "Broken Toy",
           "title": "Whatever",
           "year": 2007,
-          "youtube": "iCpvaB_EqMs"
+          "youtube": "iCpvaB_EqMs",
+          "drop": 43
         },
         {
           "artist": "Gataka",
           "title": "Dreaming Mode - Dreaming Mode (original)",
           "year": 2007,
-          "youtube": "DMjs7mxl5wk"
+          "youtube": "DMjs7mxl5wk",
+          "drop": 345
         },
         {
           "artist": "Protoculture",
@@ -3872,19 +4008,22 @@
           "artist": "Noma",
           "title": "No More",
           "year": 2000,
-          "youtube": "gYVAUK4UE6Y"
+          "youtube": "gYVAUK4UE6Y",
+          "drop": 107
         },
         {
           "artist": "Son Kite",
           "title": "On Air",
           "year": 2004,
-          "youtube": "uhY4-6nAZ2k"
+          "youtube": "uhY4-6nAZ2k",
+          "drop": 402
         },
         {
           "artist": "Ticon",
           "title": "Models on Cocaine",
           "year": 2008,
-          "youtube": "vEyzKoMTyts"
+          "youtube": "vEyzKoMTyts",
+          "drop": 115
         },
         {
           "artist": "Vibrasphere",
@@ -3989,7 +4128,8 @@
           "artist": "Radioactive.Cake",
           "title": "What the Hell We Fighting for",
           "year": 2013,
-          "youtube": "RkhGpazWd-c"
+          "youtube": "RkhGpazWd-c",
+          "drop": 267
         },
         {
           "artist": "Radioactive.Cake",
@@ -4096,7 +4236,8 @@
           "artist": "Hedflux",
           "title": "Lumination",
           "year": 2015,
-          "youtube": "hharBE3u8Us"
+          "youtube": "hharBE3u8Us",
+          "drop": 284
         }
       ]
     },
@@ -4162,7 +4303,8 @@
           "artist": "Buckethead",
           "title": "Soothsayer",
           "year": 2006,
-          "youtube": "adV8-_hgL4g"
+          "youtube": "adV8-_hgL4g",
+          "drop": 122
         },
         {
           "artist": "The Jimi Hendrix Experience",
@@ -4174,7 +4316,8 @@
           "artist": "Gong",
           "title": "Forever Reoccurring",
           "year": 2019,
-          "youtube": "gyjBBUZ5cwE"
+          "youtube": "gyjBBUZ5cwE",
+          "drop": 711
         },
         {
           "artist": "Gong",
@@ -4198,7 +4341,8 @@
           "artist": "Pink Floyd",
           "title": "Wish You Were Here",
           "year": 1975,
-          "youtube": "4K6cvc27_CE"
+          "youtube": "4K6cvc27_CE",
+          "drop": 192
         },
         {
           "artist": "Pink Floyd",
@@ -4271,7 +4415,8 @@
           "artist": "Front 242",
           "title": "Headhunter (V1.0)",
           "year": 1988,
-          "youtube": "r40vMG7TlG0"
+          "youtube": "r40vMG7TlG0",
+          "drop": 258
         },
         {
           "artist": "Front 242",
@@ -4352,7 +4497,8 @@
           "artist": "Lords of Acid",
           "title": "Let's Get High",
           "year": 2017,
-          "youtube": "Ru3LWCq8-A4"
+          "youtube": "Ru3LWCq8-A4",
+          "drop": 223
         },
         {
           "artist": "The Neon Judgement",
@@ -4364,7 +4510,8 @@
           "artist": "The Neon Judgement",
           "title": "Tomorrow in the Papers",
           "year": 1986,
-          "youtube": "mI8TmJz6nzI"
+          "youtube": "mI8TmJz6nzI",
+          "drop": 234
         }
       ]
     },
@@ -4438,13 +4585,15 @@
           "artist": "Hardfloor",
           "title": "The Art of Acid",
           "year": 2014,
-          "youtube": "yhawLCivQnw"
+          "youtube": "yhawLCivQnw",
+          "drop": 323
         },
         {
           "artist": "Hardfloor",
           "title": "Mahogany Roots",
           "year": 1994,
-          "youtube": "UE-7wg05Pfs"
+          "youtube": "UE-7wg05Pfs",
+          "drop": 310
         }
       ]
     },
@@ -4504,13 +4653,15 @@
           "artist": "Rhythim Is Rhythim",
           "title": "Strings Of Life",
           "year": 2026,
-          "youtube": "nB_l9HMzHpM"
+          "youtube": "nB_l9HMzHpM",
+          "drop": 353
         },
         {
           "artist": "Rhythim Is Rhythim",
           "title": "The Dance",
           "year": 2026,
-          "youtube": "OeDypvYE5SM"
+          "youtube": "OeDypvYE5SM",
+          "drop": 351
         }
       ]
     },
@@ -4587,7 +4738,8 @@
           "artist": "Resistance D",
           "title": "Throm 03",
           "year": 1994,
-          "youtube": "4eQCoQwUMho"
+          "youtube": "4eQCoQwUMho",
+          "drop": 318
         },
         {
           "artist": "Resistance D",
@@ -4599,13 +4751,15 @@
           "artist": "Sven Väth",
           "title": "Dein Schweiss",
           "year": 2000,
-          "youtube": "UuSZGke8fYI"
+          "youtube": "UuSZGke8fYI",
+          "drop": 157
         },
         {
           "artist": "Sven Väth",
           "title": "Harlequin - the Beauty and the Beast",
           "year": 1994,
-          "youtube": "aPhUF7s4YIs"
+          "youtube": "aPhUF7s4YIs",
+          "drop": 319
         }
       ]
     }
