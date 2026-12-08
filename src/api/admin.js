@@ -161,6 +161,12 @@ export async function approveOurEvent(id) {
     return response.data
 }
 
+// Hands an added event to another account (its organizers, say), which can then change it
+export async function handOverOurEvent(id, username) {
+    const response = await api.put(`/api/admin/our-events/${id}/owner`, { username })
+    return response.data
+}
+
 // Rejects a waiting event or takes down an approved one; the reason is shown to the account that sent it
 export async function rejectOurEvent(id, reason) {
     const response = await api.post(`/api/admin/our-events/${id}/reject`, { reason })

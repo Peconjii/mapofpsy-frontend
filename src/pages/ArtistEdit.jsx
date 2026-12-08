@@ -29,7 +29,7 @@ const MAX_BIO = 1000
 const MAX_TRACKS = 6
 const MAX_FESTIVALS = 40
 const MAX_ALBUMS = 40
-const MAX_GENRES = 4
+const MAX_GENRES = 5
 
 // One part of the editor with its own Save button and status
 function Part({ label, hint, onSave, saving, status, children }) {
@@ -248,7 +248,7 @@ function ArtistEdit() {
             </Part>
 
             <Part label="Genres on the map"
-                hint={(isAdmin ? 'As an admin your change applies at once.' : 'Up to four. An admin checks it first, because it moves your satellite on the map for everyone.')
+                hint={(isAdmin ? 'As an admin your change applies at once.' : 'Up to five. Unless your page is trusted, an admin checks it first, because it moves your satellite on the map for everyone.')
                     + ' The first genre is your star: on the galaxy you orbit only that one. The others show on your profile and bring your gigs to their stars.'}
                 saving={genresSave.saving} status={genresSave.status}
                 onSave={() => genresSave.run(async () => { await requestArtistChange(slug, { kind: 'GENRES', genres }); await reload() },

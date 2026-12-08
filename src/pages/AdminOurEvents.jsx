@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { approveOurEvent, fetchOurEventsForAdmin, keepOurEventInsteadOf, rejectOurEvent } from '../api/backend.js'
+import { approveOurEvent, fetchOurEventsForAdmin, handOverOurEvent, keepOurEventInsteadOf, rejectOurEvent } from '../api/backend.js'
 import AdminTabs from '../components/AdminTabs'
 import { GenreChip } from '../components/AdminParts'
 import usePageMeta from '../hooks/usePageMeta.js'
@@ -42,6 +42,22 @@ function AdminOurEvents() {
             setLoaded(l => ({ ...l, events: l.events.filter(e => e.id !== event.id) }))
         } catch (err) {
             setError(err.response?.data?.message || 'Could not save. Try again.')
+        } finally {
+            setBusy(null)
+        }
+    }
+
+    // Another account (the organizers, say) gets the event and can change it from then on
+    const handOver = async (event) => {
+        const username = window.prompt(`Hand “${event.name}” to which account? (username, without @)`)?.trim().replace(/^@/, '')
+        if (!username) return
+        setBusy(event.id)
+        setError('')
+        try {
+            const saved = await handOverOurEvent(event.id, username)
+            setLoaded(l => ({ ...l, events: l.events.map(e => e.id === event.id ? { ...e, submittedBy: saved.submittedBy } : e) }))
+        } catch (err) {
+            setError(err.response?.data?.message || 'Could not hand it over. Try again.')
         } finally {
             setBusy(null)
         }
@@ -132,6 +148,8 @@ function AdminOurEvents() {
                                             onClick={() => decide(event, true)}>Approve</button>
                                     )}
                                     <Link className="btn btn--ghost" to={'/events/added/' + event.id + '/edit'}>Edit</Link>
+                                    <button type="button" className="btn btn--ghost" disabled={busy === event.id}
+                                        onClick={() => handOver(event)}>Hand to account…</button>
                                     <input className="field flex-1 min-w-48" aria-label="Reason" maxLength={500}
                                         placeholder="Reason (shown to the sender)" value={reasons[event.id] ?? ''}
                                         onChange={(e) => setReasons(r => ({ ...r, [event.id]: e.target.value }))} />
