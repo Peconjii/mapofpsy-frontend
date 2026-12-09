@@ -123,7 +123,7 @@
   {
     "id": "dark-side",
     "title": "The dark side",
-    "blurb": "Night full-on, twilight, darkpsy, forest, hi-tech and psycore: the music of 4 AM.",
+    "blurb": "Night full-on, twilight, darkpsy, forest, hi-tech, psycore and experimental: the music of 4 AM.",
     "stops": [
       {
         "genre": "night",
@@ -154,6 +154,11 @@
         "genre": "psycore",
         "track": "Expansion Forzada",
         "text": "The far edge of the spectrum: psycore adds industrial and noise influences at extreme tempos. This is as heavy as the map gets."
+      },
+      {
+        "genre": "experimental",
+        "track": "UT",
+        "text": "And past the edge: experimental psy follows no fixed tempo or time signature. From slow experimental dark to fast experimental psycore, it is more a journey than a dancefloor track."
       }
     ]
   },
