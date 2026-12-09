@@ -142,7 +142,7 @@ export function Panel({
     const queue = tracks.filter((t) => t.youtube);
     return (
       <ul className="hud__list">
-        {tracks.map((t) => {
+        {tracks.map((t, i) => {
           const now = !!t.youtube && playing?.youtube === t.youtube;
           const body = (
             <>
@@ -151,7 +151,7 @@ export function Panel({
             </>
           );
           return (
-            <li key={`${t.artist}|${t.title}`} className="hud__row">
+            <li key={`${t.artist}|${t.title}|${i}`} className="hud__row">
               {t.youtube ? (
                 <button className={now ? 'is-playing' : undefined} onClick={() => onPlay(t, queue)}
                   aria-label={`Play ${t.title} by ${t.artist}`}>{body}</button>

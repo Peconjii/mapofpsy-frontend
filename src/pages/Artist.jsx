@@ -249,8 +249,8 @@ function Artist() {
                                     <div>
                                         <h3 className="field-label">Tracks</h3>
                                         <ul className="list-none p-0 m-0 text-sm grid gap-1">
-                                            {tracks.map(t => (
-                                                <li key={`${t.artist}|${t.title}`}>
+                                            {tracks.map((t, i) => (
+                                                <li key={`${t.artist}|${t.title}|${i}`}>
                                                     <a className="link" href={youtubeLink(t)} target="_blank" rel="noopener noreferrer">▶ {t.title}</a>
                                                     {t.artist !== mapName && <span className="muted"> · {t.artist}</span>}
                                                     {t.year && <span className="muted mono text-xs"> {t.year}</span>}
@@ -281,8 +281,8 @@ function Artist() {
                                     <div>
                                         <h3 className="field-label">Festivals played</h3>
                                         <ul className="list-none p-0 m-0 text-sm grid gap-1">
-                                            {ownFestivals.map(f => (
-                                                <li key={`${f.name}|${f.year}`}>
+                                            {ownFestivals.map((f, i) => (
+                                                <li key={`${f.name}|${f.year}|${i}`}>
                                                     {f.url
                                                         ? <a className="link" href={f.url} target="_blank" rel="noopener noreferrer">▶ {f.name}</a>
                                                         : <span className="soft">{f.name}</span>}

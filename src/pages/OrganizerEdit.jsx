@@ -85,6 +85,7 @@ function OrganizerEdit() {
                 <p className="page-head__sub">
                     What you change here shows on <Link className="link" to={`/organizers/${slug}`}>your page</Link> right away.
                 </p>
+                <Link className="btn btn--primary mt-2" to={`/events/new?organizer=${encodeURIComponent(edit.name)}`}>+ Add an event as {edit.name}</Link>
             </header>
 
             <form className="panel mb-4 grid gap-3" onSubmit={(e) => {

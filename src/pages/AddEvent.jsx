@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { fetchCanAddFestival, fetchMyOurEvents, fetchOurEvent, submitOurEvent, updateOurEvent } from '../api/backend.js'
 import { searchPlaces } from '../api/places.js'
 import { AddGenre, GenreChip } from '../components/AdminParts'
@@ -34,7 +34,9 @@ function AddEvent() {
     const { id: editId } = useParams()
     usePageMeta({ title: editId ? 'Edit your event' : 'Add an event', path: editId ? `/events/added/${editId}/edit` : '/events/new', noindex: true })
     const { user } = useAuth()
-    const [form, setForm] = useState(EMPTY)
+    // From an organizer's own page (/events/new?organizer=…): added as that organizer, so a trusted page skips the admin
+    const [params] = useSearchParams()
+    const [form, setForm] = useState(() => ({ ...EMPTY, organizerName: editId ? '' : (params.get('organizer') ?? '').slice(0, 200) }))
     const [genres, setGenres] = useState([])
     const [placeQuery, setPlaceQuery] = useState('')
     const [places, setPlaces] = useState(null)

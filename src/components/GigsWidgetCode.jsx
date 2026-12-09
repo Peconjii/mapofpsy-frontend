@@ -25,7 +25,7 @@ function GigsWidgetCode({ slug, kind = 'artists' }) {
                 <h2 className="panel__label m-0">Your next {what} on your website</h2>
                 <p className="muted text-sm mt-1 mb-0">
                     Paste this where your website takes HTML (an "embed" or "code" block): it always shows your next {what}
-                    {kind === 'organizers' ? 'from Map of Psy.' : 'from the line-ups.'} <a className="link" href={widget} target="_blank" rel="noopener noreferrer">See it ↗</a>
+                    {kind === 'organizers' ? ' from Map of Psy.' : ' from the line-ups.'} <a className="link" href={widget} target="_blank" rel="noopener noreferrer">See it ↗</a>
                 </p>
             </div>
             <textarea className="field mono text-xs" rows={3} readOnly value={code} aria-label="Widget code"

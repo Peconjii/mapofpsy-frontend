@@ -29,7 +29,7 @@ function NewPage() {
     })
     // The map genres it sounds like: where a satellite (artist) or marker (label, festival) could go
     const [genreIds, setGenreIds] = useState([])
-    const maxGenres = form.kind === 'ARTIST' ? 4 : 6
+    const maxGenres = form.kind === 'ARTIST' ? 5 : 6
     const [state, setState] = useState({ sending: false, done: false, error: '' })
     const kind = KINDS.find(k => k.id === form.kind)
     const set = (key) => (e) => setForm(f => ({ ...f, [key]: e.target.value }))
