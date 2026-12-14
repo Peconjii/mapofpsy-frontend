@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import usePageMeta from '../hooks/usePageMeta.js'
+import { KOFI, PAYPAL } from '../support.js'
 
 const GITHUB_PROFILE = 'https://github.com/Peconjii'
 const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/petar-vlku-a6445b294/'
@@ -50,6 +51,16 @@ function About() {
                     parties and festivals happening now.</p>
                 <p>So I built it — a little bit, every single day — for everyone who feels what happens between people on a
                     dancefloor the way I do.</p>
+            </section>
+
+            <section id="support" className="about__part">
+                <h2 className="about__label">// Support the map</h2>
+                <p>Map of Psy is free and has no ads. One person builds it, and the servers and data cost a little every month.
+                    If the map has helped you find a party, a sound or an artist, you can buy it a coffee.</p>
+                <p className="m-0 flex flex-wrap gap-2">
+                    <a className="btn btn--primary" href={KOFI} target="_blank" rel="noopener noreferrer">♡ Support Map of Psy on Ko-fi ↗</a>
+                    {PAYPAL && <a className="btn" href={PAYPAL} target="_blank" rel="noopener noreferrer">PayPal ↗</a>}
+                </p>
             </section>
 
             <section className="about__part">

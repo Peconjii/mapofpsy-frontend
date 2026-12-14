@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { KOFI, PAYPAL } from '../support.js'
 
 const AUTHOR_NAME = 'Petar Vlku'
 const GITHUB_PROFILE = 'https://github.com/Peconjii'
@@ -46,7 +47,7 @@ function Footer() {
                         {' '}· built by <ExternalLink href={LINKEDIN_PROFILE}>{AUTHOR_NAME}</ExternalLink>
                     </p>
                     <p className="m-0">
-                        <Link to="/about">About</Link> · <Link to="/feedback">✎ Feedback</Link> · <a href="mailto:hello@mapofpsy.com">hello@mapofpsy.com</a> ·{' '}
+                        <Link to="/about">About</Link> · <ExternalLink href={KOFI}>♡ Support</ExternalLink>{PAYPAL && <> · <ExternalLink href={PAYPAL}>PayPal ↗</ExternalLink></>} · <Link to="/feedback">✎ Feedback</Link> · <a href="mailto:hello@mapofpsy.com">hello@mapofpsy.com</a> ·{' '}
                         <ExternalLink href={INSTAGRAM}>Instagram ↗</ExternalLink> ·{' '}
                         <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link> ·{' '}
                         <ExternalLink href={GITHUB_PROFILE}>GitHub ↗</ExternalLink>
