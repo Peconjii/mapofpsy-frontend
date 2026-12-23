@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchArtists } from '../api/backend.js'
-import { ROLES, ROLE_LABELS, matchesRole, roleOf } from '../components/artistRole.js'
+import { ROLES, ROLE_LABELS, mapProducers, matchesRole, roleOf } from '../components/artistRole.js'
 import useDebouncedValue from '../hooks/useDebouncedValue.js'
 import CrewTabs from '../components/CrewTabs.jsx'
 import NewPagesList from '../components/NewPagesList.jsx'
@@ -43,6 +43,10 @@ function Artists() {
     const loading = result.search !== debouncedSearch
     const withRoles = result.artists.map(artist => ({ ...artist, role: roleOf(artist).role }))
     const shown = roleFilter ? withRoles.filter(artist => matchesRole(artist.role, roleFilter)) : withRoles
+    // Producers on the map with no upcoming gig: they have key tracks, so they show under Producers and DJs too
+    const gigging = new Set(result.artists.map(artist => artist.slug))
+    const producers = loading || (roleFilter && !matchesRole('PRODUCER', roleFilter)) ? []
+        : mapProducers(debouncedSearch).filter(p => !gigging.has(p.slug))
 
     return (
         <div className="page">
@@ -84,7 +88,7 @@ function Artists() {
                         <li key={i} className="rows__item"><div className="skeleton h-4 w-1/3" /></li>
                     ))}
                 </ul>
-            ) : shown.length === 0 && freshCount > 0 ? null : shown.length === 0 ? (
+            ) : shown.length === 0 && (freshCount > 0 || producers.length > 0) ? null : shown.length === 0 ? (
                 <div className="empty">
                     <p><strong>
                         {roleFilter && result.artists.length > 0
@@ -113,6 +117,22 @@ function Artists() {
                         </li>
                     ))}
                 </ul>
+            )}
+
+            {producers.length > 0 && (
+                <section className="mt-8">
+                    <h2 className="panel__label">Producers on the map · no gigs right now · {producers.length}</h2>
+                    <ul className="rows md:columns-2 md:gap-8">
+                        {producers.map(p => (
+                            <li key={p.slug} className="break-inside-avoid">
+                                <Link to={`/artists/${encodeURIComponent(p.slug)}`} state={{ name: p.name }} className="rows__item">
+                                    <span className="rows__name">{p.name}</span>
+                                    <span className="rows__meta">Producer</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             )}
 
             <NewPagesList kind="artists" search={debouncedSearch}
