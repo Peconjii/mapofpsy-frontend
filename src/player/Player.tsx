@@ -13,6 +13,7 @@ interface YTPlayer {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   setVolume: (volume: number) => void;
   unMute: () => void;
+  pauseVideo?: () => void;
   destroy: () => void;
 }
 interface YTNamespace {
@@ -295,7 +296,14 @@ export function Player() {
             </>
           )}
           {!hidden && (
-            <a href={`https://www.youtube.com/watch?v=${track.youtube}`} target="_blank" rel="noopener noreferrer" title="Open on YouTube">↗</a>
+            <a href={`https://www.youtube.com/watch?v=${track.youtube}`} target="_blank" rel="noopener noreferrer" title="Continue on YouTube from here"
+                  // YouTube picks up where the site left off, and the site pauses so the track doesn't play twice
+                  onClick={(e) => {
+                    const p = playerRef.current;
+                    let at = 0;
+                    try { at = Math.floor(p?.getCurrentTime() ?? 0); p?.pauseVideo?.(); } catch { /* not ready yet */ }
+                    e.currentTarget.href = `https://www.youtube.com/watch?v=${track.youtube}${at > 0 ? `&t=${at}s` : ''}`;
+                  }}>↗</a>
           )}
           <button className="player__shrink" onClick={() => setMini(true)} aria-label="Shrink the player to a bubble">▾</button>
           {!hidden && !mini && <SeekBar playerRef={playerRef} trackId={track.youtube} />}

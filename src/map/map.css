@@ -676,3 +676,10 @@ html[data-theme="contrast"] .radar__star { fill: #3d3a33; opacity: 1; }
 .hud__checked-note { margin: 0 0 8px; font: 11px var(--mono); color: var(--muted); }
 .hud__wrong { font: 12px var(--mono); color: var(--fam, var(--accent)); text-decoration: none; }
 .hud__wrong:hover { text-decoration: underline; }
+
+/* Desktop: the legend gets its own row under the title, one line, toggles set apart */
+@media (min-width: 1101px) and (min-height: 501px) {
+  .topbar .legend { order: 3; flex: 0 1 auto; max-width: calc(100% - 390px); margin-top: 2px; align-items: center; gap: 6px clamp(10px, 1vw, 16px); }
+  .legend span, .legend__toggle { white-space: nowrap; }
+  .legend__toggle:first-of-type { margin-left: 4px; padding-left: 16px; border-left: 1px solid var(--line); }
+}
