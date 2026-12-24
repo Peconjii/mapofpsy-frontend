@@ -27,7 +27,7 @@
     "@capgo/capacitor-social-login": "^8.7.13",
     "@capgo/capacitor-updater": "8.54.2",
     "@vercel/analytics": "^1.6.1",
-    "axios": "^1.21.1",
+    "axios": "^1.23.0",
     "leaflet": "^1.9.4",
     "pixi-viewport": "^6.0.3",
     "pixi.js": "^8.23.0",
@@ -37,7 +37,6 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
-    "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^8.6.3",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
@@ -52,5 +51,8 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.0",
     "vitest": "5.1.2"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }
