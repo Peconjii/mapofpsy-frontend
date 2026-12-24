@@ -9,6 +9,7 @@ import { HeartButton } from './Playlist';
 import FollowButton from '../../components/FollowButton.jsx';
 import type { PlaylistApi } from '../hooks/usePlaylist';
 import { artistSlug } from '../data/events';
+import { albumPath } from '../../albumPath.js';
 import { countryName } from '../../components/countries.js';
 import {
   appearances, artists, artistsAtFestival, data, labels, labelsOfArtist, sources, festivalById, festivals, genreById, genresOfArtist, genresOfLabel, mainGenreOf, orbitingArtists, tracksOfArtist,
@@ -295,7 +296,7 @@ export function Panel({
         {p?.albums.length ? (
           <ul className="hud__albums">
             {p.albums.slice(0, 6).map((a) => (
-              <li key={a.title}>{(a.youtube || a.url) ? <a href={a.youtube || a.url} target="_blank" rel="noopener noreferrer">{a.title}</a> : <span>{a.title}</span>}<span>{a.year}</span></li>
+              <li key={a.title}><Link to={albumPath(artistSlug(artist), a.title)} state={{ name: artist }}>{a.title}</Link><span>{a.year}</span></li>
             ))}
           </ul>
         ) : (
@@ -306,8 +307,8 @@ export function Panel({
           <>
             <div className="hud__label">Played at</div>
             <ul className="hud__list">
-              {played.map((x) => (
-                <li key={x.festival} className="hud__row">
+              {played.map((x, i) => (
+                <li key={`${x.festival}|${i}`} className="hud__row">
                   {x.video ? (
                     <button onClick={() => onPlay({ artist, title: `Live at ${festivalById[x.festival].name}`, youtube: x.video })}
                       aria-label={`Play ${artist} set at ${festivalById[x.festival].name}`}>
