@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Track } from '../map/data/types';
 import { usePlaylist, type PlaylistApi } from '../map/hooks/usePlaylist';
+import { trackKey } from './soundcloud';
 
 // The music lives in the site's frame, not on one page: start a track on the galaxy, go to the events, and it
 // keeps playing. Pages ask for a track through usePlayer(); the mini player (Player.tsx) is drawn once by the app.
@@ -31,7 +32,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   const [genre, setGenre] = useState<{ id: string; name: string } | null>(null);
   const playlist = usePlaylist();
 
-  const index = queue && playing ? queue.findIndex((t) => t.youtube === playing.youtube) : -1;
+  const index = queue && playing ? queue.findIndex((t) => trackKey(t) === trackKey(playing)) : -1;
   const api: PlayerApi = {
     playing, hidden, queue, playlist, genre,
     play: (t, mystery = false, list = null, from = null) => {
@@ -50,7 +51,7 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
   };
 
   // Pages and the galaxy make room for the mini player (site.css, map.css)
-  const on = Boolean(playing?.youtube);
+  const on = Boolean(trackKey(playing));
   useEffect(() => {
     document.documentElement.classList.toggle('has-player', on);
   }, [on]);

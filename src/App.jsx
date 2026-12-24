@@ -29,6 +29,7 @@ const Profile = lazy(() => import('./pages/Profile'))
 const GlobalMap = lazy(() => import('./pages/GlobalMap'))
 const Artists = lazy(() => import('./pages/Artists'))
 const Artist = lazy(() => import('./pages/Artist'))
+const Album = lazy(() => import('./pages/Album'))
 const Organizers = lazy(() => import('./pages/Organizers'))
 const Organizer = lazy(() => import('./pages/Organizer'))
 const Label = lazy(() => import('./pages/Label'))
@@ -94,6 +95,7 @@ function Shell() {
           <Route path="/map" element={<GlobalMap />} />
           <Route path="/artists" element={<Artists />} />
           <Route path="/artists/:slug" element={<Artist />} />
+          <Route path="/artists/:slug/albums/:album" element={<Album />} />
           <Route path="/organizers" element={<Organizers />} />
           <Route path="/organizers/:slug" element={<Organizer />} />
           <Route path="/labels" element={<Labels />} />

@@ -10,10 +10,20 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import { artistSlug } from '../map/data/events'
 import { appearances, festivalById, genresOfLabel, labels } from '../map/data/types'
 import useDiscography from '../hooks/useDiscography.js'
+import { albumPath } from '../albumPath.js'
+import { discographyOf } from '../map/data/discography'
 import ShareButton from '../components/ShareButton.jsx'
 import { GenreChip } from '../components/AdminParts'
 import { WEEKDAY_DAY as GIG_DAY, DAY_YEAR as PAST_DAY } from '../dates.js'
 
+
+// The releases of the crew that came out on this label, newest first
+function releasesOf(crew, label) {
+    const same = (l) => l?.trim().toLowerCase() === label.trim().toLowerCase()
+    return crew.flatMap(name => (discographyOf(artistSlug(name))?.albums ?? [])
+        .filter(a => same(a.label)).map(a => ({ ...a, artist: name })))
+        .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title))
+}
 
 // The festivals of the map where artists of the crew played (sets on video): most of the crew first
 function festivalsOf(crew) {
@@ -50,6 +60,7 @@ function Label() {
     // Its constellation on the map, oldest system first, and the festivals the crew played
     const systems = [...genresOfLabel(name)].sort((a, b) => a.year - b.year)
     const crewFestivals = festivalsOf(crew)
+    const releases = releasesOf(crew, name)
     const profile = page?.profile
     const error = loaded.name === name ? loaded.error : null
 
@@ -114,6 +125,25 @@ function Label() {
                     ))}
                 </div>
             </section>
+
+            {releases.length > 0 && (
+                <section className="panel mb-4">
+                    <h2 className="panel__label">Releases on {name} · {releases.length}</h2>
+                    <ul className="album-grid">
+                        {releases.map((a, i) => (
+                            <li key={`${a.artist}|${a.title}|${i}`}>
+                                <Link to={albumPath(artistSlug(a.artist), a.title)} state={{ name: a.artist }}>
+                                    {a.cover
+                                        ? <img src={a.cover} alt="" loading="lazy" width="250" height="250" />
+                                        : <span className="album-grid__blank" aria-hidden="true">{a.title.slice(0, 1)}</span>}
+                                    <span className="album-grid__title">{a.title}</span>
+                                    <span className="muted mono text-xs">{[a.artist, a.year, a.type].filter(Boolean).join(' · ')}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             {(systems.length > 0 || crewFestivals.length > 0) && (
                 <section className="panel mb-4 grid sm:grid-cols-2 gap-4">

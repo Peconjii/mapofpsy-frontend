@@ -12,6 +12,7 @@ import { useAuth } from '../context/AuthContext'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { errorOf } from '../components/formErrors.js'
 import ArtistInput from '../components/ArtistInput.jsx'
+import LabelReleases from '../components/LabelReleases.jsx'
 
 const FIELDS = [
     { key: 'logoUrl', label: 'Logo', placeholder: 'https://…', image: 'square' },
@@ -142,6 +143,8 @@ function LabelEdit() {
                     </div>
                 )}
             </section>
+
+            <LabelReleases label={name} crew={edit.crew} />
 
             {user?.admin && (
                 <OwnerForm key={edit.owner ?? ''} owner={edit.owner} what="label"

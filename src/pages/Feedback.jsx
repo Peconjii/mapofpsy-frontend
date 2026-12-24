@@ -52,6 +52,13 @@ function Feedback() {
     const offered = params.get('track') === '1' && initialAbout?.type === 'ARTIST' ? 'track'
         : params.get('artist') === '1' && initialAbout?.type === 'GENRE' ? 'artist' : null
     const [track, setTrack] = useState({ title: '', link: '', year: '' })
+    // The encyclopedia: "+ Suggest a missing release" on an artist (release=1) and "Suggest a fix or a link" on an
+    // album page (album=<title>): what is missing or wrong, and where to listen
+    const release = params.get('release') === '1' && initialAbout?.type === 'ARTIST'
+    const albumTitle = initialAbout?.type === 'ARTIST' ? params.get('album')?.slice(0, 200) : null
+    const [rel, setRel] = useState({ title: '', year: '', type: 'Album', what: 'link', right: '', youtube: '', deezer: '', spotify: '', bandcamp: '' })
+    const setRelField = (field) => (e) => { setRel(r => ({ ...r, [field]: e.target.value })); setError('') }
+    const relLinks = ['youtube', 'deezer', 'spotify', 'bandcamp'].map(k => [k, rel[k].trim()]).filter(([, v]) => v)
     // "+ Suggest a genre" on the galaxy: a genre the map doesn't have yet
     const newGenre = params.get('newgenre') === '1'
     const [genre, setGenre] = useState({ name: '', from: '', year: '', artists: '', link: '' })
@@ -87,6 +94,16 @@ function Feedback() {
         if (newGenre && !about && genre.link.trim() && !/^https?:\/\/\S+$/.test(genre.link.trim())) {
             return setError('The link should start with https:// (YouTube, Bandcamp, SoundCloud...).')
         }
+        const encyclopedia = about && (release || albumTitle)
+        if (encyclopedia && release && rel.title.trim().length < 1) {
+            return setError('Write the title of the release.')
+        }
+        if (encyclopedia && relLinks.some(([, v]) => !/^https?:\/\/\S+$/.test(v))) {
+            return setError('Links should start with https://')
+        }
+        if (encyclopedia && albumTitle && !relLinks.length && !rel.right.trim() && message.trim().length < 5) {
+            return setError('Add a link, or write what is right.')
+        }
         if (suggestion && track.title.trim().length < 2) {
             return setError(suggestion === 'track' ? 'Write the name of the track.' : 'Write the name of the artist.')
         }
@@ -96,10 +113,17 @@ function Feedback() {
         // Only what the chosen field shows counts: genres picked before switching to "Date" don't
         const filled = (newGenre && !about) || (missingEvent && !about)
             || (eventFix && (fix.field === 'genre' ? fix.genres.length > 0 : fix.field === 'cancelled' || Boolean(fix.value.trim())))
-        if (!suggestion && !filled && message.trim().length < 5) {
+        if (!suggestion && !encyclopedia && !filled && message.trim().length < 5) {
             return setError('Write a few more words, so we know what to fix.')
         }
-        const text = missingEvent && !about
+        const linkLines = relLinks.map(([k, v]) => `${{ youtube: 'YouTube', deezer: 'Deezer', spotify: 'Spotify', bandcamp: 'Bandcamp' }[k]}: ${v}`)
+        const text = encyclopedia && release
+            ? [`Release suggestion for ${about.ref}: "${rel.title.trim()}"${[rel.year.trim(), rel.type].filter(Boolean).length ? ` (${[rel.year.trim(), rel.type].filter(Boolean).join(', ')})` : ''}`,
+                ...linkLines, message.trim()].filter(Boolean).join('\n')
+            : encyclopedia && albumTitle
+            ? [`Album fix for ${about.ref} – "${albumTitle}"${rel.what !== 'link' ? ` · ${rel.what}${rel.right.trim() ? `: "${rel.right.trim()}"` : ''}` : ''}`,
+                ...linkLines, message.trim()].filter(Boolean).join('\n')
+            : missingEvent && !about
             ? [`Missing event: "${missing.name.trim()}"`,
                 missing.date.trim() && `When: ${missing.date.trim()}`,
                 missing.place.trim() && `Where: ${missing.place.trim()}`,
@@ -306,6 +330,61 @@ function Feedback() {
                                     placeholder={fix.field === 'date' ? 'e.g. 12–14 June 2027' : fix.field === 'place' ? 'e.g. Lisbon, Portugal' : 'The right name'} />
                             </div>
                         )}
+                    </fieldset>
+                )}
+
+                {about && (release || albumTitle) && (
+                    <fieldset className="grid gap-3 m-0 p-0 border-0">
+                        <legend className="field-label">{release ? `A release by ${about.ref} we don't have` : `${albumTitle} by ${about.ref}`}</legend>
+                        {release ? (
+                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="rel-title" className="field-label">Title</label>
+                                    <input id="rel-title" className="field" value={rel.title} onChange={setRelField('title')} placeholder="e.g. Artcore" />
+                                </div>
+                                <div>
+                                    <label htmlFor="rel-year" className="field-label">Year</label>
+                                    <input id="rel-year" inputMode="numeric" className="field" value={rel.year} onChange={setRelField('year')} placeholder="2004" />
+                                </div>
+                                <div>
+                                    <label htmlFor="rel-type" className="field-label">Type</label>
+                                    <select id="rel-type" className="field" value={rel.type} onChange={setRelField('type')}>
+                                        {['Album', 'EP', 'Single', 'Compilation'].map(t => <option key={t}>{t}</option>)}
+                                    </select>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label htmlFor="rel-what" className="field-label">What</label>
+                                    <select id="rel-what" className="field" value={rel.what} onChange={setRelField('what')}>
+                                        <option value="link">Only add a link</option>
+                                        <option value="title">Title is wrong</option>
+                                        <option value="year">Year is wrong</option>
+                                        <option value="label">Label is wrong</option>
+                                        <option value="type">Type is wrong</option>
+                                        <option value="tracks">Tracks are wrong</option>
+                                        <option value="cover">Cover is wrong</option>
+                                        <option value="not theirs">Not their release</option>
+                                    </select>
+                                </div>
+                                {rel.what !== 'link' && rel.what !== 'not theirs' && (
+                                    <div className="sm:col-span-2">
+                                        <label htmlFor="rel-right" className="field-label">What is right</label>
+                                        <input id="rel-right" className="field" value={rel.right} onChange={setRelField('right')} placeholder="The right value" />
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {[['youtube', 'YouTube', 'https://www.youtube.com/playlist?list=…'], ['deezer', 'Deezer', 'https://www.deezer.com/album/…'],
+                                ['spotify', 'Spotify', 'https://open.spotify.com/album/…'], ['bandcamp', 'Bandcamp', 'https://….bandcamp.com/album/…']].map(([k, label, ph]) => (
+                                <div key={k}>
+                                    <label htmlFor={`rel-${k}`} className="field-label">{label} <span className="muted">(optional)</span></label>
+                                    <input id={`rel-${k}`} type="url" inputMode="url" className="field" value={rel[k]} onChange={setRelField(k)} placeholder={ph} />
+                                </div>
+                            ))}
+                        </div>
                     </fieldset>
                 )}
 

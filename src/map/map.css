@@ -676,6 +676,8 @@ html[data-theme="contrast"] .radar__star { fill: #3d3a33; opacity: 1; }
 .hud__checked-note { margin: 0 0 8px; font: 11px var(--mono); color: var(--muted); }
 .hud__wrong { font: 12px var(--mono); color: var(--fam, var(--accent)); text-decoration: none; }
 .hud__wrong:hover { text-decoration: underline; }
+.hud__albums li a { color: inherit; text-decoration: none; }
+.hud__albums li a:hover { color: var(--fam); text-decoration: underline; }
 
 /* Desktop: the legend gets its own row under the title, one line, toggles set apart */
 @media (min-width: 1101px) and (min-height: 501px) {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Track } from '../map/data/types';
 import { HeartButton } from '../map/components/Playlist';
 import { usePlayer } from './PlayerContext';
+import { connect, trackKey, widgetSrc, type Controls } from './soundcloud';
 import './player.css';
 
 // Minimal typing for the YouTube IFrame Player API (loaded at runtime from youtube.com)
@@ -46,7 +47,7 @@ const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec 
  * A wide seek bar under the video: the video's own bar is too narrow to use on a phone. It follows the track twice a
  * second; dragging it shows the time and jumps there on release.
  */
-function SeekBar({ playerRef, trackId }: { playerRef: { current: YTPlayer | null }; trackId: string }) {
+function SeekBar({ playerRef, trackId }: { playerRef: { current: Controls | null }; trackId: string }) {
   const [time, setTime] = useState({ now: 0, length: 0 });
   const [dragging, setDragging] = useState<number | null>(null);
   useEffect(() => {
@@ -84,7 +85,7 @@ function savedVolume() {
  * Volume, on computers only (phones use their own buttons): the video's own volume control is fiddly in the small
  * player.
  */
-function VolumeBar({ playerRef }: { playerRef: { current: YTPlayer | null } }) {
+function VolumeBar({ playerRef }: { playerRef: { current: Controls | null } }) {
   const [volume, setVolume] = useState(savedVolume);
   const change = (v: number) => {
     setVolume(v);
@@ -134,6 +135,22 @@ export function Player() {
   const onEndedRef = useRef(onEnded);
   onEndedRef.current = onEnded;
   const id = track?.youtube;
+  // A SoundCloud-only track plays in SoundCloud's widget instead (the YouTube player is torn down meanwhile)
+  const sc = !id && track?.soundcloud ? track.soundcloud : null;
+  const scRef = useRef<Controls | null>(null);
+  const scFrameRef = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    scRef.current = null;
+    const frame = scFrameRef.current;
+    if (!sc || !frame) return;
+    let cancelled = false;
+    connect(frame, savedVolume(), () => onEndedRef.current())
+      .then((c) => { if (!cancelled) scRef.current = c; })
+      .catch(() => { /* the widget still plays; only the seek bar and volume stay off */ });
+    return () => { cancelled = true; };
+  }, [sc]);
+  const controls = sc ? scRef : playerRef;
+  const key = trackKey(track);
   // Read when a track loads: a quiz question starts mid-track, everything else from the beginning
   const quizRef = useRef<{ hidden: boolean; track: Track | null }>({ hidden, track });
   quizRef.current = { hidden, track };
@@ -276,9 +293,9 @@ export function Player() {
 
   return (
     <section ref={rootRef} className={['player', hidden && 'is-hidden', mini && 'is-mini', opening && 'is-opening', drag.current?.moved && 'is-dragged'].filter(Boolean).join(' ')}
-      style={bubbleStyle ? { left: bubbleStyle.x, top: bubbleStyle.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Player" hidden={!track?.youtube}
+      style={bubbleStyle ? { left: bubbleStyle.x, top: bubbleStyle.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Player" hidden={!key}
       onClickCapture={mini ? undefined : swallowGhostTap} onPointerUpCapture={mini ? undefined : swallowGhostTap}>
-      {track?.youtube && (
+      {key && (
         <div className="player__head">
           {hidden
             ? <span className="player__now">♪ <b>Mystery track</b> · guess the genre</span>
@@ -296,7 +313,9 @@ export function Player() {
             </>
           )}
           {!hidden && (
-            <a href={`https://www.youtube.com/watch?v=${track.youtube}`} target="_blank" rel="noopener noreferrer" title="Continue on YouTube from here"
+            sc
+              ? <a href={sc} target="_blank" rel="noopener noreferrer" title="Open on SoundCloud">↗</a>
+              : <a href={`https://www.youtube.com/watch?v=${track.youtube}`} target="_blank" rel="noopener noreferrer" title="Continue on YouTube from here"
                   // YouTube picks up where the site left off, and the site pauses so the track doesn't play twice
                   onClick={(e) => {
                     const p = playerRef.current;
@@ -306,13 +325,18 @@ export function Player() {
                   }}>↗</a>
           )}
           <button className="player__shrink" onClick={() => setMini(true)} aria-label="Shrink the player to a bubble">▾</button>
-          {!hidden && !mini && <SeekBar playerRef={playerRef} trackId={track.youtube} />}
-          {!mini && <VolumeBar playerRef={playerRef} />}
+          {!hidden && !mini && <SeekBar playerRef={controls} trackId={key} />}
+          {!mini && <VolumeBar playerRef={controls} />}
           <button onClick={onClose} aria-label="Close player">×</button>
         </div>
       )}
       <div className="player__frame">
-        <div ref={wrapRef} className="player__mount" />
+        <div ref={wrapRef} className="player__mount" hidden={!!sc} />
+        {sc && (
+          <div className="player__mount player__mount--sc">
+            <iframe key={sc} ref={scFrameRef} src={widgetSrc(sc)} title={`${track?.title ?? 'Track'} on SoundCloud`} allow="autoplay" />
+          </div>
+        )}
         {hidden && <div className="player__cover" aria-hidden="true"><span>?</span></div>}
       </div>
       {mini && <button type="button" className="player__bubble" aria-label="Open the player (drag to move it)"

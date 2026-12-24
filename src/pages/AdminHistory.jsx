@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchAdminChanges, undoAdminChange } from '../api/backend.js'
+import { albumsChanges, albumsSlug } from '../albumChanges.js'
+import { artistSlug } from '../map/data/events'
 import { reloadPlacementsLater } from '../map/data/placements'
 import AdminTabs from '../components/AdminTabs'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { DAY_YEAR_TIME as DATE } from '../dates.js'
 
-const KIND_LABELS = { ARTIST_GENRES: 'Artist genres', EVENT_GENRES: 'Event genres', ARTIST_HIDDEN: 'Not an artist', ARTIST_MERGED: 'Merged', EVENT_TIMETABLE: 'Timetable', ARTIST_PROFILE: 'Artist profile', ARTIST_TRACKS: 'Artist tracks', ARTIST_FESTIVALS: 'Artist festivals', ARTIST_ALBUMS: 'Artist albums', ARTIST_OWNER: 'Profile owner', ARTIST_NAME: 'Artist name', ARTIST_ROLE: 'Artist role', ORGANIZER_PROFILE: 'Organizer page', ORGANIZER_OWNER: 'Organizer owner', OUR_EVENT: 'Added event', OUR_EVENT_EDITED: 'Added event changed', OUR_EVENT_OWNER: 'Added event handed over', REVIEW_DELETED: 'Review deleted', EVENT_HIDDEN: 'Event hidden', EVENT_FEATURED: 'Event featured', LABEL_PROFILE: 'Label page', LABEL_OWNER: 'Label owner', LABEL_CREW: 'Label crew', FESTIVAL_PROFILE: 'Festival page', FESTIVAL_OWNER: 'Festival owner', USER_ROLE: 'Role', USER_DELETED: 'Account deleted', FESTIVAL_EDITION: 'Festival edition', MAP_ADDED: 'Added to the map', MAP_REMOVED: 'Taken off the map', GENRE_CONTENT: 'Galaxy texts', STATION_DETAILS: 'Map details' }
+const KIND_LABELS = { ARTIST_GENRES: 'Artist genres', EVENT_GENRES: 'Event genres', ARTIST_HIDDEN: 'Not an artist', ARTIST_MERGED: 'Merged', EVENT_TIMETABLE: 'Timetable', ARTIST_PROFILE: 'Artist profile', ARTIST_TRACKS: 'Artist tracks', ARTIST_FESTIVALS: 'Artist festivals', ARTIST_ALBUMS: 'Artist albums', ARTIST_OWNER: 'Profile owner', ARTIST_NAME: 'Artist name', ARTIST_ROLE: 'Artist role', ORGANIZER_PROFILE: 'Organizer page', ORGANIZER_OWNER: 'Organizer owner', OUR_EVENT: 'Added event', OUR_EVENT_EDITED: 'Added event changed', OUR_EVENT_OWNER: 'Added event handed over', REVIEW_DELETED: 'Review deleted', EVENT_HIDDEN: 'Event hidden', EVENT_FEATURED: 'Event featured', LABEL_PROFILE: 'Label page', LABEL_OWNER: 'Label owner', LABEL_CREW: 'Label crew', FESTIVAL_PROFILE: 'Festival page', FESTIVAL_OWNER: 'Festival owner', USER_ROLE: 'Role', USER_DELETED: 'Account deleted', FESTIVAL_EDITION: 'Festival edition', MAP_ADDED: 'Added to the map', MAP_REMOVED: 'Taken off the map', GENRE_CONTENT: 'Galaxy texts', STATION_DETAILS: 'Map details', ALBUMS_EDIT: 'Albums' }
 // Merges move events between artists, and timetables and profiles are too long to keep a copy of: none can be undone
 const NO_UNDO = ['ARTIST_MERGED', 'EVENT_TIMETABLE', 'ARTIST_PROFILE', 'ARTIST_TRACKS', 'ARTIST_FESTIVALS', 'ARTIST_ALBUMS', 'ARTIST_OWNER', 'ARTIST_NAME', 'ARTIST_ROLE', 'ORGANIZER_PROFILE', 'ORGANIZER_OWNER', 'OUR_EVENT', 'OUR_EVENT_EDITED', 'OUR_EVENT_OWNER', 'REVIEW_DELETED', 'EVENT_HIDDEN', 'EVENT_FEATURED', 'LABEL_PROFILE', 'LABEL_OWNER', 'LABEL_CREW', 'FESTIVAL_PROFILE', 'FESTIVAL_OWNER', 'USER_ROLE', 'USER_DELETED', 'FESTIVAL_EDITION', 'MAP_ADDED', 'MAP_REMOVED']
 // An empty value means: the artist isn't on the map, or the event's genres come from its line-up
 const EMPTY = { ARTIST_GENRES: 'not on the map', EVENT_GENRES: 'from the line-up', ARTIST_PROFILE: 'empty', ARTIST_TRACKS: 'none', ARTIST_FESTIVALS: 'none', ARTIST_OWNER: 'nobody', ARTIST_NAME: 'the line-up name', ARTIST_ROLE: 'guessed', ORGANIZER_OWNER: 'nobody', REVIEW_DELETED: 'deleted', EVENT_FEATURED: 'not featured', LABEL_OWNER: 'nobody', FESTIVAL_OWNER: 'nobody', USER_ROLE: 'user', USER_DELETED: 'deleted', FESTIVAL_EDITION: 'by the name' }
 // Event changes are about "<id> · <name>"
-const targetLink = (change) => change.kind === 'GENRE_CONTENT'
+const targetLink = (change) => change.kind === 'ALBUMS_EDIT'
+    ? `/artists/${encodeURIComponent(albumsSlug(change.after) ?? artistSlug(change.target))}`
+    : change.kind === 'GENRE_CONTENT'
     ? `/admin/galaxy?genre=${encodeURIComponent(change.target)}`
     : change.kind === 'STATION_DETAILS'
         ? (change.target.startsWith('FESTIVAL:') ? `/festivals/${encodeURIComponent(change.target.slice(9))}/edit`
@@ -128,7 +132,9 @@ function AdminHistory() {
                                     #{change.id} · @{change.username} · {DATE.format(new Date(change.createdAt))}
                                 </span>
                             </div>
-                            {change.kind === 'GENRE_CONTENT' || change.kind === 'STATION_DETAILS' ? (
+                            {change.kind === 'ALBUMS_EDIT' ? (
+                                <p className="soft m-0">{albumsChanges(change.before, change.after)}</p>
+                            ) : change.kind === 'GENRE_CONTENT' || change.kind === 'STATION_DETAILS' ? (
                                 <p className="soft m-0">{change.kind === 'GENRE_CONTENT' ? contentChanges(change.before, change.after) : detailsChanges(change.before, change.after)}</p>
                             ) : (
                                 <p className="soft m-0">

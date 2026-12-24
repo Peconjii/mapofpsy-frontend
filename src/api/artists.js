@@ -96,3 +96,9 @@ export async function saveArtistDiscography(slug, discography) {
     const response = await api.put(`${artistPath(slug)}/discography`, discography)
     return response.data
 }
+
+// One album read from a Deezer, Bandcamp or YouTube playlist link; nothing is saved until the editor saves
+export async function importArtistAlbum(slug, link) {
+    const response = await api.post(`${artistPath(slug)}/albums/import`, { link }, { timeout: 60000 })
+    return response.data
+}

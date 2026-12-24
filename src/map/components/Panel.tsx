@@ -9,6 +9,7 @@ import { HeartButton } from './Playlist';
 import FollowButton from '../../components/FollowButton.jsx';
 import type { PlaylistApi } from '../hooks/usePlaylist';
 import { artistSlug } from '../data/events';
+import { countryName } from '../../components/countries.js';
 import {
   appearances, artists, artistsAtFestival, data, labels, labelsOfArtist, sources, festivalById, festivals, genreById, genresOfArtist, genresOfLabel, mainGenreOf, orbitingArtists, tracksOfArtist,
   type Track,
@@ -278,7 +279,7 @@ export function Panel({
         </Link>
         {(p?.country || p?.since) && (
           <div className="hud__stats">
-            {p.country && <span>ORIGIN <b>{p.country}</b></span>}
+            {p.country && <span>ORIGIN <b>{countryName(p.country)}</b></span>}
             {p.since && <span>ACTIVE SINCE <b>{p.since}</b></span>}
           </div>
         )}
@@ -294,7 +295,7 @@ export function Panel({
         {p?.albums.length ? (
           <ul className="hud__albums">
             {p.albums.slice(0, 6).map((a) => (
-              <li key={a.title}><span>{a.title}</span><span>{a.year}</span></li>
+              <li key={a.title}>{(a.youtube || a.url) ? <a href={a.youtube || a.url} target="_blank" rel="noopener noreferrer">{a.title}</a> : <span>{a.title}</span>}<span>{a.year}</span></li>
             ))}
           </ul>
         ) : (

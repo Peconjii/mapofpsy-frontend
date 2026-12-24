@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-    checkDeadTracks, fetchDeadTracks, fetchDuplicateArtists, mergeArtists, setArtistHidden,
+    checkDeadTracks, fetchDeadTracks, fetchDuplicateArtists, fetchHiddenReleases, mergeArtists, setArtistHidden,
 } from '../api/backend.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import AdminTabs from '../components/AdminTabs'
@@ -27,6 +27,7 @@ function AdminUpkeep() {
             <div className="grid gap-6">
                 <DeadTracks />
                 <DuplicateArtists />
+                <HiddenReleases />
                 <GenresToCheck />
             </div>
         </div>
@@ -153,6 +154,50 @@ function DuplicateArtists() {
                                 ))}
                                 <button type="button" className="btn btn--ghost btn--danger ml-auto" disabled={busy === group.key}
                                     onClick={() => hideAll(group)} title="Not artists at all (a stage, a note): hide them">✕ Not artists</button>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+        </section>
+    )
+}
+
+// Releases with no track list stay off the artist pages: who has them, owners first, so they can be asked to add tracks
+function HiddenReleases() {
+    const [state, setState] = useState({ loading: true, rows: [], error: '' })
+    const [onlyOwned, setOnlyOwned] = useState(true)
+    useEffect(() => {
+        const controller = new AbortController()
+        fetchHiddenReleases(controller.signal)
+            .then(rows => setState({ loading: false, rows, error: '' }))
+            .catch(err => { if (!controller.signal.aborted) setState({ loading: false, rows: [], error: errorOf(err, 'Could not load.') }) })
+        return () => controller.abort()
+    }, [])
+    const rows = onlyOwned ? state.rows.filter(r => r.owned) : state.rows
+    const total = state.rows.reduce((n, r) => n + r.count, 0)
+    return (
+        <section className="panel">
+            <h2 className="panel__label">Releases without tracks{state.loading ? '' : ` · ${total}`}</h2>
+            <p className="mono text-xs muted mt-0">
+                A release with no track list doesn&apos;t show on the artist&apos;s page. Artists who look after their page can add the
+                tracks themselves (Edit → Albums → Details): write to them. The others we fill from Deezer or by hand.
+            </p>
+            <div className="flex flex-wrap gap-2 mb-3 mono text-xs" role="group" aria-label="Show">
+                <button type="button" className={`chip${onlyOwned ? ' is-on' : ''}`} aria-pressed={onlyOwned} onClick={() => setOnlyOwned(true)}>
+                    With an owner · {state.rows.filter(r => r.owned).length}</button>
+                <button type="button" className={`chip${!onlyOwned ? ' is-on' : ''}`} aria-pressed={!onlyOwned} onClick={() => setOnlyOwned(false)}>
+                    All artists · {state.rows.length}</button>
+            </div>
+            {state.error && <p className="notice">{state.error}</p>}
+            {state.loading ? <p className="mono text-xs muted">Loading…</p>
+                : rows.length === 0 ? <p className="soft m-0">✓ Nothing hidden here.</p>
+                : (
+                    <ul className="grid gap-2 list-none p-0 m-0">
+                        {rows.slice(0, 100).map(r => (
+                            <li key={r.slug} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm border-b border-dashed border-[var(--line)] pb-2">
+                                <Link className="link font-medium" to={`/artists/${r.slug}`}>{r.name}</Link>
+                                {r.owned && <span className="mono text-xs" style={{ color: 'var(--gold)' }}>owner</span>}
+                                <span className="mono text-xs muted">{r.count} hidden: {r.titles.slice(0, 4).join(' · ')}{r.titles.length > 4 ? ' …' : ''}</span>
                             </li>
                         ))}
                     </ul>

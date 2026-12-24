@@ -47,6 +47,8 @@ export interface Track {
   year?: number;
   /** YouTube video ID for the embedded player */
   youtube?: string;
+  /** A SoundCloud track page (https://soundcloud.com/artist/track), for artists who are only there */
+  soundcloud?: string;
   /** A well-known classic: used for a first-time quiz so newcomers get tracks they may recognise */
   famous?: boolean;
   /** Someone checked this track belongs here (Admin -> Galaxy) */
@@ -77,7 +79,19 @@ export interface ArtistProfile {
   country?: string;
   /** Year the project started (groups only; for solo artists MusicBrainz stores a birth date) */
   since?: number;
-  albums: { title: string; year?: number }[];
+  albums: { title: string; year?: number; type?: string; label?: string; cover?: string; url?: string; youtube?: string; youtubeBy?: string; genres?: string[] }[];
+  /** Pages MusicBrainz links to this artist (and Deezer when its check passed): { SoundCloud: url, ... } */
+  links?: Record<string, string>;
+  /** Profile photo from the artist's checked Spotify or Deezer page, kept in public/artist-photos (artist-photos.py) */
+  photo?: string;
+  /** Where the photo, first year and country came from (shown under Sources on the artist page) */
+  sources?: { photo?: string; since?: string; country?: string };
+  /** Labels of the artist's own releases (Discogs) */
+  labels?: string[];
+  /** The first lines of the Wikipedia article MusicBrainz links to the artist */
+  wiki?: { text: string; url: string };
+  // Our own short bio, written from the sources listed (shown instead of the Wikipedia intro)
+  about?: { text: string; sources: { name: string; url: string }[] };
 }
 
 export const artists = artistsRaw as Record<string, ArtistProfile>;

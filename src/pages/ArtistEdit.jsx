@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import {
-    fetchArtistDiscography, fetchArtistEdit, removeArtistOwner, saveArtistDiscography, requestArtistChange, saveArtistFestivals, saveArtistProfile, saveArtistTracks,
+    fetchArtistDiscography, fetchArtistEdit, importArtistAlbum, removeArtistOwner, saveArtistDiscography, requestArtistChange, saveArtistFestivals, saveArtistProfile, saveArtistTracks,
     setArtistOwner, setArtistRole,
 } from '../api/backend.js'
 import { ROLES } from '../components/artistRole.js'
@@ -15,6 +15,9 @@ import usePageMeta from '../hooks/usePageMeta.js'
 import { genreById } from '../map/data/types'
 import { errorOf } from '../components/formErrors.js'
 import YouTubeCheck from '../components/YouTubeCheck.jsx'
+import AlbumDetails from '../components/AlbumDetails.jsx'
+import AlbumImport from '../components/AlbumImport.jsx'
+import { albumForm, albumToSave } from '../components/albumForm.js'
 import { cleanYouTubeLink } from '../utils/youtube.js'
 
 const PROFILE_FIELDS = [
@@ -28,7 +31,7 @@ const PROFILE_FIELDS = [
 const MAX_BIO = 1000
 const MAX_TRACKS = 6
 const MAX_FESTIVALS = 40
-const MAX_ALBUMS = 40
+const MAX_ALBUMS = 80
 const MAX_GENRES = 4
 
 // One part of the editor with its own Save button and status
@@ -113,7 +116,7 @@ function ArtistEdit() {
     useEffect(() => {
         const controller = new AbortController()
         fetchArtistDiscography(slug, controller.signal)
-            .then(d => setDisco({ country: d.country ?? '', since: d.since ?? '', albums: d.albums.map(a => ({ title: a.title, year: a.year ?? '' })) }))
+            .then(d => setDisco({ country: d.country ?? '', since: d.since ?? '', albums: d.albums.map(albumForm) }))
             .catch(() => {})
         fetchArtistEdit(slug, controller.signal)
             .then(show)
@@ -224,7 +227,7 @@ function ArtistEdit() {
                 saving={discoSave.saving} status={discoSave.status}
                 onSave={() => discoSave.run(() => saveArtistDiscography(slug, {
                     country: trim(disco.country) || null, since: disco.since === '' ? null : Number(disco.since),
-                    albums: disco.albums.filter(a => trim(a.title)).map(a => ({ title: trim(a.title), year: a.year === '' ? null : Number(a.year) })),
+                    albums: disco.albums.filter(a => trim(a.title)).map(albumToSave),
                 }))}>
                 <div className="flex flex-wrap gap-2">
                     <input className="field w-auto flex-1" placeholder="Country (e.g. Serbia)" aria-label="Country" value={disco.country}
@@ -233,7 +236,8 @@ function ArtistEdit() {
                         onChange={(e) => setDisco(d => ({ ...d, since: e.target.value }))} />
                 </div>
                 {disco.albums.map((album, i) => (
-                    <div key={i} className="flex flex-wrap gap-2">
+                    <div key={i} className="grid gap-1">
+                    <div className="flex flex-wrap gap-2">
                         <input className="field w-auto flex-1" placeholder="Album title" aria-label="Album title" value={album.title}
                             onChange={(e) => setDisco(d => ({ ...d, albums: d.albums.map((a, j) => (j === i ? { ...a, title: e.target.value } : a)) }))} />
                         <input className="field w-24" type="number" min="1960" max="2100" placeholder="Year" aria-label="Album year" value={album.year}
@@ -241,9 +245,20 @@ function ArtistEdit() {
                         <button type="button" className="btn btn--ghost" aria-label={`Remove ${album.title || 'this album'}`}
                             onClick={() => setDisco(d => ({ ...d, albums: d.albums.filter((_, j) => j !== i) }))}>✕</button>
                     </div>
+                    <AlbumDetails album={album} onChange={(next) => setDisco(d => ({ ...d, albums: d.albums.map((a, j) => (j === i ? next : a)) }))} />
+                    </div>
                 ))}
                 {disco.albums.length < MAX_ALBUMS && (
-                    <button type="button" className="btn w-fit" onClick={() => setDisco(d => ({ ...d, albums: [...d.albums, { title: '', year: '' }] }))}>+ Add album</button>
+                    <button type="button" className="btn w-fit" onClick={() => setDisco(d => ({ ...d, albums: [...d.albums, albumForm()] }))}>+ Add album</button>
+                )}
+                {disco.albums.length < MAX_ALBUMS && (
+                    <AlbumImport load={(link) => importArtistAlbum(slug, link)}
+                        onImported={(album) => setDisco(d => {
+                            // The same album again (by title) is filled in place; a new one goes first, as the newest
+                            const at = d.albums.findIndex(a => trim(a.title).toLowerCase() === album.title.trim().toLowerCase())
+                            const next = albumForm(album)
+                            return { ...d, albums: at >= 0 ? d.albums.map((a, j) => (j === at ? { ...next, genres: a.genres } : a)) : [next, ...d.albums] }
+                        })} />
                 )}
             </Part>
 

@@ -359,3 +359,9 @@ export async function fetchTicketClicks(days = 30, signal) {
     const response = await api.get('/api/admin/ticket-clicks', { params: { days }, signal })
     return response.data
 }
+
+// Admin -> Upkeep: releases that stay off the site until they have a track list
+export async function fetchHiddenReleases(signal) {
+    const response = await api.get('/api/admin/upkeep/hidden-releases', { signal })
+    return response.data
+}

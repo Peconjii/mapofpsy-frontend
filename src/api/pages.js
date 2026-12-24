@@ -203,3 +203,21 @@ export async function saveSetsAt(id, sets) {
     const response = await api.put('/api/festivals/sets', sets, { params: { id } })
     return response.data
 }
+
+// A label's releases with their tracks (owner or admin): [{ artist, artistSlug, owned, album }]
+export async function fetchLabelReleases(label, signal) {
+    const response = await api.get('/api/labels/releases', { params: { label }, signal })
+    return response.data
+}
+
+// Add (oldTitle null) or fix a release on the label; returns { artist, artistSlug, owned, album }
+export async function saveLabelRelease(label, artist, oldTitle, album) {
+    const response = await api.put('/api/labels/releases', { artist, oldTitle, album }, { params: { label } })
+    return response.data
+}
+
+// One release read from a Deezer, Bandcamp or YouTube playlist link for the label's editor; nothing is saved
+export async function importLabelRelease(label, artist, link) {
+    const response = await api.post('/api/labels/releases/import', { artist, link }, { params: { label }, timeout: 60000 })
+    return response.data
+}

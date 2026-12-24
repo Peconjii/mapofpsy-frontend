@@ -18,6 +18,11 @@ import { loadPlacements } from '../map/data/placements'
 import { ROLE_LABELS, roleOf } from '../components/artistRole.js'
 import { WEEKDAY_DAY as GIG_DAY, DAY_YEAR as PAST_DAY, formatDay as day } from '../dates.js'
 import { initials } from '../text.js'
+import { countryName } from '../components/countries.js'
+import { albumPath } from '../albumPath.js'
+import { usePlayer } from '../player/PlayerContext'
+import { soundcloudUrlOf, trackKey } from '../player/soundcloud'
+import { youtubeIdOf } from '../utils/youtube.js'
 
 
 // The links an artist's profile can have, in the order they are shown
@@ -63,6 +68,9 @@ function Artist() {
     // Tagged with the slug it belongs to, so another artist's data never shows while this one loads
     const [loaded, setLoaded] = useState({ slug: null, artist: null, error: null })
     const [attempt, setAttempt] = useState(0)
+    const [allAlbums, setAllAlbums] = useState(false)
+    // Discography filter: Albums / EPs / Singles (shown when an artist has more than one kind)
+    const [kind, setKind] = useState(null)
     // The map's placements come from the backend; until they are in, the genres are the bundled ones
     const [, setPlacementsIn] = useState(false)
     // Artists whose profile this account owns (an admin linked them), for "Edit profile"
@@ -86,6 +94,14 @@ function Artist() {
     // What the artist wrote on their profile comes first; the map's tracks only when they wrote none, and the map's
     // festivals unless they named the same one
     const ownTracks = artist?.tracks ?? []
+    // The artist's own links play on the site when they are YouTube or SoundCloud; anything else opens in a new tab
+    const player = usePlayer()
+    const ownPlayable = ownTracks.map(t => {
+        const youtube = youtubeIdOf(t.url)
+        const soundcloud = youtube ? null : soundcloudUrlOf(t.url)
+        return youtube || soundcloud ? { artist: name, title: t.title, ...(youtube ? { youtube } : { soundcloud }) } : null
+    })
+    const ownQueue = ownPlayable.filter(Boolean)
     const ownFestivals = artist?.festivals ?? []
     const tracks = ownTracks.length > 0 ? [] : mapTracks
     const named = new Set(ownFestivals.map(f => f.name.toLowerCase()))
@@ -95,7 +111,10 @@ function Artist() {
     })
     const canEdit = Boolean(artist && (user?.admin || mine.some(a => a.slug === artist.slug)))
     const role = artist ? roleOf(artist) : null
-    const origin = disco?.country ?? null
+    // MusicBrainz gives some countries as a code ("CH"): shown by name
+    const origin = disco?.country
+        ? countryName(disco.country)
+        : null
 
     usePageMeta({
         title: `${name} – Psytrance Artist`,
@@ -140,7 +159,10 @@ function Artist() {
     const loading = !artist && !error
     const unknown = error === 'notFound' && !onMap
     const links = profile ? PROFILE_LINKS.filter(([key]) => profile[key]) : []
-    const searches = SEARCH_LINKS.filter(([key]) => !profile?.[key])
+    // The map's links (from MusicBrainz, checked) for what the artist hasn't written themselves
+    const mapLinks = Object.entries(disco?.links ?? {})
+        .filter(([label]) => !links.some(([, own]) => own === label))
+    const searches = SEARCH_LINKS.filter(([key, label]) => !profile?.[key] && !disco?.links?.[label])
     const firstGenre = genres[0]?.id
 
     return (
@@ -150,13 +172,14 @@ function Artist() {
             {/* Who they are */}
             <div className="panel mb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="artist-head min-w-0">
-                    {profile?.photoUrl ? (
-                        <img className="artist-head__photo" src={profile.photoUrl} alt={name} loading="lazy" referrerPolicy="no-referrer" />
+                    {/* The artist's own photo first; otherwise the one from their checked Spotify or Deezer page */}
+                    {(profile?.photoUrl || disco?.photo) ? (
+                        <img className="artist-head__photo" src={profile?.photoUrl || disco.photo} alt={name} loading="lazy" referrerPolicy="no-referrer" />
                     ) : (
                         <div className="artist-head__photo artist-head__initials" aria-hidden="true">{initials(name)}</div>
                     )}
                     <div className="min-w-0">
-                        <div className="page-head__tag">// Satellite · artist{origin ? ` · ${origin}` : ''}</div>
+                        <div className="page-head__tag">// Satellite · artist{origin ? ` · ${origin}` : ''}{disco?.since ? ` · since ${disco.since}` : ''}</div>
                         <h1 className="page-title">{name}</h1>
                         {(genres.length > 0 || role) && (
                             <div className="flex flex-wrap gap-2 mt-2">
@@ -176,10 +199,13 @@ function Artist() {
                         {artist?.followers > 0 && (
                             <p className="mono text-xs muted mt-2 mb-0">★ {artist.followers} {artist.followers === 1 ? 'follower' : 'followers'}</p>
                         )}
-                        {(links.length > 0 || searches.length > 0 || profile?.bookingEmail) && (
-                            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 mono text-xs">
+                        {(links.length > 0 || mapLinks.length > 0 || searches.length > 0 || profile?.bookingEmail) && (
+                            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 mono text-xs artist-links">
                                 {links.map(([key, label]) => (
                                     <a key={key} className="link" href={profile[key]} target="_blank" rel="noopener noreferrer">{label} ↗</a>
+                                ))}
+                                {mapLinks.map(([label, url]) => (
+                                    <a key={label} className="link" href={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>
                                 ))}
                                 {searches.map(([key, label, url]) => (
                                     <a key={key} className="link" href={url(name)} target="_blank" rel="noopener noreferrer"
@@ -189,6 +215,19 @@ function Artist() {
                                     <a className="link" href={`mailto:${profile.bookingEmail}?subject=${encodeURIComponent(`Booking: ${name}`)}`}>✉ Booking</a>
                                 )}
                             </div>
+                        )}
+                        {disco?.about && !profile?.bio && (
+                            <p className="soft text-sm mt-3 mb-0">
+                                {disco.about.text}{' '}
+                                <span className="mono text-xs">Sources: {disco.about.sources.map((s, i) => (
+                                    <span key={s.url}>{i > 0 && ' · '}<a className="link" href={s.url} target="_blank" rel="noopener noreferrer">{s.name} ↗</a></span>
+                                ))}</span>
+                            </p>
+                        )}
+                        {disco?.wiki && !disco?.about && !profile?.bio && (
+                            <p className="soft text-sm mt-3 mb-0">
+                                {disco.wiki.text} <a className="link mono text-xs" href={disco.wiki.url} target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>
+                            </p>
                         )}
                     </div>
                 </div>
@@ -230,16 +269,21 @@ function Artist() {
                         </Section>
                     )}
 
-                    {(ownTracks.length > 0 || tracks.length > 0 || albums.length > 0 || labels.length > 0 || ownFestivals.length > 0 || festivals.length > 0) && (
+                    {(ownTracks.length > 0 || tracks.length > 0 || albums.length > 0 || labels.length > 0 || disco?.labels?.length > 0 || ownFestivals.length > 0 || festivals.length > 0) && (
                         <Section label="Sound">
                             <div className="artist-sound">
                                 {ownTracks.length > 0 && (
                                     <div>
                                         <h3 className="field-label">Tracks</h3>
                                         <ul className="list-none p-0 m-0 text-sm grid gap-1">
-                                            {ownTracks.map(t => (
+                                            {ownTracks.map((t, i) => (
                                                 <li key={t.url}>
-                                                    <a className="link" href={t.url} target="_blank" rel="noopener noreferrer">▶ {t.title}</a>
+                                                    {ownPlayable[i] ? (
+                                                        <button type="button" className={`link text-left${trackKey(player.playing) === trackKey(ownPlayable[i]) ? ' is-playing' : ''}`}
+                                                            onClick={() => player.play(ownPlayable[i], false, ownQueue)}>
+                                                            ▶ {t.title}{ownPlayable[i].soundcloud && <span className="muted mono text-xs"> · SoundCloud</span>}
+                                                        </button>
+                                                    ) : <a className="link" href={t.url} target="_blank" rel="noopener noreferrer">↗ {t.title}</a>}
                                                 </li>
                                             ))}
                                         </ul>
@@ -260,19 +304,65 @@ function Artist() {
                                     </div>
                                 )}
                                 {albums.length > 0 && (
-                                    <div>
-                                        <h3 className="field-label">Albums</h3>
-                                        <ul className="list-none p-0 m-0 text-sm grid gap-1 soft">
-                                            {albums.slice(0, 8).map(a => <li key={a.title}>{a.title} <span className="muted mono text-xs">{a.year}</span></li>)}
+                                    <div className="artist-sound__wide">
+                                        <h3 className="field-label">Discography · {albums.length}</h3>
+                                        {user && new Set(albums.map(a => a.type).filter(Boolean)).size > 1 && (
+                                            <div className="flex flex-wrap gap-2 mb-3 mono text-xs" role="group" aria-label="Show">
+                                                {[[null, 'All'], ['Album', 'Albums'], ['EP', 'EPs'], ['Single', 'Singles']]
+                                                    .filter(([k]) => !k || albums.some(a => a.type === k))
+                                                    .map(([k, label]) => (
+                                                        <button key={label} type="button" className={`chip${kind === k ? ' is-on' : ''}`} aria-pressed={kind === k}
+                                                            onClick={() => setKind(k)}>{label} · {k ? albums.filter(a => a.type === k).length : albums.length}</button>
+                                                    ))}
+                                            </div>
+                                        )}
+                                        {/* Newest first; albums and EPs from MusicBrainz and Deezer, checked */}
+                                        {/* The encyclopedia (covers, album links) is for people with an account; others see how much is there */}
+                                        {!user ? (
+                                            <p className="text-sm muted m-0">
+                                                <Link className="link" to="/login" state={{ from: `/artists/${slug}` }}>Log in</Link> or{' '}
+                                                <Link className="link" to="/register" state={{ from: `/artists/${slug}` }}>make a free account</Link>{' '}
+                                                to see {albums.length === 1 ? 'the release' : `all ${albums.length} releases`} with covers and where to listen.
+                                            </p>
+                                        ) : (<>
+                                        <ul className="album-grid">
+                                            {[...albums].filter(a => !kind || a.type === kind).sort((a, b) => (b.year ?? 0) - (a.year ?? 0)).slice(0, allAlbums ? undefined : 8).map((a, i) => {
+                                                const body = (
+                                                    <>
+                                                        {a.cover
+                                                            ? <img src={a.cover} alt="" loading="lazy" width="250" height="250" />
+                                                            : <span className="album-grid__blank" aria-hidden="true">{a.title.slice(0, 1)}</span>}
+                                                        <span className="album-grid__title">{a.title}</span>
+                                                        <span className="muted mono text-xs">{[a.year, a.type, a.label].filter(Boolean).join(' · ')}</span>
+                                                    </>
+                                                )
+                                                return (
+                                                    <li key={`${a.title}|${a.year}|${i}`}>
+                                                        <Link to={albumPath(slug, a.title)} state={{ name }}>{body}</Link>
+                                                    </li>
+                                                )
+                                            })}
                                         </ul>
+                                        {albums.length > 8 && (
+                                            <button type="button" className="link mono text-xs mt-1 bg-transparent border-0 p-0 cursor-pointer"
+                                                onClick={() => setAllAlbums(!allAlbums)}>{allAlbums ? 'Show fewer' : `All ${albums.length} →`}</button>
+                                        )}
+                                        <Link className="link mono text-xs mt-2 inline-block"
+                                            to={`/feedback?${new URLSearchParams({ kind: 'SUGGESTION', about: 'ARTIST', ref: name, release: '1', from: `/artists/${slug}` })}`}>
+                                            + Suggest a missing release</Link>
+                                        </>)}
                                     </div>
                                 )}
-                                {labels.length > 0 && (
+                                {(labels.length > 0 || disco?.labels?.length > 0) && (
                                     <div>
                                         <h3 className="field-label">Labels</h3>
-                                        <ul className="list-none p-0 m-0 text-sm grid gap-1">
+                                        <ul className="list-none p-0 m-0 text-sm grid gap-1 artist-labels">
                                             {labels.map(l => (
                                                 <li key={l}><Link className="link" to={`/labels/${encodeURIComponent(l)}`}>{l}</Link></li>
+                                            ))}
+                                            {/* Labels of their releases (Discogs) that aren't on the map yet: plain names */}
+                                            {(disco?.labels ?? []).filter(l => !labels.some(m => m.toLowerCase() === l.toLowerCase())).map(l => (
+                                                <li key={l} className="soft">{l}</li>
                                             ))}
                                         </ul>
                                     </div>
@@ -351,8 +441,40 @@ function Artist() {
                     )}
                 </>
             )}
+            <ArtistSources profile={profile} disco={disco} albums={albums} tracks={tracks} festivals={festivals} />
             {artist && !canEdit && <div className="mt-2"><ClaimPage kind="ARTIST" target={artist.slug} name={artist.name} /></div>}
         </div>
+    )
+}
+
+// Where each fact on the page comes from, so nobody has to guess whether we made it up. Only facts the page shows.
+function ArtistSources({ profile, disco, albums, tracks, festivals }) {
+    const src = disco?.sources ?? {}
+    const rows = [
+        profile?.bio && ['Bio, photo and links', 'the artist (their own page on Map of Psy)'],
+        !profile?.photoUrl && disco?.photo && ['Photo', `the artist's ${src.photo ?? 'Spotify or Deezer'} page`],
+        disco?.country && ['Country', src.country ?? 'MusicBrainz'],
+        disco?.since && ['Since', src.since === 'first release' ? 'year of the first release we know (MusicBrainz, Deezer)' : 'MusicBrainz (when the project started)'],
+        disco?.about && ['About', disco.about.sources.map(x => x.name ?? x).join(', ')],
+        disco?.wiki && !disco?.about && ['About', 'Wikipedia (the article MusicBrainz links to the artist)'],
+        disco?.links && Object.keys(disco.links).length > 0 && ['Links', 'MusicBrainz and Deezer, checked by hand'],
+        albums.length > 0 && ['Discography', 'MusicBrainz and Deezer; covers from Deezer'],
+        albums.some(a => a.youtube) && ['Album links', 'YouTube playlists (the artist, label or official "Topic" channel where there is one), otherwise Deezer'],
+        disco?.labels?.length > 0 && ['Labels', 'Discogs'],
+        tracks.length > 0 && ['Genres and tracks on the map', 'picked by Map of Psy from Discogs styles, labels and how the tracks sound'],
+        festivals.length > 0 && ['Festival sets', 'YouTube'],
+    ].filter(Boolean)
+    if (!rows.length) return null
+    return (
+        <details className="panel mt-4 artist-sources">
+            <summary className="field-label cursor-pointer">Sources <span className="muted normal-case tracking-normal">· where each fact on this page comes from</span></summary>
+            <dl className="text-xs mono m-0 mt-2 grid gap-1">
+                {rows.map(([what, from]) => (
+                    <div key={what}><dt className="inline muted">{what}: </dt><dd className="inline m-0">{from}</dd></div>
+                ))}
+            </dl>
+            <p className="text-xs muted mt-2 mb-0">Something wrong? Use Report at the top, or claim the page and fix it yourself.</p>
+        </details>
     )
 }
 

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Track } from '../data/types';
+import { trackKey } from '../../player/soundcloud';
 import type { PlaylistApi } from '../hooks/usePlaylist';
 
 /** Heart button used on track rows and in the player */
@@ -42,7 +43,7 @@ export function PlaylistMenu({ playlist, playing, onPlay }: MenuProps) {
           ) : (
             <ol>
               {items.map((t) => (
-                <li key={t.youtube} className={playing?.youtube === t.youtube ? 'is-playing' : undefined}>
+                <li key={trackKey(t)} className={trackKey(playing) === trackKey(t) ? 'is-playing' : undefined}>
                   <button className="playlist__track" onClick={() => onPlay(t)}>
                     <b>{t.title}</b><small>{t.artist}</small>
                   </button>
