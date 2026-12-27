@@ -41,21 +41,25 @@ genres the organizer ticked on Goabase. Admins can correct it by hand.
 
 | | |
 |---|---|
-| ![A genre's system: Full-on with its artists orbiting, its labels and the genre panel](docs/screenshots/genre-system.png) | ![An event: flyer, weather, timetable per stage, venue and organizer](docs/screenshots/event.png) |
-| **A genre's system**: artists orbit their star (12 at most, the rest one click away) | **An event**: timetable per stage, venue, organizer, "I'm going", calendar |
-| ![All upcoming events grouped by day with their map genres and the weather](docs/screenshots/events.png) | ![An artist's page: sound, labels, festivals, next gigs and numbers](docs/screenshots/artist.png) |
-| **Upcoming events** by day, with map genres and the forecast for the day | **An artist**: sound, labels, festivals played, next gigs, numbers |
-| ![A label's page: its crew and where the crew plays next](docs/screenshots/label.png) | ![A festival's page: what it sounds like and its sets on video](docs/screenshots/festival.png) |
-| **A label**: its crew and the label's "tour" (where the crew plays next) | **A festival**: its sound, editions in the event lists, sets on video |
+| ![An album's page: cover, year, label, length and the track list with a player](docs/screenshots/album.png) | ![An artist's page: sound, labels, festivals, discography and next gigs](docs/screenshots/artist.png) |
+| **An album**: the whole release plays in the site's player, or track by track | **An artist**: sound, labels, festivals played, discography, next gigs, numbers |
+| ![A genre's system: Full-on with its artists orbiting, its labels and the genre panel](docs/screenshots/genre-system.png) | ![A label's page: its crew and the covers of its releases](docs/screenshots/label.jpg) |
+| **A genre's system**: artists orbit their star (12 at most, the rest one click away) | **A label**: its crew, its releases, and further down where the crew plays next |
+| ![An event: flyer, ship manifest, timetable per stage, venue and organizer](docs/screenshots/event.png) | ![All upcoming events grouped by day with the weather](docs/screenshots/events.png) |
+| **An event**: timetable per stage, venue, organizer, "I'm going", calendar | **Upcoming events** by day, with map genres and the forecast for the day |
+| ![A festival's page: what it sounds like, its editions and numbers](docs/screenshots/festival.png) | ![The site's search: artists, albums, events and genres for one word](docs/screenshots/search.png) |
+| **A festival**: its sound, aftermovies, editions in the event lists, sets on video | **Search**: artists, albums, events, genres, labels, festivals and organizers at once |
 
 <p>
   <img src="docs/screenshots/mobile.jpg" alt="The galaxy on a phone" width="260">
   &nbsp;
+  <img src="docs/screenshots/album-mobile.jpg" alt="An album's page on a phone" width="260">
+  &nbsp;
   <img src="docs/screenshots/stage-cards.jpg" alt="Adding an event: the line-up as stage cards with set times" width="260">
 </p>
 
-On a phone, and adding an event: the line-up as stage cards (stage genre, day, start, end, live), with the artists
-the site knows offered while typing.
+On a phone: the galaxy, an album, and adding an event with the line-up as stage cards (stage genre, day, start, end,
+live), with the artists the site knows offered while typing.
 
 ## Features
 
