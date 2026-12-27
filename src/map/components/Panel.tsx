@@ -11,6 +11,7 @@ import type { PlaylistApi } from '../hooks/usePlaylist';
 import { artistSlug } from '../data/events';
 import { allTracksOfArtist, profileTracksOf } from '../data/profileTracks';
 import { trackKey } from '../../player/soundcloud';
+import { discographyOf } from '../data/discography';
 import { albumPath } from '../../albumPath.js';
 import { countryName } from '../../components/countries.js';
 import {
@@ -266,7 +267,9 @@ export function Panel({
   const fam = data.families[g.family];
 
   if (artist) {
-    const p = artists[artist];
+    // By slug too: an artist added to the map later isn't in the bundled files, and the albums may come before the
+    // placements that name them
+    const p = artists[artist] ?? discographyOf(artistSlug(artist));
     const tracks = allTracksOfArtist(artist);
     const played = (appearances[artist] ?? []).filter((x) => festivalById[x.festival]);
     const artistLabels = labelsOfArtist(artist);
