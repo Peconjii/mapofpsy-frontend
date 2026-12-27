@@ -1,10 +1,14 @@
 # Map of Psy: psy galaxy + event tracker
 
-[![CI](https://github.com/Peconjii/psytrance-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/Peconjii/psytrance-tracker/actions/workflows/ci.yml)
+[![CI](https://github.com/Peconjii/mapofpsy-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/Peconjii/mapofpsy-frontend/actions/workflows/ci.yml)
 
 A map of psytrance as a galaxy, with the parties that are happening right now sailing through it.
 Every genre is a star, artists orbit their genres as satellites, and every upcoming party from
-[Goabase](https://www.goabase.net) is a ship that sails to the stars of the genres it plays.
+[Goabase](https://www.goabase.net) is a ship that sails to the stars of the genres it plays. Around it grows an
+encyclopedia: artists, their albums with track lists, labels and festivals.
+
+On the map in December 2026: 36 genres, about 230 artists, 500 key tracks, 32 labels and 23 festivals, and about
+1,800 releases with their tracks.
 
 **Live: [mapofpsy.com](https://mapofpsy.com)**
 
@@ -12,7 +16,7 @@ Every genre is a star, artists orbit their genres as satellites, and every upcom
 > The galaxy itself never waits longer than 4 seconds: without the backend it is drawn from the bundled data.
 
 This repository is the **React frontend**.
-**Backend (Java / Spring Boot):** [Peconjii/psytrance-tracker-backend](https://github.com/Peconjii/psytrance-tracker-backend)
+**Backend (Java / Spring Boot):** [Peconjii/mapofpsy-backend](https://github.com/Peconjii/mapofpsy-backend)
 
 ![The galaxy: genres as stars, this week's parties as ships, the cockpit with the next departures](docs/screenshots/galaxy.png)
 
@@ -62,12 +66,14 @@ the site knows offered while typing.
   the next departures. Boarding a ship shows its captain and crew orbiting it.
 - **Live fleets** from timetables, with "Preview the night" (a whole night in 14 seconds).
 - Genre panels with key tracks (YouTube player and playlists), labels, festivals, guided tours, comparing two
-  genres, search, and a **producer cheat sheet** per genre to print (BPM, arrangement, kick/bass, tools,
+  genres, and a **producer cheat sheet** per genre to print (BPM, arrangement, kick/bass, tools,
   reference tracks). What someone checked is marked **✓ verified**.
 - A **quiz**: guess the genre of a mystery track. It plays the part just before the drop (9 seconds before the
   drop written in the admin panel, or from 30–60% of a track without one), which tells a genre far better
   than the intro.
-- Artist panels with tracks, labels, festivals and their **next gigs**.
+- Artist panels with tracks, albums, labels, festivals and their **next gigs**. **From the artists** on a star lists
+  the YouTube and SoundCloud tracks its artists put on their own profiles.
+- **Search** in genres, artists, labels, festivals, albums and tracks; the camera flies to what you pick.
 - Shareable links: `/?genre=forest&artist=Derango`, `/?ship=118537`.
 - A **guide on the first visit**: seven steps on the real galaxy (a style's card, the next ship, the ship console,
   the tabs), each lighting up the part it talks about; again from More → Guide. It waits when someone comes in on
@@ -78,10 +84,23 @@ the site knows offered while typing.
   **+ Suggest a track** (on an artist) and **+ Suggest an artist** (on a genre) open it with fields for the
   track or artist, so listeners can fill the gaps.
 
+**The encyclopedia**
+- **Album pages** (`/artists/<artist>/albums/<album>`): cover, type, year, label, genre, length and the track list with
+  guests; the whole album plays in the site's player. Track lists and playing need a free account.
+- The **discography** on an artist's page, by albums, EPs and singles, and the releases on a label's page.
+- Artists and labels edit their own releases: paste a Deezer, Bandcamp or YouTube playlist link and the fields and
+  tracks are filled in.
+- **Sources** on artist and album pages say where the facts come from (MusicBrainz, Discogs, Deezer, Last.fm...).
+
+**The player**
+- YouTube and SoundCloud in one player that keeps playing from page to page: a playlist, seeking, volume, and
+  "continue on YouTube from here". On a phone it folds into a bubble.
+
 **Events**
 - All upcoming parties as tickets grouped by day, with their map genres, the **weather forecast for the day**
   of the party (Open-Meteo, up to 16 days ahead), "I'm going" counts and favorites. Search, country, subgenre
-  and "this weekend" filters, infinite scroll.
+  and "this weekend" filters, **near me** (within 50 to 1000 km; the location isn't stored), infinite scroll, and an
+  archive of past events.
 - Event page: line-up with a link to every artist, **timetable per stage**, venue, entry, description,
   organizer, map, aftermovie, reviews.
 - World map of every party (Leaflet), with star pins in the site's style, how many are going to each, and the
@@ -108,8 +127,11 @@ the site knows offered while typing.
 - Favorites, "I'm going", reviews, reminder emails before saved events.
 - **Your year in psy** on the profile: events, countries and kilometres between them, top sounds, artists seen
   most, from the events you pressed I'm going on.
-- **Follow artists** (☆ Follow): their ships get a spreading halo on the map, and an email arrives when they
-  are added to a new line-up. The profile lists who you follow.
+- **Festival Buddies**: people going to the same event who chose to be visible see each other.
+- **Crews**: a private group for one event, joined by a link, with a shared packing list, the sets everyone picked and
+  the camp spot.
+- **Follow artists and labels** (☆ Follow): their ships get a spreading halo on the map, and an email arrives when they
+  are added to a new line-up; a weekly email sums up the next two weeks. The profile lists who you follow.
 - **Add an event** that isn't on Goabase: the line-up as **stage cards** (stage genre, set times, live) that
   the backend reads like any line-up. An admin approves it; an organizer's own events go on the map at once.
 
@@ -124,9 +146,13 @@ the site knows offered while typing.
   words that aren't artists, merge two spellings of one artist.
 - **Events**: the harbour queue, genres by hand, the timetable by stage, read the line-up again, hide an event,
   feature up to three on the map.
+- **New genres**: a new star with its links to other genres, without a deploy.
+- **Upkeep**: key tracks that no longer play, artists that are probably the same one, genres worth checking, releases
+  without tracks.
 - **History** of every change, with undo.
 
 **Everywhere**
+- **One search** for the whole site (`/search`): artists, albums, events, genres, labels, festivals, organizers.
 - One look for the whole site, the HUD style of the map (`src/styles/site.css`, `src/map/map.css`).
 - **Motion on/off**: a site-wide reduced motion switch that starts from the system setting.
 - Made for phones: on the galaxy everything stacks at the bottom without covering anything (the ship console, a
@@ -142,12 +168,14 @@ the site knows offered while typing.
 - **Leaflet** / **React-Leaflet** for the world map
 - **Tailwind CSS 4** plus the site's own CSS
 - **Axios** for the API
+- **Vitest** for tests
 - **Docker** + **nginx** for the production build
 
 ## Getting started
 
-**Easiest: Docker.** The [backend repo](https://github.com/Peconjii/psytrance-tracker-backend) has a Docker
+**Easiest: Docker.** The [backend repo](https://github.com/Peconjii/mapofpsy-backend) has a Docker
 Compose file that starts the database, backend and this frontend together. Clone both repos next to each other
+(as `psytrance-tracker` and `psytrance-tracker-backend`)
 and run `docker compose up --build` in the backend folder, then open `http://localhost:5173`.
 
 **For development** with hot reload, run the backend on `http://localhost:8080` (see its README) and start
@@ -168,6 +196,11 @@ Then open `http://localhost:5173`. To see the admin panel locally, start the bac
 | `npm run preview` | Serve the production build locally |
 | `npm run lint` | Run ESLint (JavaScript) |
 | `npm run typecheck` | Type check the map's TypeScript |
+| `npm test` | Run the tests (Vitest) |
+| `npm run ci` | Lint, type check, tests and build, as GitHub Actions does on every push |
+
+One test compares the map's data files with the backend's copies, so it only runs when the backend repository is
+next to this one.
 
 ### Deployment
 
@@ -193,12 +226,14 @@ src/
 ├── components/   # Event tickets and feed, buttons, maps, navbar, admin parts (AdminRoute, AdminParts)
 ├── context/      # AuthContext (user + token), FavoritesContext, FollowsContext
 ├── hooks/        # useDebouncedValue, usePageMeta
+├── player/       # the site's player (YouTube and SoundCloud)
 ├── map/          # Map of Psy (TypeScript)
 │   ├── MapOfPsy.tsx    # the home page: state, URL, panels
 │   ├── galaxy/         # Galaxy.tsx: everything drawn with PixiJS (stars, satellites, ships, fleets)
-│   ├── components/     # HUD panels: genre/artist panel, cockpit, fleet panel, player, tours, quiz...
-│   └── data/           # genres.json and friends; events.ts (ships, fleets), liveFleet.ts, placements.ts, content.ts
-├── pages/        # Events, EventDetails, GlobalMap, Artists, Artist, Feedback, Admin*, Profile, auth pages
+│   ├── components/     # HUD panels: genre/artist panel, cockpit, fleet panel, playlist, search, tours, quiz...
+│   └── data/           # genres.json and friends; events.ts (ships, fleets), liveFleet.ts, placements.ts, content.ts,
+│                       # discography.ts, albumSearch.ts, profileTracks.ts
+├── pages/        # Events, EventDetails, GlobalMap, Artists, Artist, Album, Labels, Crew, Search, Admin*, Profile...
 ├── styles/       # site.css: the site's HUD style
 └── motion.js     # the reduced motion switch
 ```
@@ -210,6 +245,10 @@ src/
   placements bundled in `genres.json`. `content.ts` does the same for each genre's texts and key tracks.
   The backend copies `genres.json` into its tables once; a genre new in the file gets its artists and card on the
   next start, but a change to an existing genre needs Admin → Galaxy or a database migration.
+- **Album search.** All album titles are in the browser already, so `albumSearch.ts` goes through them one by one: about
+  0.1 ms for some 2,000 albums, a word anywhere in the title counts, and there is no index to keep up to date.
+- **The stars' glow** is one soft texture, tinted and scaled per star, instead of a blur filter, which
+  some browsers skipped now and then, leaving flat discs.
 - **Ships.** `events.ts` places each party at the share-weighted middle of its genres' stars, moves it out of a
   star's glow, and groups parties within one grid cell into a fleet. The same fleets feed the cockpit radar.
 - **Live fleets.** `liveFleet.ts` turns a timetable into one ship per genre: each leaves the party's ship an
@@ -223,6 +262,9 @@ src/
 - Events: [Goabase](https://www.goabase.net) (through the backend)
 - Genres, artists, labels, festivals: hand-made for Map of Psy, corrected in the admin panel with feedback from
   the community; checked facts are marked verified
+- Artists and releases: checked against [MusicBrainz](https://musicbrainz.org), [Discogs](https://www.discogs.com),
+  [Deezer](https://www.deezer.com), [Last.fm](https://www.last.fm) and [Bandcamp](https://bandcamp.com)
+- Music: played from [YouTube](https://www.youtube.com) and [SoundCloud](https://soundcloud.com); the site hosts none
 - Weather: [Open-Meteo](https://open-meteo.com)
 - Maps: [OpenStreetMap](https://www.openstreetmap.org) data, [Esri](https://www.esri.com) dark gray tiles,
   [Nominatim](https://nominatim.org) geocoding
