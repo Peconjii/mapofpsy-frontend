@@ -1,6 +1,6 @@
 import { fetchDiscography, fetchFestivalSets } from '../../api/backend.js';
 import { appearances, artists, data, type Appearance, type ArtistProfile } from './types';
-import { artistSlug } from './events';
+import { artistSlug, mapArtistBySlug } from './events';
 
 // Artists' albums, country and first year, and the sets they played at festival stations, from the backend (the
 // artists and festivals edit them there); artists.json and appearances.json are what the map started with and stay
@@ -46,6 +46,18 @@ export function discographyOf(slug: string): ArtistProfile | undefined {
   return bySlug.get(slug);
 }
 
+/** Goes up when the albums change, so what is made from them (the search index) is made again */
+let version = 0;
+export const albumsVersion = () => version;
+
+/** Every artist's albums; the bundled ones until (or when) the backend can't be reached */
+export function allAlbums(): { slug: string; artist: string; title: string; year?: number }[] {
+  const from: [string, string, ArtistProfile][] = bySlug.size > 0
+    ? [...bySlug].map(([slug, p]) => [slug, mapArtistBySlug(slug)?.name ?? slug.replace(/-/g, ' '), p])
+    : Object.entries(artists).map(([name, p]) => [artistSlug(name), name, p]);
+  return from.flatMap(([slug, artist, p]) => (p.albums ?? []).map((a) => ({ slug, artist, title: a.title, year: a.year })));
+}
+
 const youtubeId = (url: string | null) => url?.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/)?.[1];
 
 export function loadDiscography(): Promise<void> {
@@ -70,6 +82,7 @@ export function loadDiscography(): Promise<void> {
           bySlug.set(slug, artists[name]);
         }
       }
+      version++;
       // The sets replace the bundled ones as a whole: what an artist or festival took out is gone
       for (const key of Object.keys(appearances)) delete appearances[key];
       for (const s of sets) {

@@ -4,6 +4,9 @@ import { searchSite } from '../api/backend.js'
 import { useMapExtras } from '../components/useMapExtras.js'
 import useDebouncedValue from '../hooks/useDebouncedValue.js'
 import usePageMeta from '../hooks/usePageMeta.js'
+import { albumPath } from '../albumPath.js'
+import { searchAlbums } from '../map/data/albumSearch'
+import { loadDiscography } from '../map/data/discography'
 import { artistSlug } from '../map/data/events'
 import { data } from '../map/data/types'
 import { WEEKDAY_DAY as DAY } from '../dates.js'
@@ -12,7 +15,8 @@ const SHOWN = 8
 // Every artist on the map: they have a page even before a line-up names them
 const MAP_ARTISTS = [...new Set(data.genres.flatMap(g => g.artists))]
 
-// One search box for the whole site: the map's genres and artists are searched here, the rest by the backend
+// One search box for the whole site: the map's genres and artists and the albums are searched here, the rest by the
+// backend
 function Search() {
     usePageMeta({ title: 'Search', path: '/search', noindex: true })
     const [params, setParams] = useSearchParams()
@@ -20,6 +24,13 @@ function Search() {
     const query = useDebouncedValue(text.trim(), 300)
     const [found, setFound] = useState({ query: null, results: null, error: '' })
     useMapExtras()
+    // The albums come with the discography; until it is here the bundled ones are searched
+    const [, setAlbumsLoaded] = useState(false)
+    useEffect(() => {
+        let open = true
+        loadDiscography().then(() => { if (open) setAlbumsLoaded(true) })
+        return () => { open = false }
+    }, [])
 
     // The query stays in the address, so a search can be shared or opened again with Back
     useEffect(() => {
@@ -42,7 +53,8 @@ function Search() {
     const backendSlugs = new Set((results?.artists ?? []).map(a => a.slug))
     const mapArtists = lower.length < 2 ? [] : MAP_ARTISTS
         .filter(name => name.toLowerCase().includes(lower) && !backendSlugs.has(artistSlug(name))).slice(0, SHOWN)
-    const nothing = results && genres.length === 0 && mapArtists.length === 0
+    const albums = searchAlbums(query)
+    const nothing = results && albums.length === 0 && genres.length === 0 && mapArtists.length === 0
         && ['artists', 'organizers', 'events', 'labels', 'festivals'].every(k => results[k].length === 0)
 
     return (
@@ -52,7 +64,7 @@ function Search() {
                 <h1 className="page-title">Search</h1>
             </header>
             <input className="field mb-6" type="search" autoFocus aria-label="Search the site"
-                placeholder="An artist, label, festival, organizer, event, town or genre…" maxLength={60}
+                placeholder="An artist, album, label, festival, organizer, event, town or genre…" maxLength={60}
                 value={text} onChange={(e) => setText(e.target.value)} />
 
             {query.length < 2 ? (
@@ -75,6 +87,12 @@ function Search() {
                         ))}
                         {mapArtists.map(name => (
                             <Row key={name} to={`/artists/${encodeURIComponent(artistSlug(name))}`} name={name} meta="on the map" />
+                        ))}
+                    </Group>
+                    <Group title="Albums" count={albums.length}>
+                        {albums.slice(0, SHOWN).map(a => (
+                            <Row key={`${a.slug}|${a.title}|${a.year}`} to={albumPath(a.slug, a.title)} state={{ name: a.artists[0] }} name={a.title}
+                                meta={[a.artists.slice(0, 2).join(', ') + (a.artists.length > 2 ? ` +${a.artists.length - 2}` : ''), a.year].filter(Boolean).join(' · ')} />
                         ))}
                     </Group>
                     <Group title="Upcoming events" count={results.events.length}>
@@ -115,10 +133,10 @@ function Group({ title, count, children }) {
     )
 }
 
-function Row({ to, name, meta, color }) {
+function Row({ to, state, name, meta, color }) {
     return (
         <li>
-            <Link to={to} className="rows__item">
+            <Link to={to} state={state} className="rows__item">
                 <span className="rows__name" style={color ? { color } : undefined}>{name}</span>
                 {meta && <span className="rows__meta">{meta}</span>}
             </Link>
