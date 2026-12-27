@@ -14,6 +14,12 @@ export async function fetchGenreContent(genreId) {
     return response.data
 }
 
+// { artist name: [{ title, url }] }: the tracks the artists on the map put on their own profiles
+export async function fetchArtistTracks(signal) {
+    const response = await api.get('/api/map/artist-tracks', { signal })
+    return response.data
+}
+
 export async function fetchPlacements(signal) {
     const response = await api.get('/api/map/placements', { signal })
     return response.data

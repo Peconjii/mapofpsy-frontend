@@ -79,7 +79,12 @@
   "HOMmega Productions": {
     "artists": [
       "Astrix",
+      "Domestic",
+      "Freedom Fighters",
+      "Hujaboy",
       "Infected Mushroom",
+      "Psysex",
+      "Skazi",
       "Space Cat",
       "Vertical Mode",
       "Yahel"
@@ -97,15 +102,24 @@
       "Morten Granau",
       "Neelix",
       "Phaxe",
-      "Skazi"
+      "Skazi",
+      "Vibrasphere",
+      "Zyce"
     ],
-    "x": 2269,
-    "y": 939,
-    "since": 2005
+    "country": "Germany",
+    "since": 2005,
+    "x": 2678,
+    "y": 1152
   },
   "TIP World": {
     "artists": [
-      "1200 Micrograms"
+      "1200 Micrograms",
+      "Alien Project",
+      "Astrix",
+      "Doof",
+      "Hujaboy",
+      "Shpongle",
+      "Total Eclipse"
     ],
     "x": 1798,
     "y": 517,
@@ -172,8 +186,8 @@
       "Tetrameth"
     ],
     "country": "Australia",
-    "x": 2792,
-    "y": 1392,
+    "x": 3092,
+    "y": 1128,
     "since": 2003
   },
   "Parvati Records": {
@@ -181,14 +195,17 @@
       "Archaic",
       "Arjuna",
       "Atriohm",
+      "Derango",
       "Egon's Embrace",
       "Farebi Jalebi",
       "Kindzadza",
       "Mubali",
       "Onkel Dunkel",
-      "Procs"
+      "Procs",
+      "Third Eye of Monkey"
     ],
     "country": "Denmark",
+    "since": 2000,
     "x": 1534,
     "y": 2067
   },
@@ -201,11 +218,14 @@
   },
   "Sangoma Records": {
     "artists": [
+      "Ajja",
+      "Archaic",
       "Cosinus",
       "Daksinamurti",
       "Egon's Embrace",
       "Fungus Funk",
       "Radioactive.Cake",
+      "RENDER",
       "Rezonant",
       "X-Dream"
     ],
@@ -288,14 +308,19 @@
       "Vibrasphere"
     ],
     "country": "Sweden",
+    "since": 2000,
     "x": 2457,
     "y": 985
   },
   "Iono Music": {
     "artists": [
+      "Ace Ventura",
       "Atmos",
+      "E-Clip",
       "Ital",
-      "Ritmo"
+      "Phaxe",
+      "Ritmo",
+      "Zyce"
     ],
     "country": "Germany",
     "since": 2005,
@@ -319,6 +344,8 @@
       "Grouch",
       "Hedflux"
     ],
+    "country": "UK",
+    "since": 2014,
     "x": 3146,
     "y": 1954
   },
@@ -434,7 +461,7 @@
   "Resina Records": {
     "artists": [],
     "country": "Brazil",
-    "x": 1960,
-    "y": 1830
+    "x": 1730,
+    "y": 1302
   }
 }

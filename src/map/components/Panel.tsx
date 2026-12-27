@@ -9,10 +9,12 @@ import { HeartButton } from './Playlist';
 import FollowButton from '../../components/FollowButton.jsx';
 import type { PlaylistApi } from '../hooks/usePlaylist';
 import { artistSlug } from '../data/events';
+import { allTracksOfArtist, profileTracksOf } from '../data/profileTracks';
+import { trackKey } from '../../player/soundcloud';
 import { albumPath } from '../../albumPath.js';
 import { countryName } from '../../components/countries.js';
 import {
-  appearances, artists, artistsAtFestival, data, labels, labelsOfArtist, sources, festivalById, festivals, genreById, genresOfArtist, genresOfLabel, mainGenreOf, orbitingArtists, tracksOfArtist,
+  appearances, artists, artistsAtFestival, data, labels, labelsOfArtist, sources, festivalById, festivals, genreById, genresOfArtist, genresOfLabel, mainGenreOf, orbitingArtists,
   type Track,
 } from '../data/types';
 
@@ -141,26 +143,27 @@ export function Panel({
 
   // genre: set for a genre's key tracks, which get their own "✎" (the report then says which track and where)
   const trackList = (tracks: Track[], genre?: string) => {
-    const queue = tracks.filter((t) => t.youtube);
+    const queue = tracks.filter(trackKey);
     return (
       <ul className="hud__list">
         {tracks.map((t, i) => {
-          const now = !!t.youtube && playing?.youtube === t.youtube;
+          const key = trackKey(t);
+          const now = !!key && trackKey(playing) === key;
           const body = (
             <>
               <span className="hud__track">{t.verified && <i className="hud__verified" title="Checked">✓ </i>}<b>{t.title}</b> · {t.artist}</span>
-              <span>{t.year ?? ''} {t.youtube ? (now ? '♪' : '▶') : '↗'}</span>
+              <span>{t.year ?? ''} {key ? (now ? '♪' : '▶') : '↗'}</span>
             </>
           );
           return (
             <li key={`${t.artist}|${t.title}|${i}`} className="hud__row">
-              {t.youtube ? (
+              {key ? (
                 <button className={now ? 'is-playing' : undefined} onClick={() => onPlay(t, queue)}
                   aria-label={`Play ${t.title} by ${t.artist}`}>{body}</button>
               ) : (
                 <a href={youtube(`${t.artist} ${t.title}`)} target="_blank" rel="noopener noreferrer">{body}</a>
               )}
-              {t.youtube && <HeartButton track={t} playlist={playlist} />}
+              {key && <HeartButton track={t} playlist={playlist} />}
               {genre && <FixLink compact about="GENRE" name={`${genre}: ${t.title} by ${t.artist}`} />}
             </li>
           );
@@ -264,7 +267,7 @@ export function Panel({
 
   if (artist) {
     const p = artists[artist];
-    const tracks = tracksOfArtist(artist);
+    const tracks = allTracksOfArtist(artist);
     const played = (appearances[artist] ?? []).filter((x) => festivalById[x.festival]);
     const artistLabels = labelsOfArtist(artist);
     const src = sources[artist];
@@ -378,6 +381,7 @@ export function Panel({
   }
 
   const stations = festivals.filter((f) => f.genres.includes(g.id));
+  const profileTracks = profileTracksOf(g);
   const from = data.links.filter(([, b]) => b === g.id).map(([a]) => a);
   const to = data.links.filter(([a]) => a === g.id).map(([, b]) => b);
 
@@ -418,6 +422,8 @@ export function Panel({
       )}
 
       {g.tracks.length > 0 && (<><div className="hud__label">Key tracks</div>{trackList(g.tracks, g.name)}</>)}
+      {/* What the artists of this star put on their own profiles */}
+      {profileTracks.length > 0 && (<><div className="hud__label">From the artists</div>{trackList(profileTracks)}</>)}
 
       {/* All of them here; the orbit on the map shows 12 at most (followed ones first) */}
       <div className="hud__label">Artists · {orbitingArtists(g).length}</div>

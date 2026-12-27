@@ -352,7 +352,8 @@ function MapOfPsy() {
 
   /** Plays a track; with a queue, the next one starts when it ends */
   const play = (t: Track | null, mystery = false, list: Track[] | null = null) => {
-    const from = t ? genresOfTrack(t)[0] : undefined;
+    // A track from an artist's profile isn't a key track: it belongs to the star the artist orbits
+    const from = t ? genresOfTrack(t)[0] ?? genreById[mainGenreOf(t.artist) ?? ''] : undefined;
     player.play(t, mystery, list, from ? { id: from.id, name: from.name } : null);
     // A new mystery track must not sit next to an open HUD that could give it away
     if (mystery) select(null);

@@ -989,7 +989,9 @@
         "kick": "Harder kick",
         "atmosphere": "Dark leads, dense FX, fewer melodic themes"
       },
-      "labels": [],
+      "labels": [
+        "Resina Records"
+      ],
       "countries": [
         "Israel",
         "France"

@@ -13,6 +13,7 @@ import GigsWidgetCode from '../components/GigsWidgetCode.jsx'
 import LinkFields from '../components/LinkFields.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 import { genreById } from '../map/data/types'
+import { reloadPlacementsLater } from '../map/data/placements'
 import { errorOf } from '../components/formErrors.js'
 import YouTubeCheck from '../components/YouTubeCheck.jsx'
 import AlbumDetails from '../components/AlbumDetails.jsx'
@@ -183,9 +184,9 @@ function ArtistEdit() {
                 </select>
             </Part>
 
-            <Part label={`Tracks · ${tracks.length}/${MAX_TRACKS}`} hint="Links to listen: YouTube, SoundCloud, Bandcamp… In the order they show."
+            <Part label={`Tracks · ${tracks.length}/${MAX_TRACKS}`} hint="Links to listen: YouTube, SoundCloud, Bandcamp… In the order they show. YouTube and SoundCloud tracks also show on your star in the galaxy."
                 saving={tracksSave.saving} status={tracksSave.status}
-                onSave={() => tracksSave.run(() => saveArtistTracks(slug, tracks.map(t => ({ title: trim(t.title), url: trim(t.url) }))))}>
+                onSave={() => tracksSave.run(() => saveArtistTracks(slug, tracks.map(t => ({ title: trim(t.title), url: trim(t.url) }))).then(saved => { reloadPlacementsLater(); return saved }))}>
                 {tracks.map((track, i) => (
                     <div key={i} className="flex flex-wrap gap-2">
                         <input className="field w-auto flex-1" placeholder="Title" aria-label="Track title" value={track.title}
