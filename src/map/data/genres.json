@@ -2303,7 +2303,8 @@
         "Third Eye of Monkey",
         "Cosinus",
         "Fungus Funk",
-        "HypoGeo"
+        "HypoGeo",
+        "Lemurians"
       ],
       "production": {
         "bass": "Rolling bass with organic textures",
@@ -2589,6 +2590,24 @@
           "title": "Mr Bängrot Rides Again",
           "year": 2005,
           "youtube": "udIPQdWt5Hg"
+        },
+        {
+          "artist": "Lemurians",
+          "title": "Picky Eaters",
+          "year": 2022,
+          "youtube": "NGO0A3jlWD8"
+        },
+        {
+          "artist": "Lemurians & Daksinamurti",
+          "title": "AI Host Effect",
+          "year": 2022,
+          "youtube": "2_70bSWbd9w"
+        },
+        {
+          "artist": "Lemurians, Daksinamurti & Cosinus",
+          "title": "Stand in the Light of the Forest Moon",
+          "year": 2025,
+          "youtube": "pqneSq8U_Ns"
         }
       ]
     },
@@ -4988,6 +5007,7 @@
     "Koxbox": "goa",
     "Krapul": "forest",
     "Kromagon": "darkprog",
+    "Lemurians": "forest",
     "Liquid Soul": "prog",
     "Liquid Stranger": "psystep",
     "Lords of Acid": "newbeat",

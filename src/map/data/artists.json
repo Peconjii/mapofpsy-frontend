@@ -21607,5 +21607,85 @@
       "Facebook": "https://www.facebook.com/Mandalafrequencies",
       "SoundCloud": "https://soundcloud.com/user-406145021"
     }
+  },
+  "Lemurians": {
+    "country": "Germany",
+    "since": 1998,
+    "albums": [
+      {
+        "title": "Recharge",
+        "year": 2019,
+        "type": "Single",
+        "label": "24/7 Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/687e37b555338fd7d53870cca9607e0e/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/83098102"
+      },
+      {
+        "title": "Secret Message",
+        "year": 2019,
+        "type": "Album",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e37b598fd0193dbab568ee1c82d81f18/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/89299112"
+      },
+      {
+        "title": "Space Is The Place",
+        "year": 2019,
+        "type": "Single",
+        "label": "24/7 Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e5e08657f3a811017ed3b3c8a5f07633/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/122429222"
+      },
+      {
+        "title": "It's Goaaan",
+        "year": 2020,
+        "type": "EP",
+        "label": "Future Music Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/b0b0c728a2640b1bb0287da2a2fee595/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/162404302"
+      },
+      {
+        "title": "Animism",
+        "year": 2021,
+        "type": "EP",
+        "label": "Sangoma Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/fc407a3cdb10b80a0f16a807fc1d9903/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/224310512"
+      },
+      {
+        "title": "Eridian",
+        "year": 2022,
+        "type": "EP",
+        "label": "Sangoma Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/66e6e14867f97a272101943ddd50946a/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/360277657"
+      },
+      {
+        "title": "All Things",
+        "year": 2025,
+        "type": "Album",
+        "label": "Sangoma Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/170211bde2883b282399e5c943a23936/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/824056641"
+      },
+      {
+        "title": "Selune",
+        "year": 2026,
+        "type": "EP",
+        "label": "Sangoma Records",
+        "cover": "https://cdn-images.dzcdn.net/images/cover/23e6fb8cd789db7bb916791d9c758367/250x250-000000-80-0-0.jpg",
+        "url": "https://www.deezer.com/album/1161802872"
+      }
+    ],
+    "links": {
+      "Bandcamp": "https://lemurians.bandcamp.com/",
+      "Deezer": "https://www.deezer.com/artist/206645"
+    },
+    "labels": [
+      "Sangoma Records"
+    ],
+    "sources": {
+      "since": "Bandcamp",
+      "country": "Bandcamp"
+    }
   }
 }

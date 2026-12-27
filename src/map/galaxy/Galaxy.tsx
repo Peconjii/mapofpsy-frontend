@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
-import { Application, BlurFilter, Container, Graphics, Text } from 'pixi.js';
+import { Application, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { Viewport } from 'pixi-viewport';
 import { data, festivalById, festivals, genreById, genresOfArtist, labels, mainGenreOf, orbitingArtists, WORLD, type Genre } from '../data/types';
 import { artistSlug, buildFleets, HARBOUR, type MapEvent } from '../data/events';
@@ -93,7 +93,7 @@ interface Satellite {
 interface StarNode {
   genre: Genre;
   root: Container;
-  halo: Graphics;
+  halo: Container;
   label: Text;
   /** Artist satellites, in their own layer so the star's hit area doesn't swallow their clicks */
   orbit: Container;
@@ -229,6 +229,35 @@ function dashed(g: Graphics, x0: number, y0: number, x1: number, y1: number, col
 const TRAIL_LIFE = 0.8;
 const TRAIL_EVERY = 0.05;
 
+/**
+ * A soft white blob that fades to nothing at its edge; tinted and sized per star. Drawn once, instead of blurring
+ * circles with a filter: when the browser didn't apply the filter, stars sat in flat discs with a hard edge.
+ */
+let glowBlob: Texture | null = null;
+function glowTexture(): Texture {
+  if (glowBlob) return glowBlob;
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+  const fade = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  const steps = 16;
+  for (let i = 0; i <= steps; i++) {
+    const r = i / steps;
+    fade.addColorStop(r, `rgba(255,255,255,${(1 - r * r) ** 2})`);
+  }
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, size, size);
+  return (glowBlob = Texture.from(canvas));
+}
+
+function glowSprite(texture: Texture, radius: number, color: number, alpha: number): Sprite {
+  const glow = new Sprite({ texture, tint: color, alpha });
+  glow.anchor.set(0.5);
+  glow.setSize(radius * 2);
+  return glow;
+}
+
 /** Star map: scenes are nebulae, subgenres are stars, influences are hyperspace routes, artists are satellites. */
 export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tourPath, focus, showStations, onSelectFestival, showLabels, onSelectLabel, events, selectedFleet, onSelectFleet, onSelectHarbour, onBackground, crew, onSelectCrew, onView, cameraRef, reducedMotion = false, liveFleets = [], clockRef, framedFleet = null, followedEvents, followedArtists, pointedArtist = null }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -357,12 +386,14 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
       vp.addChild(field);
 
       // Nebulae: one soft blob around each star, in the scene's color
-      const nebula = new Graphics();
+      const glow = glowTexture();
+      const nebula = new Container();
       for (const g of data.genres) {
         const c = hex(data.families[g.family].color);
-        nebula.circle(g.x, g.y, 220 * g.size).fill({ color: c, alpha: 0.08 });
+        const blob = glowSprite(glow, 340 * g.size, c, 0.065);
+        blob.position.set(g.x, g.y);
+        nebula.addChild(blob);
       }
-      nebula.filters = [new BlurFilter({ strength: 60, quality: 4 })];
       if (!HC) vp.addChild(nebula);
 
       // Routes
@@ -489,8 +520,8 @@ export function Galaxy({ selectedId, artist, year, onSelect, onSelectArtist, tou
         const color = hex(data.families[g.family].color);
         const root = new Container();
         root.position.set(g.x, g.y);
-        const halo = new Graphics().circle(0, 0, 34 * g.size).fill({ color, alpha: HC ? 0.2 : 0.35 });
-        halo.filters = [new BlurFilter({ strength: 14 })];
+        const halo = new Container();
+        halo.addChild(glowSprite(glow, 52 * g.size, color, HC ? 0.2 : 0.3));
         const core = new Graphics().circle(0, 0, 11 * g.size).fill(color).circle(0, 0, 5 * g.size).fill(0xffffff);
         if (HC) core.circle(0, 0, 11 * g.size + 1.5).stroke({ width: 2.5, color: INK });
         const label = new Text({
