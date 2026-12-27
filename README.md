@@ -77,6 +77,7 @@ live), with the artists the site knows offered while typing.
   than the intro.
 - Artist panels with tracks, albums, labels, festivals and their **next gigs**. **From the artists** on a star lists
   the YouTube and SoundCloud tracks its artists put on their own profiles.
+- If the events don't load, the map tries again by itself a few times, then offers **Try again**.
 - **Search** in genres, artists, labels, festivals, albums and tracks; the camera flies to what you pick.
 - Shareable links: `/?genre=forest&artist=Derango`, `/?ship=118537`.
 - A **guide on the first visit**: seven steps on the real galaxy (a style's card, the next ship, the ship console,
@@ -131,7 +132,9 @@ live), with the artists the site knows offered while typing.
 - Favorites, "I'm going", reviews, reminder emails before saved events.
 - **Your year in psy** on the profile: events, countries and kilometres between them, top sounds, artists seen
   most, from the events you pressed I'm going on.
-- **Festival Buddies**: people going to the same event who chose to be visible see each other.
+- **Festival Buddies**: find company for an event. Press I'm going, turn Festival Buddies on, and you see who else is
+  going: username, country, a short note and an Instagram name, if they wrote them. Only people who are going, confirmed
+  their email and turned it on themselves see each other; everyone else sees just how many there are.
 - **Crews**: a private group for one event, joined by a link, with a shared packing list, the sets everyone picked and
   the camp spot.
 - **Follow artists and labels** (☆ Follow): their ships get a spreading halo on the map, and an email arrives when they

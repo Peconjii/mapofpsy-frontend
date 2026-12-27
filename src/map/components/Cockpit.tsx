@@ -18,6 +18,9 @@ interface Props {
   onHarbour: () => void;
   /** Events of the ship or fleet clicked on the map: they go to the top of the departures */
   picked: number[] | null;
+  /** The events didn't come, not even after a few tries */
+  failed: boolean;
+  onRetry: () => void;
   /** Upcoming festivals with a genre: on the map whatever the period */
   festivalCount?: number;
 }
@@ -42,7 +45,7 @@ function departureLabel(dateStart: string | null): string {
 }
 
 /** The ship's console, bottom left: radar, event period, counts and the next departures to board */
-export function Cockpit({ period, onPeriod, events, view, onLook, onBoard, onHarbour, picked, festivalCount = 0 }: Props) {
+export function Cockpit({ period, onPeriod, events, view, onLook, onBoard, onHarbour, picked, failed, onRetry, festivalCount = 0 }: Props) {
   // Phones start with the console folded, so it doesn't cover the map
   const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 700px)').matches);
   // The quick guide opens and folds it
@@ -133,7 +136,10 @@ export function Cockpit({ period, onPeriod, events, view, onLook, onBoard, onHar
                   <button className="cockpit__harbour" onClick={onHarbour}><b>⚓ {inHarbour}</b> in harbour</button>
                 </p>
               ) : (
-                <p className="cockpit__counts">{period ? 'Scanning…' : 'Events off'}</p>
+                <p className="cockpit__counts" role="status">
+                  {!period ? 'Events off' : !failed ? 'Scanning…'
+                    : <>No signal from the events.<br /><button className="cockpit__harbour cockpit__retry" onClick={onRetry}>Try again ↻</button></>}
+                </p>
               )}
             </div>
           </div>

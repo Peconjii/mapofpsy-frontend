@@ -396,6 +396,7 @@ html.has-player .cockpit { bottom: calc(var(--player-height, 216px) + 28px); }
 .cockpit__counts b { color: var(--fg); font-weight: 600; }
 .cockpit__harbour { padding: 0; background: none; border: 0; font: inherit; color: inherit; cursor: pointer; }
 .cockpit__harbour:hover, .cockpit__harbour:focus-visible { color: var(--fg); outline: none; text-decoration: underline; }
+.cockpit__retry { min-height: 32px; color: var(--accent); }
 .cockpit__label { margin: 12px 0 2px; font: 10px var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
 .cockpit__departures { list-style: none; margin: 0; padding: 0; }
 .cockpit__departures li { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px dashed var(--line); }

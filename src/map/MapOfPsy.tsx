@@ -23,6 +23,7 @@ import { loadMapExtras, mapExtrasApplied } from './data/extras';
 import { contentApplied, loadContent } from './data/content';
 import { loadDiscography } from './data/discography';
 import { fetchMapEvents, fetchMapFestivals, mapArtistBySlug, withFestivals, type Boarded, type EventPeriod, type MapEvent } from './data/events';
+import { withRetries } from './data/retry';
 import { buildLiveFleets, fetchMapTimetables, type Timetable } from './data/liveFleet';
 import {
   data, festivalById, genreById, genresOfArtist, genresOfLabel, genresOfTrack, labels, mainGenreOf, randomTrack, stopTrack, type Tour, type Track,
@@ -89,14 +90,17 @@ function MapOfPsy() {
   // A shared ship may sail later than this week, so its link opens the month
   const [period, setPeriod] = useState<EventPeriod | null>(initial.ship ? 'MONTH' : 'WEEK');
   const [events, setEvents] = useState<MapEvent[] | null>(null);
+  // The events didn't come even after a few tries: the console says so and offers another one
+  const [eventsFailed, setEventsFailed] = useState(false);
+  const [eventsTry, setEventsTry] = useState(0);
   // Festivals stay on the map whatever the period (fainter outside it); loaded once
   const [festivalShips, setFestivalShips] = useState<MapEvent[]>([]);
   useEffect(() => {
-    let current = true;
-    fetchMapFestivals().then((list) => { if (current) setFestivalShips(list); })
-      .catch((err) => console.warn('Could not load the festivals for the map', err));
-    return () => { current = false; };
-  }, []);
+    const stop = new AbortController();
+    withRetries(fetchMapFestivals, stop.signal).then((list) => { if (!stop.signal.aborted) setFestivalShips(list); })
+      .catch((err) => { if (!stop.signal.aborted) console.warn('Could not load the festivals for the map', err); });
+    return () => stop.abort();
+  }, [eventsTry]);
   const mapEvents = useMemo(() => withFestivals(events, festivalShips), [events, festivalShips]);
   const [fleet, setFleet] = useState<number[] | null>(null);
   const [harbour, setHarbour] = useState(false);
@@ -154,12 +158,12 @@ function MapOfPsy() {
   const [timetables, setTimetables] = useState<Timetable[]>([]);
   useEffect(() => {
     if (!period) { setTimetables([]); return; }
-    let current = true;
-    fetchMapTimetables(period)
-      .then((list) => { if (current) setTimetables(list); })
-      .catch(() => { if (current) setTimetables([]); });
-    return () => { current = false; };
-  }, [period]);
+    const stop = new AbortController();
+    withRetries((signal) => fetchMapTimetables(period, signal), stop.signal)
+      .then((list) => { if (!stop.signal.aborted) setTimetables(list); })
+      .catch(() => { if (!stop.signal.aborted) setTimetables([]); });
+    return () => stop.abort();
+  }, [period, eventsTry]);
   // A set's genre is its artist's genre on the map; the map only opens once the placements are loaded (MapHome)
   const liveFleets = useMemo(() => (events ? buildLiveFleets(events, timetables) : []), [events, timetables]);
 
@@ -181,14 +185,20 @@ function MapOfPsy() {
   };
 
   useEffect(() => {
+    setEventsFailed(false);
     if (!period) { setEvents(null); return; }
-    let current = true;
-    fetchMapEvents(period)
-      .then((list) => { if (current) setEvents(list); })
+    const stop = new AbortController();
+    withRetries((signal) => fetchMapEvents(period, signal), stop.signal)
+      .then((list) => { if (!stop.signal.aborted) setEvents(list); })
       // Without the backend the map still works, just without ships
-      .catch((err) => { if (current) { setEvents(null); console.warn('Could not load events for the map', err); } });
-    return () => { current = false; };
-  }, [period]);
+      .catch((err) => {
+        if (stop.signal.aborted) return;
+        setEvents(null);
+        setEventsFailed(true);
+        console.warn('Could not load events for the map', err);
+      });
+    return () => stop.abort();
+  }, [period, eventsTry]);
 
   // Time machine: plays history forward one year at a time, lighting stars as their genre appears
   useEffect(() => {
@@ -485,7 +495,7 @@ function MapOfPsy() {
         onCompare={openCompare} onClose={() => select(null)} />
       )}
 
-      <Cockpit period={period} events={events} view={view} festivalCount={period ? festivalShips.length : 0}
+      <Cockpit period={period} events={events} failed={eventsFailed} onRetry={() => setEventsTry((n) => n + 1)} view={view} festivalCount={period ? festivalShips.length : 0}
         onPeriod={(p) => { setPeriod(p); setFleet(null); setHarbour(false); }}
         onLook={(x, y) => cameraRef.current?.(x, y)} onBoard={(id) => openFleet([id])} onHarbour={openHarbour}
         picked={fleet} />

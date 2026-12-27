@@ -1,4 +1,5 @@
 import api from '../../api/backend.js';
+import { TRY_TIMEOUT_MS } from './retry';
 import { data, genreById } from './types';
 
 /** How far ahead the map shows events, as the backend names it */
@@ -34,15 +35,15 @@ export interface MapEvent {
   outside?: boolean;
 }
 
-export async function fetchMapEvents(period: EventPeriod): Promise<MapEvent[]> {
-  const { data } = await api.get('/api/map/events', { params: { period } });
+export async function fetchMapEvents(period: EventPeriod, signal?: AbortSignal): Promise<MapEvent[]> {
+  const { data } = await api.get('/api/map/events', { params: { period }, signal, timeout: TRY_TIMEOUT_MS });
   // Genres the map doesn't have (an older or newer genres.json on the backend) are dropped
   return (data as MapEvent[]).map((e) => ({ ...e, genres: e.genres.filter((g) => genreById[g.genreId]) }));
 }
 
 /** Every upcoming festival with a known genre, however far ahead (GET /api/map/festivals) */
-export async function fetchMapFestivals(): Promise<MapEvent[]> {
-  const { data } = await api.get('/api/map/festivals');
+export async function fetchMapFestivals(signal?: AbortSignal): Promise<MapEvent[]> {
+  const { data } = await api.get('/api/map/festivals', { signal, timeout: TRY_TIMEOUT_MS });
   return (data as MapEvent[]).map((e) => ({ ...e, genres: e.genres.filter((g) => genreById[g.genreId]) }))
     .filter((e) => e.genres.length);
 }

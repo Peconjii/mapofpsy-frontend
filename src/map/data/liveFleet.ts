@@ -1,3 +1,4 @@
+import { TRY_TIMEOUT_MS } from './retry';
 import api from '../../api/backend.js';
 import { genreById } from './types';
 import { mapArtistBySlug, shipPosition, type EventPeriod, type MapEvent } from './events';
@@ -22,8 +23,8 @@ export interface Timetable {
 }
 
 /** The timetables of the period's events that have set times (GET /api/map/timetables) */
-export async function fetchMapTimetables(period: EventPeriod): Promise<Timetable[]> {
-  const { data } = await api.get('/api/map/timetables', { params: { period } });
+export async function fetchMapTimetables(period: EventPeriod, signal?: AbortSignal): Promise<Timetable[]> {
+  const { data } = await api.get('/api/map/timetables', { params: { period }, signal, timeout: TRY_TIMEOUT_MS });
   return data as Timetable[];
 }
 
