@@ -2,6 +2,7 @@ import { useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { FavoritesContext } from '../context/FavoritesContext'
 import FavoriteCard from '../components/FavoriteCard'
+import FavoritesTabs from '../components/FavoritesTabs.jsx'
 import usePageMeta from '../hooks/usePageMeta.js'
 
 function Favorites() {
@@ -15,6 +16,7 @@ function Favorites() {
                 <h1 className="page-title">Favorites</h1>
                 <p className="page-head__sub">The events you saved.</p>
             </header>
+            <FavoritesTabs />
 
             {favorites.length === 0 ? (
                 <div className="empty">

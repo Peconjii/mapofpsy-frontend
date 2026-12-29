@@ -14,6 +14,7 @@ import {
     appearances, artists as mapProfiles, data, festivalById, genresOfArtist, labelsOfArtist, tracksOfArtist,
 } from '../map/data/types'
 import { mapArtistBySlug } from '../map/data/events'
+import { peopleOf } from '../map/data/people'
 import { loadPlacements } from '../map/data/placements'
 import { ROLE_LABELS, roleOf } from '../components/artistRole.js'
 import { WEEKDAY_DAY as GIG_DAY, DAY_YEAR as PAST_DAY, formatDay as day } from '../dates.js'
@@ -89,6 +90,7 @@ function Artist() {
     // By slug: an artist who isn't on the map has their albums too
     const disco = discographyOf(slug) ?? (mapName ? mapProfiles[mapName] : undefined)
     const albums = disco?.albums ?? []
+    const people = mapName ? peopleOf(mapName) : []
     const labels = mapName ? labelsOfArtist(mapName) : []
     const mapFestivals = mapName ? (appearances[mapName] ?? []).filter(x => festivalById[x.festival]) : []
     // What the artist wrote on their profile comes first; the map's tracks only when they wrote none, and the map's
@@ -269,6 +271,23 @@ function Artist() {
                         </Section>
                     )}
 
+                    {people.length > 0 && (
+                        <Section label="People behind it">
+                            <ul className="list-none p-0 m-0 grid gap-2 text-sm">
+                                {people.map(({ slug: personSlug, person }) => {
+                                    const also = person.projects.filter(p => p.artist && p.artist !== mapName).map(p => p.artist)
+                                    return (
+                                        <li key={personSlug}>
+                                            <Link className="link font-medium" to={`/people/${personSlug}`}>{person.name}</Link>
+                                            {also.length > 0 && <span className="soft"> · also {also.join(', ')}</span>}
+                                        </li>
+                                    )
+                                })}
+                            </ul>
+                            <p className="mono text-xs muted mt-3 mb-0">Now or before, from Discogs.</p>
+                        </Section>
+                    )}
+
                     {(ownTracks.length > 0 || tracks.length > 0 || albums.length > 0 || labels.length > 0 || disco?.labels?.length > 0 || ownFestivals.length > 0 || festivals.length > 0) && (
                         <Section label="Sound">
                             <div className="artist-sound">
@@ -441,20 +460,20 @@ function Artist() {
                     )}
                 </>
             )}
-            <ArtistSources profile={profile} disco={disco} albums={albums} tracks={tracks} festivals={festivals} />
+            <ArtistSources profile={profile} disco={disco} albums={albums} tracks={tracks} festivals={festivals} people={people} />
             {artist && !canEdit && <div className="mt-2"><ClaimPage kind="ARTIST" target={artist.slug} name={artist.name} /></div>}
         </div>
     )
 }
 
 // Where each fact on the page comes from, so nobody has to guess whether we made it up. Only facts the page shows.
-function ArtistSources({ profile, disco, albums, tracks, festivals }) {
+function ArtistSources({ profile, disco, albums, tracks, festivals, people }) {
     const src = disco?.sources ?? {}
     const rows = [
         profile?.bio && ['Bio, photo and links', 'the artist (their own page on Map of Psy)'],
         !profile?.photoUrl && disco?.photo && ['Photo', `the artist's ${src.photo ?? 'Spotify or Deezer'} page`],
         disco?.country && ['Country', src.country ?? 'MusicBrainz'],
-        disco?.since && ['Since', src.since === 'first release' ? 'year of the first release we know (MusicBrainz, Deezer)' : 'MusicBrainz (when the project started)'],
+        disco?.since && ['Since', src.since === 'first release' ? 'year of the first release we know (MusicBrainz, Deezer)' : src.since === 'Discogs' ? 'Discogs (when the project started)' : 'MusicBrainz (when the project started)'],
         disco?.about && ['About', disco.about.sources.map(x => x.name ?? x).join(', ')],
         disco?.wiki && !disco?.about && ['About', 'Wikipedia (the article MusicBrainz links to the artist)'],
         disco?.links && Object.keys(disco.links).length > 0 && ['Links', 'MusicBrainz and Deezer, checked by hand'],
@@ -463,6 +482,7 @@ function ArtistSources({ profile, disco, albums, tracks, festivals }) {
         disco?.labels?.length > 0 && ['Labels', 'Discogs'],
         tracks.length > 0 && ['Genres and tracks on the map', 'picked by Map of Psy from Discogs styles, labels and how the tracks sound'],
         festivals.length > 0 && ['Festival sets', 'YouTube'],
+        people.length > 0 && ['People behind it', 'Discogs'],
     ].filter(Boolean)
     if (!rows.length) return null
     return (

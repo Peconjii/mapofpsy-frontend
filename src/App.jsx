@@ -30,6 +30,8 @@ const GlobalMap = lazy(() => import('./pages/GlobalMap'))
 const Artists = lazy(() => import('./pages/Artists'))
 const Artist = lazy(() => import('./pages/Artist'))
 const Album = lazy(() => import('./pages/Album'))
+const FavoriteAlbums = lazy(() => import('./pages/FavoriteAlbums'))
+const Person = lazy(() => import('./pages/Person'))
 const Organizers = lazy(() => import('./pages/Organizers'))
 const Organizer = lazy(() => import('./pages/Organizer'))
 const Label = lazy(() => import('./pages/Label'))
@@ -48,6 +50,7 @@ const AdminRequests = lazy(() => import('./pages/AdminRequests'))
 const AdminOurEvents = lazy(() => import('./pages/AdminOurEvents'))
 const AdminUsers = lazy(() => import('./pages/AdminUsers'))
 const AdminReviews = lazy(() => import('./pages/AdminReviews'))
+const AdminInsights = lazy(() => import('./pages/AdminInsights'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 const AddEvent = lazy(() => import('./pages/AddEvent'))
 const NewPage = lazy(() => import('./pages/NewPage'))
@@ -96,6 +99,7 @@ function Shell() {
           <Route path="/artists" element={<Artists />} />
           <Route path="/artists/:slug" element={<Artist />} />
           <Route path="/artists/:slug/albums/:album" element={<Album />} />
+          <Route path="/people/:slug" element={<Person />} />
           <Route path="/organizers" element={<Organizers />} />
           <Route path="/organizers/:slug" element={<Organizer />} />
           <Route path="/labels" element={<Labels />} />
@@ -123,6 +127,7 @@ function Shell() {
               </ProtectedRoute>
             } 
           />
+          <Route path="/favorites/albums" element={<ProtectedRoute><FavoriteAlbums /></ProtectedRoute>} />
           <Route 
             path="/profile" 
             element={
@@ -141,6 +146,7 @@ function Shell() {
           <Route path="/admin/upkeep" element={<AdminRoute><AdminUpkeep /></AdminRoute>} />
           <Route path="/admin/requests" element={<AdminRoute><AdminRequests /></AdminRoute>} />
           <Route path="/admin/our-events" element={<AdminRoute editors><AdminOurEvents /></AdminRoute>} />
+          <Route path="/admin/insights" element={<AdminRoute><AdminInsights /></AdminRoute>} />
           <Route path="/admin/users" element={<AdminRoute><AdminUsers /></AdminRoute>} />
           <Route path="/admin/reviews" element={<AdminRoute editors><AdminReviews /></AdminRoute>} />
           {/* The artist's owner or an admin; the backend says who may */}

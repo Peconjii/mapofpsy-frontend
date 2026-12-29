@@ -3,6 +3,7 @@ import FavoriteButton from './FavoriteButton'
 import GoingButton from './GoingButton'
 import { data, genreById } from '../map/data/types'
 import { parseDay } from './eventDates'
+import { isOver } from '../dates.js'
 import { forecastFor } from '../api/weather.js'
 
 const weekday = (date) => date.toLocaleDateString('en-GB', { weekday: 'short' })
@@ -70,7 +71,7 @@ function EventTicket({ event, weather, going, onGoingChange, genres = [] }) {
                         })}
                     </div>
                     <div className="ticket__actions">
-                        {onGoingChange && <GoingButton eventId={event.id} status={going} onChange={onGoingChange} />}
+                        {onGoingChange && <GoingButton eventId={event.id} past={isOver(event)} status={going} onChange={onGoingChange} />}
                         <FavoriteButton event={event} />
                     </div>
                 </div>

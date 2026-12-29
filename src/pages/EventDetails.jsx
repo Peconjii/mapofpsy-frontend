@@ -17,6 +17,7 @@ import ShipManifest from '../components/ShipManifest.jsx'
 import { useAuth } from '../context/AuthContext'
 import { data, genreById } from '../map/data/types'
 import { stageParts } from '../components/stageText.js'
+import { isOver } from '../dates.js'
 
 const FALLBACK_IMAGE = 'https://placehold.co/800x400/05040d/8f88c4?text=No+flyer'
 
@@ -346,7 +347,7 @@ function EventDetails() {
 
                     <div className="mt-auto pt-4 border-t border-dashed border-[var(--line)] flex flex-wrap items-center gap-3">
                         <FavoriteButton event={event} />
-                        <GoingButton eventId={id} status={currentGoing} onChange={status => setGoing({ id, value: status })} />
+                        <GoingButton eventId={id} past={isOver(event)} status={currentGoing} onChange={status => setGoing({ id, value: status })} />
                         {isNative
                             ? <RemindButton eventId={id} name={event.nameParty} town={event.nameTown} startsAt={details?.startsAt || event.dateStart} />
                             : <a href={calendarUrl(id)} className="btn" title="A calendar file for your phone or calendar app">+ Calendar</a>}

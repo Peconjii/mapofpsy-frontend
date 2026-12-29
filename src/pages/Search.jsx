@@ -9,6 +9,7 @@ import { searchAlbums } from '../map/data/albumSearch'
 import { loadDiscography } from '../map/data/discography'
 import { artistSlug } from '../map/data/events'
 import { data } from '../map/data/types'
+import { searchPeople } from '../map/data/people'
 import { WEEKDAY_DAY as DAY } from '../dates.js'
 
 const SHOWN = 8
@@ -54,7 +55,8 @@ function Search() {
     const mapArtists = lower.length < 2 ? [] : MAP_ARTISTS
         .filter(name => name.toLowerCase().includes(lower) && !backendSlugs.has(artistSlug(name))).slice(0, SHOWN)
     const albums = searchAlbums(query)
-    const nothing = results && albums.length === 0 && genres.length === 0 && mapArtists.length === 0
+    const people = searchPeople(query)
+    const nothing = results && albums.length === 0 && people.length === 0 && genres.length === 0 && mapArtists.length === 0
         && ['artists', 'organizers', 'events', 'labels', 'festivals'].every(k => results[k].length === 0)
 
     return (
@@ -87,6 +89,11 @@ function Search() {
                         ))}
                         {mapArtists.map(name => (
                             <Row key={name} to={`/artists/${encodeURIComponent(artistSlug(name))}`} name={name} meta="on the map" />
+                        ))}
+                    </Group>
+                    <Group title="People" count={people.length}>
+                        {people.slice(0, SHOWN).map(({ slug, person }) => (
+                            <Row key={slug} to={`/people/${slug}`} name={person.name} meta={person.projects.filter(p => p.artist).map(p => p.artist).join(', ')} />
                         ))}
                     </Group>
                     <Group title="Albums" count={albums.length}>

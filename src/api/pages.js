@@ -123,7 +123,7 @@ export async function fetchMyLabels(signal) {
     return response.data
 }
 
-// A festival's page: { id, name, profile: { description, websiteUrl, ticketUrl, instagramUrl, organizerSlug } | null, organizer }
+// A festival's page: { id, name, profile: { description, websiteUrl, ticketUrl, instagramUrl, galleryUrl, organizerSlug } | null, organizer }
 export async function fetchFestivalPage(id, signal) {
     const response = await api.get('/api/festivals/page', { params: { id }, signal })
     return response.data
@@ -219,5 +219,16 @@ export async function saveLabelRelease(label, artist, oldTitle, album) {
 // One release read from a Deezer, Bandcamp or YouTube playlist link for the label's editor; nothing is saved
 export async function importLabelRelease(label, artist, link) {
     const response = await api.post('/api/labels/releases/import', { artist, link }, { params: { label }, timeout: 60000 })
+    return response.data
+}
+
+// "I was there" on a festival: { years: [{ year, people }], mine: [year] }
+export async function fetchFestivalVisits(id, signal) {
+    const response = await api.get('/api/festivals/visits', { params: { id }, signal })
+    return response.data
+}
+
+export async function setFestivalVisit(id, year, there) {
+    const response = await api.request({ method: there ? 'put' : 'delete', url: '/api/festivals/visits', params: { id, year } })
     return response.data
 }

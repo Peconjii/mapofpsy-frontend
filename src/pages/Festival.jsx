@@ -6,6 +6,7 @@ import {
 import { useAuth } from '../context/AuthContext'
 import { GenreChip } from '../components/AdminParts'
 import ClaimPage from '../components/ClaimPage.jsx'
+import WasThere from '../components/WasThere.jsx'
 import { useMapExtras } from '../components/useMapExtras.js'
 import StatView, { StatViewToggle } from '../components/StatView.jsx'
 import { useOwnedPage } from '../components/ownedPage.js'
@@ -56,6 +57,10 @@ function Festival() {
     const [version, setVersion] = useState(0)
     const [linkText, setLinkText] = useState('')
     const [editionError, setEditionError] = useState('')
+
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [id])
 
     useEffect(() => {
         if (match.length < 3) return
@@ -135,12 +140,12 @@ function Festival() {
                     </>
                 )}
                 <div className="flex flex-wrap gap-2 mt-3">{festival.genres.map(g => <GenreChip key={g} id={g} />)}</div>
-                {(page?.organizer || profile?.websiteUrl || festival.website || festival.channels?.length || profile?.ticketUrl || profile?.instagramUrl) && (
+                {(page?.organizer || profile?.websiteUrl || festival.website || festival.channels?.length || profile?.ticketUrl || profile?.instagramUrl || profile?.galleryUrl) && (
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 mono text-xs">
                         {page?.organizer && (
                             <Link className="link" to={`/organizers/${encodeURIComponent(page.organizer.slug)}`}>Organized by {page.organizer.name} →</Link>
                         )}
-                        {[['Tickets', profile?.ticketUrl], ['Website', profile?.websiteUrl || festival.website], ['Instagram', profile?.instagramUrl],
+                        {[['Tickets', profile?.ticketUrl], ['Website', profile?.websiteUrl || festival.website], ['Instagram', profile?.instagramUrl], ['Gallery', profile?.galleryUrl],
                             ...(festival.channels ?? []).map((c, i) => [i ? `YouTube ${i + 1}` : 'YouTube', c])]
                             .filter(([, link]) => link).map(([label, link]) => (
                                 <a key={label} className="link" href={link} target="_blank" rel="noopener noreferrer">{label} ↗</a>
@@ -164,6 +169,8 @@ function Festival() {
                     </ul>
                 </section>
             )}
+
+            <WasThere id={id} since={festival.since} />
 
             {!stats ? (
                 <p className="mono text-xs muted">Loading…</p>

@@ -360,6 +360,13 @@ export async function fetchTicketClicks(days = 30, signal) {
     return response.data
 }
 
+// Admin -> Insights: what people use and which pages have an owner; counts only
+export const fetchInsights = (signal) => api.get('/api/admin/insights', { signal }).then(r => r.data)
+
+// Admin -> Upkeep: links to other sites that stopped working (null before the first check since the server started)
+export const fetchLinkCheck = (signal) => api.get('/api/admin/upkeep/links', { signal }).then(r => r.data || null)
+export const checkLinks = () => api.post('/api/admin/upkeep/links', null, { timeout: 300000 }).then(r => r.data)
+
 // Admin -> Upkeep: releases that stay off the site until they have a track list
 export async function fetchHiddenReleases(signal) {
     const response = await api.get('/api/admin/upkeep/hidden-releases', { signal })

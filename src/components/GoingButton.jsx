@@ -5,7 +5,8 @@ import { setGoing } from '../api/backend.js'
 
 // "I'm going" toggle with how many people are going. `status` is { count, going } from the
 // backend (null while loading); the parent keeps it and gets the new one through `onChange`.
-function GoingButton({ eventId, status, onChange, className = '' }) {
+// `past`: the event is over, so the same mark reads "I was there".
+function GoingButton({ eventId, status, onChange, past = false, className = '' }) {
     const { user } = useAuth()
     const navigate = useNavigate()
     const [saving, setSaving] = useState(false)
@@ -13,6 +14,7 @@ function GoingButton({ eventId, status, onChange, className = '' }) {
 
     const going = Boolean(user && status?.going)
     const count = status?.count ?? 0
+    const text = past ? 'I was there' : "I'm going"
 
     const toggle = async () => {
         // Going is saved per account, so guests are sent to log in first
@@ -33,10 +35,10 @@ function GoingButton({ eventId, status, onChange, className = '' }) {
         <button
             onClick={toggle}
             disabled={saving}
-            title={failed ? 'Could not save, try again' : going ? "You're going. Click to undo" : 'Let others know you are going'}
+            title={failed ? 'Could not save, try again' : going ? 'Marked. Click to undo' : past ? 'Keep it with the events you were at' : 'Let others know you are going'}
             className={`btn${going ? ' is-on' : ''}${failed ? ' btn--danger' : ''} ${className}`}
         >
-            <span>{going ? "✓ I'm going" : "I'm going"}</span>
+            <span>{going && '✓ '}{text}</span>
             {count > 0 && <span className="btn__count">{count}</span>}
         </button>
     )

@@ -7,7 +7,7 @@ import FollowButton from '../components/FollowButton.jsx'
 import VerifyEmailNotice from '../components/VerifyEmailNotice.jsx'
 import DeleteAccount from '../components/DeleteAccount.jsx'
 import api, {
-    fetchMyArtists, fetchMyClaims, fetchMyFestivals, fetchMyPageRequests, fetchMyGoing, fetchMyLabels, fetchMyOrganizers, fetchMyOurEvents, setEventReminders, setWeeklyDigest,
+    fetchMyArtists, fetchMyClaims, fetchMyFestivals, fetchMyPageRequests, fetchMyGoing, fetchMyLabels, fetchMyVisits, fetchMyOrganizers, fetchMyOurEvents, setEventReminders, setWeeklyDigest,
     withdrawOurEvent,
 } from '../api/backend'
 import usePageMeta from '../hooks/usePageMeta.js'
@@ -16,12 +16,15 @@ import MyCrews from '../components/crew/MyCrews.jsx'
 
 // "2026-10-14" in the browser's time zone, to compare with the dates the backend sends
 import YearInPsy from '../components/YearInPsy.jsx'
+import BeenThere from '../components/BeenThere.jsx'
+import GigArea from '../components/GigArea.jsx'
 
 function todayIso() {
     const now = new Date()
     return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 }
 
+const PAGE_OF = { ARTIST: '/artists/', ORGANIZER: '/organizers/', LABEL: '/labels/', FESTIVAL: '/festivals/' }
 const EVENT_STATUS = { PENDING: 'Waiting for an admin', APPROVED: 'On the map', REJECTED: 'Not accepted' }
 
 function Profile() {
@@ -41,6 +44,8 @@ function Profile() {
     const [myPageRequests, setMyPageRequests] = useState([])
     // Events this account added on our site, with their status
     const [myEvents, setMyEvents] = useState([])
+    // Festival editions this account was at ("I was there")
+    const [visits, setVisits] = useState([])
     useEffect(() => {
         const controller = new AbortController()
         fetchMyArtists(controller.signal).then(setMyArtists).catch(() => {})
@@ -49,6 +54,7 @@ function Profile() {
         fetchMyFestivals(controller.signal).then(setMyFestivals).catch(() => {})
         fetchMyClaims(controller.signal).then(found => setMyClaims(found.filter(c => c.status !== 'APPROVED'))).catch(() => {})
         fetchMyPageRequests(controller.signal).then(setMyPageRequests).catch(() => {})
+        fetchMyVisits(controller.signal).then(setVisits).catch(() => {})
         fetchMyOurEvents(controller.signal).then(setMyEvents).catch(() => {})
         return () => controller.abort()
     }, [])
@@ -189,6 +195,8 @@ function Profile() {
                 />
             </section>
 
+            <GigArea />
+
             {goingLoaded && <YearInPsy going={going.items} />}
 
             <section className="panel">
@@ -289,7 +297,7 @@ function Profile() {
                             <li key={r.id} className="rows__item">
                                 <span className="rows__name">
                                     {r.createdSlug
-                                        ? <Link className="link" to={(r.kind === 'ARTIST' ? '/artists/' : '/organizers/') + encodeURIComponent(r.createdSlug)}>{r.name}</Link>
+                                        ? <Link className="link" to={PAGE_OF[r.kind] + encodeURIComponent(r.createdSlug)}>{r.name}</Link>
                                         : r.name} <span className="mono text-xs muted">· {r.kind.toLowerCase()}</span>
                                 </span>
                                 <span className="rows__meta">
@@ -395,6 +403,8 @@ function Profile() {
                     </ul>
                 )}
             </section>
+
+            {goingLoaded && <BeenThere events={going.items.filter(item => item.startsOn && item.startsOn < today)} visits={visits} />}
 
             <section className="panel">
                 <h2 className="panel__label">Your reviews · {userReviews.length}</h2>

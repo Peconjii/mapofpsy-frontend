@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-    checkDeadTracks, fetchDeadTracks, fetchDuplicateArtists, fetchHiddenReleases, mergeArtists, setArtistHidden,
+    checkDeadTracks, checkLinks, fetchDeadTracks, fetchLinkCheck, fetchDuplicateArtists, fetchHiddenReleases, mergeArtists, setArtistHidden,
 } from '../api/backend.js'
 import usePageMeta from '../hooks/usePageMeta.js'
 import AdminTabs from '../components/AdminTabs'
@@ -24,8 +24,9 @@ function AdminUpkeep() {
                 <p className="page-head__sub">What needs a look, found before anyone reports it.</p>
             </header>
             <AdminTabs />
-            <div className="grid gap-6">
+            <div className="grid grid-cols-1 gap-6">
                 <DeadTracks />
+                <DeadLinks />
                 <DuplicateArtists />
                 <HiddenReleases />
                 <GenresToCheck />
@@ -89,6 +90,65 @@ function DeadTracks() {
                     ))}
                 </ul>
             )}
+        </section>
+    )
+}
+
+// Links to other sites: festivals and labels
+function DeadLinks() {
+    const [state, setState] = useState({ loading: true, result: null, error: '' })
+    const [checking, setChecking] = useState(false)
+    useEffect(() => {
+        const controller = new AbortController()
+        fetchLinkCheck(controller.signal)
+            .then(result => setState({ loading: false, result, error: '' }))
+            .catch(err => { if (!controller.signal.aborted) setState({ loading: false, result: null, error: errorOf(err, 'Could not load.') }) })
+        return () => controller.abort()
+    }, [])
+    const check = async () => {
+        setChecking(true)
+        try {
+            setState({ loading: false, result: await checkLinks(), error: '' })
+        } catch (err) {
+            setState(s => ({ ...s, error: errorOf(err, 'The check failed. Try again.') }))
+        } finally {
+            setChecking(false)
+        }
+    }
+    const { result } = state
+    const groups = result ? [['Gone', result.problems.filter(p => p.gone)], ['Open by hand', result.problems.filter(p => !p.gone)]] : []
+    return (
+        <section className="panel">
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+                <h2 className="panel__label m-0">Links that don&apos;t work{result ? ` · ${groups[0][1].length}` : ''}</h2>
+                <button type="button" className="btn btn--ghost ml-auto" onClick={check} disabled={checking}>
+                    {checking ? 'Checking… (a minute or two)' : '↻ Check now'}
+                </button>
+            </div>
+            <p className="mono text-xs muted mt-0">
+                {result
+                    ? `Opened ${result.checked} links · ${new Date(result.checkedAt).toLocaleString()}. Instagram and Facebook are left out: they don't let a script look.`
+                    : state.loading ? 'Loading…' : 'Not checked since the server started. Festivals and labels.'}
+            </p>
+            {state.error && <p className="notice">{state.error}</p>}
+            {result && result.problems.length === 0 && <p className="soft m-0">✓ Every link opens.</p>}
+            {groups.filter(([, rows]) => rows.length > 0).map(([label, rows]) => (
+                <div key={label} className="mb-4">
+                    <h3 className="field-label">{label} · {rows.length}</h3>
+                    {label === 'Open by hand' && <p className="mono text-xs muted mt-0">The site didn&apos;t let our script in or didn&apos;t answer: the link may be fine.</p>}
+                    <ul className="grid grid-cols-1 gap-3 list-none p-0 m-0">
+                        {rows.map(p => (
+                            <li key={p.url} className="text-sm border-b border-dashed border-[var(--line)] pb-2 min-w-0">
+                                <a className="link break-all" href={p.url} target="_blank" rel="noopener noreferrer">{p.url} ↗</a>
+                                <span className="mono text-xs ml-2" style={{ color: p.gone ? 'var(--danger)' : 'var(--gold)' }}>{p.problem}</span>
+                                <span className="block mono text-xs muted mt-1">
+                                    {p.usedAt.map((l, i) => <span key={`${l.page}${l.what}${i}`}>{i > 0 && ' · '}<Link className="link" to={l.page}>{l.name}</Link> ({l.what})</span>)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
         </section>
     )
 }

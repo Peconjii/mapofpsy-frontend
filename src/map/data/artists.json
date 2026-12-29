@@ -15548,7 +15548,7 @@
     "since": 1969,
     "links": {
       "Bandcamp": "https://hawkwindofficial.bandcamp.com/",
-      "Discogs": "https://www.discogs.com/artist/309822",
+      "Discogs": "https://www.discogs.com/artist/69719",
       "Spotify": "https://open.spotify.com/artist/2jK54ZlZhTF1TxygsVeR05",
       "Website": "https://www.hawkwind.com/",
       "Facebook": "https://www.facebook.com/HawkwindHQ",
@@ -17903,23 +17903,16 @@
     }
   },
   "DAF": {
-    "albums": [
-      {
-        "title": "Alter Ego",
-        "year": 1995,
-        "type": "EP"
-      }
-    ],
+    "albums": [],
     "links": {
-      "Discogs": "https://www.discogs.com/artist/26052"
+      "Discogs": "https://www.discogs.com/artist/12830"
     },
-    "labels": [
-      "Subway Records"
-    ],
-    "since": 1995,
+    "since": 1978,
     "sources": {
-      "since": "first release"
-    }
+      "since": "Discogs",
+      "country": "Discogs"
+    },
+    "country": "Germany"
   },
   "Day.Din": {
     "albums": [

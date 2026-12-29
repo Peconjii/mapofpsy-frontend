@@ -23,3 +23,9 @@ export const formatDay = (iso, format) => (iso ? format.format(new Date(iso + 'T
 
 /** A date and time from the backend as the value of an <input type="datetime-local"> ("2026-11-07T21:30") */
 export const toField = (value) => (value ? value.slice(0, 16) : '')
+
+/** The event's last day was before today (one without a date isn't over). Lists send days, an event's details times. */
+export const isOver = (event) => {
+    const last = event.dateEnd || event.endsAt || event.dateStart || event.startsAt
+    return Boolean(last) && new Date(`${last.slice(0, 10)}T12:00:00`) < startOfToday()
+}

@@ -44,6 +44,9 @@ function Privacy() {
                         <li>Only if you start or join a Crew: the crew's name, its members' usernames, its packing list (who brings what),
                             the sets it picked and where it camps. Only people in that crew see it, and the whole crew is deleted
                             7 days after the event (or when its captain leaves).</li>
+                        <li>What you choose to keep: your favorite albums and album lists, and the festivals and years you marked with
+                            &ldquo;I was there&rdquo;. Only you see them; a festival&apos;s page shows just how many people were there.</li>
+                        <li>Only if you turn on &ldquo;Gigs near you&rdquo;: the town you picked (not where you are) and how far from it.</li>
                         <li>With &ldquo;Continue with Google&rdquo;: Google tells us your email (confirmed by Google), your
                             name and an id for your Google account. We keep the email and that id, and use the name only to
                             suggest a username. We get nothing else from Google, and Google doesn&apos;t see what you do here.</li>
@@ -110,7 +113,7 @@ function Privacy() {
                     <p>You need to be at least 16 to make an account.</p>
                 </Part>
 
-                <p className="muted text-xs m-0">Last updated: 8 November 2026. Also see the <Link className="link" to="/terms">terms of use</Link>.</p>
+                <p className="muted text-xs m-0">Last updated: 29 December 2026. Also see the <Link className="link" to="/terms">terms of use</Link>.</p>
             </div>
         </div>
     )

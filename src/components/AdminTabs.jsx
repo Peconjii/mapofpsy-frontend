@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 // The admin side's sections; `editors`: an editor sees it too (the content), the rest is for admins only
 const TABS = [
     { to: '/admin', label: 'Dashboard', editors: true },
+    { to: '/admin/insights', label: 'Insights' },
     { to: '/admin/feedback', label: 'Feedback inbox' },
     { to: '/admin/genres', label: 'Artist genres', editors: true },
     { to: '/admin/galaxy', label: 'Galaxy', editors: true },

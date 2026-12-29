@@ -10,6 +10,8 @@ import { usePlayer } from '../player/PlayerContext'
 import { trackKey } from '../player/soundcloud'
 import { albumPath } from '../albumPath.js'
 import { fetchArtistDiscography } from '../api/backend.js'
+import { albumDetails, albumQueue, loadAlbumFile } from '../albumTracks.js'
+import AlbumSave from '../components/AlbumSave.jsx'
 
 // An album of the encyclopedia: cover, what it is, its tracks (played in the site's player when there is a YouTube
 // video for them, otherwise opened on Deezer), the artist's albums before and after it, and where it all comes from.
@@ -40,10 +42,7 @@ export default function Album() {
 
     useEffect(() => {
         let alive = true
-        fetch(`/albums/${slug}.json`)
-            .then(r => (r.ok ? r.json() : {}))
-            .catch(() => ({}))
-            .then(data => alive && setFile({ slug, data }))
+        loadAlbumFile(slug).then(data => alive && setFile({ slug, data }))
         return () => { alive = false }
     }, [slug])
 
@@ -54,13 +53,7 @@ export default function Album() {
     const at = albums.findIndex(a => artistSlug(a.title) === albumSlug)
     const album = albums[at]
     const loaded = file.slug === slug ? file.data : null
-    const fromFile = loaded?.[albumSlug] ?? Object.entries(loaded ?? {}).find(([, v]) => artistSlug(v.title) === albumSlug)?.[1]
-    const fromDb = (db.slug === slug ? db.albums : []).find(a => artistSlug(a.title) === albumSlug)
-    // The database doesn't keep a track's Deezer page, so a track without a video takes it from the file (by title)
-    const deezerOf = new Map((fromFile?.tracks ?? []).map(t => [artistSlug(t.title), t.deezer]))
-    const details = fromDb?.tracks?.length
-        ? { ...fromFile, tracks: fromDb.tracks.map(t => ({ ...t, deezer: deezerOf.get(artistSlug(t.title)) })) }
-        : fromFile
+    const details = albumDetails(loaded, db.slug === slug ? db.albums : [], albumSlug)
     const title = album?.title ?? details?.title ?? albumSlug
     // The genres the artist gave this release; without them, the star the artist orbits
     const albumGenres = (album?.genres ?? []).map(id => genreById[id]).filter(Boolean)
@@ -74,9 +67,7 @@ export default function Album() {
     useEffect(() => { window.scrollTo(0, 0) }, [slug, albumSlug])
 
     // The album's tracks as the player knows them, in order: "Play album" plays them one after another
-    // A track plays from its YouTube video, else from its SoundCloud page
-    const queue = (details?.tracks ?? []).filter(t => trackKey(t))
-        .map(t => ({ artist: t.artists?.join(', ') || name, title: t.title, youtube: t.youtube || undefined, soundcloud: t.youtube ? undefined : t.soundcloud }))
+    const queue = albumQueue(details, name)
     const play = (t) => player.play(queue.find(q => trackKey(q) === trackKey(t)) ?? null, false, queue,
         genre ? { id: genre.id, name: genre.name } : null)
     const playingHere = (t) => trackKey(t) != null && trackKey(player.playing) === trackKey(t)
@@ -116,6 +107,7 @@ export default function Album() {
                             {(details?.deezer || album?.url) && <a className="btn" href={details?.deezer || album.url} target="_blank" rel="noopener noreferrer">Deezer ↗</a>}
                         </div>
                     )}
+                    {user && album && <AlbumSave key={`${slug}|${album.title}`} album={{ artistSlug: slug, artistName: name, title: album.title }} />}
                     {user && (
                         <Link className="link mono text-xs mt-3 inline-block"
                             to={`/feedback?${new URLSearchParams({ kind: 'CORRECTION', about: 'ARTIST', ref: name, album: title, from: location.pathname })}`}>

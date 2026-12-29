@@ -18,9 +18,10 @@ const FIELDS = [
     { key: 'websiteUrl', label: 'Website', placeholder: 'https://…' },
     { key: 'ticketUrl', label: 'Tickets', placeholder: 'https://…' },
     { key: 'instagramUrl', label: 'Instagram', placeholder: 'https://instagram.com/…' },
+    { key: 'galleryUrl', label: 'Gallery (your photos: site, Flickr, Facebook album…)', placeholder: 'https://…' },
 ]
 const MAX_TEXT = 2000
-const EMPTY = { description: '', logoUrl: '', websiteUrl: '', ticketUrl: '', instagramUrl: '', organizerSlug: '' }
+const EMPTY = { description: '', logoUrl: '', websiteUrl: '', ticketUrl: '', instagramUrl: '', galleryUrl: '', organizerSlug: '' }
 
 // Editing a festival's page: by its owner (an admin linked them) or an admin. Their own words and links, and the
 // organizer who runs the festival, so the festival's page leads to the organizer's page and its events.
