@@ -13,14 +13,19 @@ const USAGE = {
     visits: ['I was there', 'editions'], gigAreas: ['Gigs near you', 'areas'],
     crews: ['Crews, now', 'crews'], buddies: ['Festival Buddies', 'visible'], reviews: ['Reviews', 'reviews'], phones: ['Phone notifications', 'phones'],
 }
+// Where the people behind a number are; the others are private, so they stay numbers
+const WHO = {
+    going: '/admin/insights/going', eventFavorites: '/admin/insights/eventFavorites', artistFollows: '/admin/insights/artistFollows',
+    labelFollows: '/admin/insights/labelFollows', buddies: '/admin/insights/buddies', reviews: '/admin/reviews',
+}
 const PAGES = {
     ARTIST: ['Artists', 'artists'], ORGANIZER: ['Organizers', 'organizers'], LABEL: ['Labels', 'labels'], FESTIVAL: ['Festivals', 'festivals'],
 }
 const pathOf = (kind, key) => `/${PAGES[kind][1]}/${encodeURIComponent(key)}`
 const FEW = 12
 
-// Admin -> Insights: what people use on the site and which pages have someone behind them. Counts only: the Privacy
-// page promises that what an account keeps is seen by that account alone.
+// Admin -> Insights: what people use on the site and which pages have someone behind them. Names only where the
+// Privacy page says an admin can see them (WHO); the rest it promises to keep private.
 export default function AdminInsights() {
     usePageMeta({ title: 'Insights', path: '/admin/insights', noindex: true })
     const [data, setData] = useState(null)
@@ -40,7 +45,7 @@ export default function AdminInsights() {
             <header className="page-head">
                 <div className="page-head__tag">// Admin · instruments</div>
                 <h1 className="page-title">Insights</h1>
-                <p className="page-head__sub">What people use and which pages have an owner. Numbers only, never who keeps what.</p>
+                <p className="page-head__sub">What people use and which pages have an owner. Albums, lists, crews, places and “I was there” are private: numbers only.</p>
             </header>
             {error && <p className="notice">{error}</p>}
             {!data ? !error && <p className="mono text-xs muted">Loading…</p> : (
@@ -53,7 +58,9 @@ export default function AdminInsights() {
                                     <span className="rows__name whitespace-normal">{USAGE[u.key]?.[0] ?? u.key}
                                         <span className="block mono text-xs muted">{u.total} {USAGE[u.key]?.[1]}{u.lastMonth > 0 && ` · +${u.lastMonth} in 30 days`}</span>
                                     </span>
-                                    <span className="rows__meta">{u.people} {u.people === 1 ? 'person' : 'people'}</span>
+                                    <span className="rows__meta text-right">{u.people} {u.people === 1 ? 'person' : 'people'}
+                                        {WHO[u.key] && u.people > 0 && <Link className="link block" to={WHO[u.key]} aria-label={`See who: ${USAGE[u.key][0]}`}>See who →</Link>}
+                                    </span>
                                 </li>
                             ))}
                         </ul>

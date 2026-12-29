@@ -362,6 +362,10 @@ export async function fetchTicketClicks(days = 30, signal) {
 
 // Admin -> Insights: what people use and which pages have an owner; counts only
 export const fetchInsights = (signal) => api.get('/api/admin/insights', { signal }).then(r => r.data)
+// Who is behind a count: going, eventFavorites, artistFollows or labelFollows: [{ username, key, name, at }]
+export const fetchWho = (what, signal) => api.get(`/api/admin/insights/${what}`, { signal }).then(r => r.data)
+// People with Festival Buddies on: [{ username, country, note, instagram }]
+export const fetchVisibleBuddies = (signal) => api.get('/api/admin/insights/buddies', { signal }).then(r => r.data)
 
 // Admin -> Upkeep: links to other sites that stopped working (null before the first check since the server started)
 export const fetchLinkCheck = (signal) => api.get('/api/admin/upkeep/links', { signal }).then(r => r.data || null)

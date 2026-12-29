@@ -41,11 +41,14 @@ function Privacy() {
                         <li>Only if you turn on Festival Buddies (off by default): your country, a short note and your Instagram
                             name, if you fill them in. They are shown, with your username, only to other people who are going to
                             the same event and turned Festival Buddies on too. Turning it off hides you right away.</li>
+                        <li>The site&apos;s admins can see your account, the events you save or are going to, the artists and labels you
+                            follow and, while it is on, your Festival Buddies card: to help you, to stop spam and to see what is used.
+                            They don&apos;t show it to anyone.</li>
                         <li>Only if you start or join a Crew: the crew's name, its members' usernames, its packing list (who brings what),
                             the sets it picked and where it camps. Only people in that crew see it, and the whole crew is deleted
                             7 days after the event (or when its captain leaves).</li>
                         <li>What you choose to keep: your favorite albums and album lists, and the festivals and years you marked with
-                            &ldquo;I was there&rdquo;. Only you see them; a festival&apos;s page shows just how many people were there.</li>
+                            &ldquo;I was there&rdquo;. Only you see them; a festival&apos;s page shows just how many people were there, and the admins see only numbers.</li>
                         <li>Only if you turn on &ldquo;Gigs near you&rdquo;: the town you picked (not where you are) and how far from it.</li>
                         <li>With &ldquo;Continue with Google&rdquo;: Google tells us your email (confirmed by Google), your
                             name and an id for your Google account. We keep the email and that id, and use the name only to

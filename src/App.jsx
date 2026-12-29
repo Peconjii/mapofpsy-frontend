@@ -51,6 +51,7 @@ const AdminOurEvents = lazy(() => import('./pages/AdminOurEvents'))
 const AdminUsers = lazy(() => import('./pages/AdminUsers'))
 const AdminReviews = lazy(() => import('./pages/AdminReviews'))
 const AdminInsights = lazy(() => import('./pages/AdminInsights'))
+const AdminWho = lazy(() => import('./pages/AdminWho'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 const AddEvent = lazy(() => import('./pages/AddEvent'))
 const NewPage = lazy(() => import('./pages/NewPage'))
@@ -147,6 +148,7 @@ function Shell() {
           <Route path="/admin/requests" element={<AdminRoute><AdminRequests /></AdminRoute>} />
           <Route path="/admin/our-events" element={<AdminRoute editors><AdminOurEvents /></AdminRoute>} />
           <Route path="/admin/insights" element={<AdminRoute><AdminInsights /></AdminRoute>} />
+          <Route path="/admin/insights/:what" element={<AdminRoute><AdminWho /></AdminRoute>} />
           <Route path="/admin/users" element={<AdminRoute><AdminUsers /></AdminRoute>} />
           <Route path="/admin/reviews" element={<AdminRoute editors><AdminReviews /></AdminRoute>} />
           {/* The artist's owner or an admin; the backend says who may */}

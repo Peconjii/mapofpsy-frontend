@@ -17,6 +17,7 @@ import MyCrews from '../components/crew/MyCrews.jsx'
 // "2026-10-14" in the browser's time zone, to compare with the dates the backend sends
 import YearInPsy from '../components/YearInPsy.jsx'
 import BeenThere from '../components/BeenThere.jsx'
+import PrivacyNews from '../components/PrivacyNews.jsx'
 import GigArea from '../components/GigArea.jsx'
 
 function todayIso() {
@@ -158,6 +159,7 @@ function Profile() {
             </header>
 
             <VerifyEmailNotice />
+            <PrivacyNews />
 
             <section className="panel flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>

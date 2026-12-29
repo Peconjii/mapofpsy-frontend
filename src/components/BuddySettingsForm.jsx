@@ -51,8 +51,8 @@ function BuddySettingsForm({ onSaved, compact = false }) {
             <div className="flex items-center justify-between gap-4">
                 <p className="muted text-sm m-0 max-w-md">
                     {compact
-                        ? 'Show yourself to others going to the same events. Only people who are also going and visible can see you.'
-                        : 'Off by default. When on, people going to the same event who also turned this on can see your name, country, note and Instagram. Your email is never shown.'}
+                        ? 'Show yourself to others going to the same events. Only people who are also going and visible can see you, and the site\'s admins.'
+                        : 'Off by default. When on, people going to the same event who also turned this on can see your name, country, note and Instagram. The site\'s admins see it too. Your email is never shown.'}
                 </p>
                 <button type="button" role="switch" aria-checked={settings.visible} aria-label="Festival Buddies"
                     disabled={saving} className="switch shrink-0"
