@@ -3130,7 +3130,8 @@
         "Ishq",
         "Hol Baumann",
         "E-Mantra",
-        "Quanta"
+        "Quanta",
+        "Hinkstep"
       ],
       "production": {
         "bass": "Deep pads over a slow, gently pulsing bassline",
@@ -3283,6 +3284,24 @@
           "title": "Leaving Home",
           "year": 2005,
           "youtube": "fgllZzmyDVo"
+        },
+        {
+          "artist": "Hinkstep",
+          "title": "Aldrig Mer",
+          "year": 2011,
+          "youtube": "AENlUv7pWVw"
+        },
+        {
+          "artist": "Hinkstep",
+          "title": "Naranja",
+          "year": 2015,
+          "youtube": "1ebzF9B0a-E"
+        },
+        {
+          "artist": "Hinkstep",
+          "title": "Lost I",
+          "year": 2016,
+          "youtube": "X1x0jtY2DCM"
         }
       ]
     },
@@ -3394,7 +3413,8 @@
         "Bluetech",
         "Globular",
         "Dub Trees",
-        "Quanta"
+        "Quanta",
+        "Illusive tuna"
       ],
       "production": {
         "bass": "Deep dub bass",
@@ -3479,6 +3499,24 @@
           "year": 2014,
           "youtube": "Is5C09D6Xa4",
           "drop": 213
+        },
+        {
+          "artist": "Illusive tuna",
+          "title": "Where's My Moresbi?",
+          "year": 2021,
+          "youtube": "lWLL7CLbuW8"
+        },
+        {
+          "artist": "Illusive tuna",
+          "title": "Fermi Paradox",
+          "year": 2021,
+          "youtube": "TFkjywVtQXI"
+        },
+        {
+          "artist": "Illusive tuna",
+          "title": "Obvious Haddock",
+          "year": 2022,
+          "youtube": "ZtR0xQrdPLk"
         }
       ]
     },
@@ -3750,7 +3788,8 @@
         "Headroom",
         "Broken Toy",
         "Gataka",
-        "Lysandros"
+        "Lysandros",
+        "Silo"
       ],
       "production": {
         "bass": "Rolling bass, from soft progressive to full-on weight",
@@ -3845,6 +3884,24 @@
           "title": "Out of Reality",
           "year": 2006,
           "youtube": "aZbHFAx3aIg"
+        },
+        {
+          "artist": "Silo",
+          "title": "Psilocybe Objective",
+          "year": 2016,
+          "youtube": "MI2kWsqlNFg"
+        },
+        {
+          "artist": "Silo",
+          "title": "Extraction",
+          "year": 2016,
+          "youtube": "aKkITEvNbqY"
+        },
+        {
+          "artist": "Silo & Humerous",
+          "title": "Strange Creatures",
+          "year": 2015,
+          "youtube": "ZdrOvkxfHZI"
         }
       ]
     },

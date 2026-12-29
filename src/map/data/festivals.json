@@ -632,29 +632,44 @@
     "id": "jungle",
     "name": "Jungle Festival",
     "aliases": [
-      "Jungle Island"
+      "Jungle Island",
+      "The Jungle Festival"
+    ],
+    "match": [
+      "jungle festival",
+      "jungle island"
     ],
     "youtube": "Jungle Island festival",
     "country": "Serbia",
-    "description": "Three-day festival run by the Novi Sad collective Jungle Island, from forest and Goa to progressive, psy-tech, psydub and chill, held in nature around Novi Sad (a Danube island, later the Fruška Gora forest).",
+    "since": 2026,
+    "description": "Four-day open-air festival by the Novi Sad collective Jungle Island, at Eco Camp Stražilovo in the forests of Fruška Gora National Park, 15 km from Novi Sad. The Main stage plays progressive, full-on, twilight, forest and Goa trance, the Alt stage psytech, zenonesque, dub, downtempo and psychill, with workshops, a gallery and camping. The collective has thrown parties since 2015; the first festival was in 2026 and the next one is 17–20 June 2027.",
     "x": 2080,
     "y": 1000,
     "genres": [
       "forest",
       "goa",
       "prog",
+      "fullon",
+      "twilight",
+      "zenon",
+      "psytechno",
       "psydub",
-      "psybient",
-      "psytechno"
+      "psybient"
     ],
     "channels": [
       "https://www.youtube.com/channel/UCRullXUlK9aEoSLUfVmSrWw"
     ],
     "aftermovies": [
       {
-        "video": "vPhz-0GM-AM"
+        "video": "ffhAoFX5IxE",
+        "year": 2021
+      },
+      {
+        "video": "HsaVH58GWak",
+        "year": 2016
       }
-    ]
+    ],
+    "website": "https://jungleisland.rs/en"
   },
   {
     "id": "psypek",

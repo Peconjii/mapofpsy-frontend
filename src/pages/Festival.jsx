@@ -41,6 +41,8 @@ function Festival() {
         path: `/festivals/${id}`,
     })
     const match = festival ? festivalMatch(festival.name) : ''
+    // Shown to people: the festival's own words when the map file sets them (the backend goes by those too)
+    const matchText = (festival?.match ?? [match]).map(m => `“${m}”`).join(' or ')
     const [view, toggleView] = useStatsView()
     const [loaded, setLoaded] = useState({ match: null, stats: null })
     const stats = loaded.match === match ? loaded.stats : null
@@ -170,7 +172,7 @@ function Festival() {
                     <section className="panel mb-4">
                         <h2 className="panel__label">Editions in the event lists · {stats.editions.length}</h2>
                         {stats.editions.length === 0 ? (
-                            <p className="muted text-sm m-0">No event named “{match}” in the lists we read yet.</p>
+                            <p className="muted text-sm m-0">No event named {matchText} in the lists we read yet.</p>
                         ) : (
                             <ul className="rows">
                                 {stats.editions.map(e => (
@@ -230,7 +232,7 @@ function Festival() {
                                     </div>
                                 )}
                             </div>
-                            <p className="mono text-xs muted mt-3 mb-0">Editions are the events whose name has “{match}” as a word, and the ones an editor set by hand.</p>
+                            <p className="mono text-xs muted mt-3 mb-0">Editions are the events whose name has {matchText} in it, and the ones an editor set by hand.</p>
                         </section>
                     )}
                     {stats.reportedBy?.length > 0 && (

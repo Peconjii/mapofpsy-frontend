@@ -159,6 +159,8 @@ export interface Festival {
   name: string;
   /** Former names (the festival was renamed), so pages that still write them match it */
   aliases?: string[];
+  /** The words that make an event its edition, when its name alone is too common ("Into the Jungle" isn't Jungle Festival) */
+  match?: string[];
   /** What to type into YouTube to find its sets, when the name alone finds another festival */
   youtube?: string;
   /** Its own YouTube channels and website, and an aftermovie per edition (festival-sources.py, checked by hand) */
