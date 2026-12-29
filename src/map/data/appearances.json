@@ -464,10 +464,6 @@
       "title": "Tristan LIVE @ Free Earth Festival 2019"
     },
     {
-      "festival": "jungle",
-      "title": "Jungle Island 2025 line-up"
-    },
-    {
       "festival": "boom",
       "video": "KD0_rNMdFm0",
       "title": "Tristan – Boom Festival 2014",
@@ -500,7 +496,8 @@
     {
       "festival": "jungle",
       "video": "GAOehIFzIGs",
-      "title": "Tristan – Jungle Festival"
+      "title": "Tristan – Jungle Festival 2025",
+      "year": 2025
     }
   ],
   "Cosinus": [
